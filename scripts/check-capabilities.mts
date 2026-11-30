@@ -54,7 +54,7 @@ function callsFor(annotation: unknown): number {
     fill: bump, stroke: bump, fillRect: bump,
     fillText: bump, strokeText() {},
     drawImage: bump,
-    translate() {}, rotate() {}, setLineDash() {}, clip() {},
+    translate() {}, rotate() {}, scale() {}, setLineDash() {}, clip() {},
     createLinearGradient: () => ({ addColorStop() {} }),
   }
   // BOTH passes. `kind: text` is skipped by the shape pass on purpose - a
@@ -218,21 +218,128 @@ for (const entry of KIND_CAPABILITIES.filter((e: { drawn: boolean }) => !e.drawn
   else ok("no drawable kind is reported as undrawable")
 }
 
-/* ── tween properties: reported when not applied ──────────────────────── */
+/* ── tween properties: against the RENDERER, not just the linter ──────── */
+
+/**
+ * The linter reads this same registry, so asking it whether a property is
+ * drawn can only ever agree with the registry - a check that cannot fail.
+ * (It did not fail, either: for a while `dist/` was stale, the registry said
+ * `rotate` was unwired and the renderer had just learned it, and this section
+ * passed anyway because both halves it compared came from the same file.)
+ *
+ * So the renderer is asked directly: does a tween on this property change
+ * what reaches the canvas? A `drawn: true` property must change something and
+ * a `drawn: false` one must change nothing, and only then is the linter asked
+ * whether it told the author.
+ */
+
+/** Everything a tween could plausibly move, captured as one comparable string. */
+function paintedWith(annotation: unknown): string {
+  const seen: string[] = []
+  const note = (name: string) => (...args: unknown[]) => {
+    seen.push(`${name} ${args.map((a) => (typeof a === "number" ? Math.round(a * 1000) / 1000 : String(a))).join(" ")}`)
+  }
+  const state: Record<string, unknown> = {
+    font: "15px sans-serif", textAlign: "center", textBaseline: "middle",
+    globalAlpha: 1, lineWidth: 1, lineCap: "", lineJoin: "",
+    strokeStyle: "", fillStyle: "", shadowColor: "", shadowBlur: 0,
+  }
+  const context: Record<string, unknown> = {
+    ...state,
+    save() {}, restore() {},
+    measureText: (t: string) => ({ width: t.length * 8 }),
+    beginPath() {}, closePath() {},
+    moveTo: note("moveTo"), lineTo: note("lineTo"), arc: note("arc"),
+    rect: note("rect"), ellipse: note("ellipse"),
+    translate: note("translate"), rotate: note("rotate"), scale: note("scale"),
+    setLineDash() {}, clip() {}, drawImage: note("drawImage"),
+    createLinearGradient: () => ({ addColorStop() {} }),
+    fill() {
+      seen.push(`fill ${String(context.fillStyle)} ${context.globalAlpha}`)
+    },
+    stroke() {
+      seen.push(`stroke ${String(context.strokeStyle)} ${context.lineWidth} ${context.globalAlpha}`)
+    },
+    fillText(text: string, x: number, y: number) {
+      seen.push(`text ${text} ${Math.round(x * 1000) / 1000} ${Math.round(y * 1000) / 1000}`)
+    },
+    strokeText() {},
+    fillRect: note("fillRect"),
+  }
+  for (const pass of [drawAnnotations, drawAnnotationLabels]) {
+    pass(
+      context as never,
+      [annotation] as never,
+      SCENES as never,
+      10,
+      null,
+      1.5,
+      14,
+      FRAME
+    )
+  }
+  return seen.join("\n")
+}
+
+/** A tween target that is meaningful for each property. */
+function targetFor(property: string): unknown {
+  switch (property) {
+    case "pos":
+      return [90, 20]
+    case "color":
+      return "#ff0000"
+    case "opacity":
+      return 0.4
+    case "fill_opacity":
+      return 0.9
+    case "scale":
+      return 2
+    case "rotate":
+      return 45
+    case "value":
+      return 99
+    default:
+      return 12
+  }
+}
 
 for (const entry of TWEEN_CAPABILITIES) {
-  const subject = {
-    ...specimen("line"),
-    tween: [{ property: entry.name, to: entry.name === "pos" ? [90, 20] : 5, at: 0, duration: 4 }],
+  // A labelled circle: it has a point, a radius, a fill, a stroke and words,
+  // so every property has something of its own to visibly change.
+  const still = {
+    ...specimen("circle"),
+    label: "{value} units",
+    value: 1,
+    style: { color: "#4FC3F7", fill_color: "#4FC3F7", fill_opacity: 0.2, weight: 2 },
   }
-  const findings = lintGeoStory(docFor(subject) as never) as Array<{ rule: string }>
+  const moving = {
+    ...still,
+    tween: [{ property: entry.name, to: targetFor(entry.name), at: 0, duration: 4 }],
+  }
+
+  const before = paintedWith(still)
+  const after = paintedWith(moving)
+  const changed = before !== after
+
+  const findings = lintGeoStory(docFor(moving) as never) as Array<{ rule: string }>
   const told = findings.some((f) => f.rule === "tween-not-drawn")
-  if (!entry.drawn && !told) {
-    fail(`tween on "${entry.name}" does nothing and the linter does not say so`)
+
+  if (entry.drawn && !changed) {
+    fail(
+      `registry says tween "${entry.name}" is applied, and tweening it changed nothing the renderer drew`
+    )
+  } else if (!entry.drawn && changed) {
+    fail(
+      `registry says tween "${entry.name}" is NOT applied, and tweening it changed what the renderer drew`
+    )
   } else if (entry.drawn && told) {
-    fail(`tween on "${entry.name}" works and the linter calls it undrawn`)
+    fail(`tween "${entry.name}" works and the linter calls it undrawn`)
+  } else if (!entry.drawn && !told) {
+    fail(`tween "${entry.name}" does nothing and the linter does not say so`)
   } else {
-    ok(`tween "${entry.name}" ${entry.drawn ? "applies, and is not nagged about" : "is reported as not applied"}`)
+    ok(
+      `tween "${entry.name}" ${entry.drawn ? "changes the drawing, and is not nagged about" : "changes nothing, and is reported"}`
+    )
   }
 }
 

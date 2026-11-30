@@ -176,7 +176,173 @@ function baseOf(annotation: GeoStoryAnnotation, paint: Paint): Tweened {
     : (annotation as { radius_m?: unknown }).radius_m
   base.radius = Number(declaredRadius) || 0
 
+  // An untransformed element is at no rotation and life size. These are the
+  // identities rather than absent, so a track with no `from` has somewhere
+  // to start - `rotate: { to: 15 }` means "to fifteen degrees from level".
+  base.rotate = 0
+  base.scale = 1
+
+  // Whatever `{value}` in a label currently reads, so a counter can start
+  // from the number the document wrote rather than from zero.
+  base.value = Number((annotation as { value?: unknown }).value) || 0
+
   return base
+}
+
+/**
+ * The point an element turns and grows about.
+ *
+ * A point element pivots on itself, which is the only sensible reading. A
+ * path pivots on the mean of its vertices rather than the centre of its
+ * bounding box: the mean is what a hand reaches for when asked to spin a
+ * shape, and a bounding box centre drifts away from the shape on anything
+ * asymmetric - a long tail on one side swings the box while the shape's mass
+ * stays put.
+ *
+ * An explicit `pivot: [x, y]` wins, in the element's own space units, for the
+ * cases where neither is what the author meant.
+ */
+function pivotOf(
+  annotation: GeoStoryAnnotation,
+  geometry: { type?: string; coordinates?: unknown },
+  tweened: Tweened,
+  place: Project
+): Point | null {
+  const declared = (annotation as { pivot?: unknown }).pivot
+  if (Array.isArray(declared) && declared.length === 2) {
+    return place(Number(declared[0]), Number(declared[1]))
+  }
+
+  if (geometry.type === "Point" && Array.isArray(geometry.coordinates)) {
+    const [lng, lat] = pointOf(geometry.coordinates as [number, number], tweened)
+    return place(lng, lat)
+  }
+
+  const ring =
+    geometry.type === "Polygon"
+      ? ((geometry.coordinates as [number, number][][] | undefined)?.[0] ?? [])
+      : geometry.type === "LineString"
+        ? ((geometry.coordinates as [number, number][] | undefined) ?? [])
+        : []
+  if (!ring.length) return null
+
+  let x = 0
+  let y = 0
+  for (const [lng, lat] of ring) {
+    const at = place(lng, lat)
+    x += at.x
+    y += at.y
+  }
+  return { x: x / ring.length, y: y / ring.length }
+}
+
+/**
+ * Turn and grow the element about its pivot, for the rest of this save().
+ *
+ * `rotate` is DEGREES. Radians are correct and nobody writes a storyboard in
+ * them; the one place this renderer already asked an author for an angle -
+ * a leader's direction - takes a compass word for the same reason.
+ *
+ * Returns whether anything was applied, so a caller can tell a transformed
+ * element from an untouched one without re-reading the tween.
+ */
+function applyTransform(
+  context: CanvasRenderingContext2D,
+  pivot: Point | null,
+  tweened: Tweened
+): boolean {
+  const spin = typeof tweened.rotate === "number" ? tweened.rotate : 0
+  const grow = typeof tweened.scale === "number" ? tweened.scale : 1
+  if (!spin && grow === 1) return false
+  if (!pivot) return false
+
+  // Scaling through zero mirrors the element, and scaling AT zero collapses
+  // the matrix so nothing can be drawn and nothing can be restored from it.
+  // A non-positive scale means "gone", and gone is the caller's business.
+  if (grow <= 0) return false
+
+  context.translate(pivot.x, pivot.y)
+  if (spin) context.rotate((spin * Math.PI) / 180)
+  if (grow !== 1) context.scale(grow, grow)
+  context.translate(-pivot.x, -pivot.y)
+  return true
+}
+
+/** Is this element scaled out of existence? */
+function collapsed(tweened: Tweened): boolean {
+  return typeof tweened.scale === "number" && tweened.scale <= 0
+}
+
+/* -- Counting numbers -------------------------------------------------- */
+
+/** How many decimals a written number carries, for matching a counter to it. */
+function decimalsOf(value: unknown): number {
+  const text = String(value)
+  const dot = text.indexOf(".")
+  return dot < 0 ? 0 : Math.min(3, text.length - dot - 1)
+}
+
+/**
+ * A number, grouped in threes.
+ *
+ * Deliberately not `toLocaleString`: that reads the host's locale, so the
+ * same document would render "1,800" in one browser and "1.800" in another
+ * and "1 800" in a third. A frame has to be reproducible - that is what makes
+ * an export worth trusting - so the grouping is written out here.
+ */
+export function formatCount(value: number, decimals: number): string {
+  const negative = value < 0
+  const fixed = Math.abs(value).toFixed(decimals)
+  const [whole, fraction] = fixed.split(".")
+  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+  return `${negative ? "-" : ""}${grouped}${fraction ? `.${fraction}` : ""}`
+}
+
+const VALUE_SLOT = /\{value\}/g
+
+/**
+ * A label with `{value}` replaced by the counter's reading.
+ *
+ * The precision follows what the DOCUMENT wrote, not what the arithmetic
+ * produced: a track running to `41` counts in whole numbers, and one running
+ * to `1.5` counts to one decimal. Interpolating 0 to 41 and printing the raw
+ * float would put "17.436666666666667 years" on the frame.
+ *
+ * A label with no slot is returned untouched, which is every label in the
+ * twenty existing films.
+ */
+function countedLabel(
+  label: string,
+  annotation: GeoStoryAnnotation,
+  tweened: Tweened
+): string {
+  if (!label.includes("{value}")) return label
+
+  const reading = tweened.value
+  if (typeof reading !== "number") {
+    // The slot is there and nothing is counting. Show the declared value if
+    // the document has one, so the frame reads as a number either way.
+    const declared = (annotation as { value?: unknown }).value
+    return label.replace(
+      VALUE_SLOT,
+      declared === undefined ? "" : formatCount(Number(declared) || 0, decimalsOf(declared))
+    )
+  }
+
+  // Whichever endpoint the author wrote with the most decimals sets the
+  // precision, so a counter does not lose a decimal place at one end.
+  let decimals = 0
+  const tracks = (annotation as { tween?: unknown }).tween
+  if (Array.isArray(tracks)) {
+    for (const raw of tracks) {
+      const track = raw as { property?: unknown; from?: unknown; to?: unknown }
+      if (track?.property !== "value") continue
+      decimals = Math.max(decimals, decimalsOf(track.to))
+      if (track.from !== undefined) decimals = Math.max(decimals, decimalsOf(track.from))
+    }
+  }
+
+  return label.replace(VALUE_SLOT, formatCount(reading, decimals))
 }
 
 /* -- Leader lines ------------------------------------------------------ */
@@ -584,9 +750,14 @@ export function drawAnnotations(
     let edge = 0
     let fallback: { x: number; y: number; align: CanvasTextAlign } | null = null
 
+    // Scaled to nothing is not on the frame. Drawing it would hand the
+    // canvas a singular matrix.
+    if (collapsed(tweened)) continue
+
     context.save()
     context.globalAlpha = alpha
     if (motion && (motion.dx || motion.dy)) context.translate(motion.dx, motion.dy)
+    applyTransform(context, pivotOf(annotation, geometry, tweened, place), tweened)
     context.lineCap = "round"
     context.lineJoin = "round"
 
@@ -761,12 +932,6 @@ export function drawAnnotationLabels(
     let alpha = motion ? motion.alpha : fade
     if (alpha <= 0.01) continue
 
-    // A typewriter shortens the words rather than dimming them.
-    const text = motion
-      ? revealText(String(annotation.label), motion.reveal)
-      : String(annotation.label)
-    if (!text) continue
-
     const place = isCanvas(annotation) ? onCanvas : project
     if (!place) continue
 
@@ -784,10 +949,23 @@ export function drawAnnotationLabels(
      * `from` moves from what the document drew rather than from zero.
      * Empty for an element with no `tween`, which is every annotation in
      * the twenty existing films.
+     *
+     * Read BEFORE the label is built, because a `value` tween changes what
+     * the words say and the typewriter then has to reveal the substituted
+     * text rather than the template - otherwise a counter types out the
+     * literal "{value}" and arrives at the number only on the last frame.
      */
     const declared = declaredPaint(annotation)
     const tweened = tweenedAt(annotation, window_, now, baseOf(annotation, declared))
     const paint = paintOf(annotation, tweened)
+
+    // Scaled to nothing: no shape, and so no label either.
+    if (collapsed(tweened)) continue
+
+    // A typewriter shortens the words rather than dimming them.
+    const worded = countedLabel(String(annotation.label), annotation, tweened)
+    const text = motion ? revealText(worded, motion.reveal) : worded
+    if (!text) continue
 
     // An `opacity` tween scales whatever the window fade and the entrance
     // already arrived at, rather than replacing it: a half-faded element
@@ -842,6 +1020,38 @@ export function drawAnnotationLabels(
     }
 
     if (!anchor || !fallback) continue
+
+    /**
+     * A label follows a transformed shape without turning over with it.
+     *
+     * The anchor and the fallback are moved through the same rotation and
+     * scale the shape got, so the words stay attached to the thing they name.
+     * The TEXT itself is not rotated: upside-down words on a shape that has
+     * swung past 90 degrees are unreadable, and a label exists to be read.
+     * That is why this is arithmetic on two points rather than a canvas
+     * transform around the drawing - a transform would take the glyphs too.
+     */
+    const turned = pivotOf(annotation, geometry, tweened, place)
+    if (turned) {
+      const spin = typeof tweened.rotate === "number" ? tweened.rotate : 0
+      const grow = typeof tweened.scale === "number" ? tweened.scale : 1
+      if (spin || grow !== 1) {
+        const radians = (spin * Math.PI) / 180
+        const cos = Math.cos(radians)
+        const sin = Math.sin(radians)
+        const move = (p: Point): Point => {
+          const dx = (p.x - turned.x) * grow
+          const dy = (p.y - turned.y) * grow
+          return {
+            x: turned.x + dx * cos - dy * sin,
+            y: turned.y + dx * sin + dy * cos,
+          }
+        }
+        anchor = move(anchor)
+        fallback = { ...move({ x: fallback.x, y: fallback.y }), align: fallback.align }
+        edge *= grow
+      }
+    }
 
     const weight = emphasisOf(annotation as { emphasis?: unknown }, theme)
     const role = roleOf(annotation as { emphasis?: unknown })

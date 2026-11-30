@@ -1,86 +1,86 @@
 {
   "tween-and-draw": {
-    "hash": "c54b1776964945c3",
-    "calls": 204
+    "hash": "ea991f6dc1f38baa",
+    "calls": 580
   },
   "finding-north-paper": {
-    "hash": "9927cf8cbaf17d2e",
-    "calls": 681
+    "hash": "cf680a9a68f1dd49",
+    "calls": 1876
   },
   "finding-north": {
-    "hash": "f9d89402c1bf7531",
-    "calls": 681
+    "hash": "9709c64e24084ca1",
+    "calls": 1876
   },
   "lines-of-latitude-paper": {
-    "hash": "921eccad614c9919",
-    "calls": 1271
+    "hash": "e851c9e2b96b96d3",
+    "calls": 3763
   },
   "lines-of-latitude": {
-    "hash": "99e49b3293ae83cb",
-    "calls": 1271
+    "hash": "7ae1df37e7aeee05",
+    "calls": 3763
   },
   "lines-of-longitude-paper": {
-    "hash": "86265362e1b0dfc0",
-    "calls": 2659
+    "hash": "aa78c5668d2048c5",
+    "calls": 7876
   },
   "lines-of-longitude": {
-    "hash": "588ccf65e1f381fa",
-    "calls": 2659
+    "hash": "fefd333d1f3cb4d7",
+    "calls": 7876
   },
   "openverb-canvas": {
-    "hash": "0b7d18737d232a28",
-    "calls": 617
+    "hash": "ef1aaad576c6ef45",
+    "calls": 938
   },
   "openverb-paper": {
-    "hash": "0c58289ec1ca6adc",
-    "calls": 617
+    "hash": "00d1726490c17b08",
+    "calls": 946
   },
   "openverb-policy-gate": {
-    "hash": "a803c23a0f1cd35d",
-    "calls": 879
+    "hash": "56db1c9856362235",
+    "calls": 2841
   },
   "openverb-stdlib-paper": {
-    "hash": "a72895a0c904965f",
-    "calls": 950
+    "hash": "4a412620408978d0",
+    "calls": 3481
   },
   "openverb-stdlib": {
-    "hash": "5336b386c6a9e384",
-    "calls": 950
+    "hash": "b0a0336d39b1767b",
+    "calls": 3481
   },
   "openverb-the-standard": {
-    "hash": "95598df561022406",
-    "calls": 872
+    "hash": "fded7b9e343a24b3",
+    "calls": 1387
   },
   "the-age-of-vulnerability": {
-    "hash": "e67e5b55117bc6ed",
-    "calls": 754
+    "hash": "e255f215ac825c0d",
+    "calls": 3574
   },
   "the-blue-dot-paper": {
-    "hash": "26d1a93d71448dcf",
-    "calls": 3324
+    "hash": "4d6a6e3795009117",
+    "calls": 12690
   },
   "the-blue-dot": {
-    "hash": "a40f50aa32daa047",
-    "calls": 3324
+    "hash": "664f615eef020ff2",
+    "calls": 12690
   },
   "the-execution-layer-paper": {
-    "hash": "01293d70995f0e39",
-    "calls": 491
+    "hash": "96438f5c45c359d2",
+    "calls": 2045
   },
   "the-execution-layer": {
-    "hash": "c3d9baa09a164eea",
-    "calls": 491
+    "hash": "585beddeee165974",
+    "calls": 2045
   },
   "the-flight-that-never-reached-eleuthera": {
-    "hash": "27f6bdd5b95d5fe7",
-    "calls": 1032
+    "hash": "60421f22c207660f",
+    "calls": 2998
   },
   "the-invisible-architecture": {
-    "hash": "79b6de5e53d2cfb3",
-    "calls": 254
+    "hash": "4e5762b637e31bfd",
+    "calls": 1146
   },
   "the-year-knowledge-got-cheap": {
-    "hash": "b6d05295fc3df66a",
-    "calls": 69
+    "hash": "8f8816e269d557f9",
+    "calls": 147
   }
 }

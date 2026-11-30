@@ -62,12 +62,9 @@ export const TWEEN_CAPABILITIES: Capability[] = [
   yes("color"),
   yes("weight"),
   yes("fill_opacity"),
-  not("rotate", "Rotation is not applied to an element yet."),
-  not("scale", "Scaling is not applied to an element yet."),
-  not(
-    "value",
-    "A counting number is not drawn yet: nothing interpolates a label's text."
-  ),
+  yes("rotate"),
+  yes("scale"),
+  yes("value"),
 ]
 
 /** Entrance and exit types. */

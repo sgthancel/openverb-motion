@@ -300,6 +300,149 @@ annotations:
     style: { color: "#E2899B" }
     tween: [{ property: pos, to: [88, 90], at: 1, duration: 5, easing: bounce }]
 
+  # ═══ 07 ═══ rotate ═══════════════════════════════════════════════════════
+  # Degrees, about the mean of the shape's own vertices unless `pivot` says
+  # otherwise. The label follows the shape and stays the right way up: words
+  # that have swung past 90 degrees cannot be read, and a label exists to be
+  # read.
+
+  - id: a07_title
+    kind: text
+    emphasis: title
+    label: "tween rotate: degrees, about the shape's own centre"
+    pos: [50, 12]
+    style: { color: "#E6F4FA" }
+
+  - id: a07_bar
+    kind: line
+    smooth: false
+    label: "a quarter turn"
+    geometry:
+      type: LineString
+      coordinates: [[28, 50], [72, 50]]
+    style: { color: "#4FC3F7", weight: 3 }
+    tween:
+      - property: rotate
+        to: 90
+        at: 1
+        duration: 4
+        easing: ease-in-out
+
+  - id: a07_pivoted
+    kind: line
+    smooth: false
+    # An explicit pivot: this one swings from its left end, not its middle.
+    pivot: [20, 80]
+    label: "pivoted at one end"
+    geometry:
+      type: LineString
+      coordinates: [[20, 80], [50, 80]]
+    style: { color: "#D9A05B", weight: 2.5 }
+    tween:
+      - property: rotate
+        to: -60
+        at: 1
+        duration: 4
+        easing: spring
+
+  # ═══ 08 ═══ scale ════════════════════════════════════════════════════════
+
+  - id: a08_title
+    kind: text
+    emphasis: title
+    label: "tween scale: life size is 1"
+    pos: [50, 12]
+    style: { color: "#E6F4FA" }
+
+  - id: a08_box
+    kind: polygon
+    smooth: false
+    geometry:
+      type: Polygon
+      coordinates: [[[40, 38], [60, 38], [60, 56], [40, 56], [40, 38]]]
+    style: { color: "#0F766E", fill_color: "#0F766E", fill_opacity: 0.2, weight: 2 }
+    tween:
+      - property: scale
+        to: 2.2
+        at: 0.5
+        duration: 4
+        easing: spring
+
+  - id: a08_both
+    kind: polygon
+    smooth: false
+    label: "turning and growing"
+    geometry:
+      type: Polygon
+      coordinates: [[[44, 74], [56, 74], [56, 86], [44, 86], [44, 74]]]
+    style: { color: "#E2899B", fill_color: "#E2899B", fill_opacity: 0.15, weight: 2 }
+    tween:
+      - property: rotate
+        to: 180
+        at: 0.5
+        duration: 5
+        easing: ease-in-out
+      - property: scale
+        to: 1.8
+        at: 0.5
+        duration: 5
+        easing: ease-in-out
+
+  # ═══ 09 ═══ value ════════════════════════════════════════════════════════
+  # `{value}` in a label is replaced by the counter's reading. The precision
+  # follows what the DOCUMENT wrote, not what the arithmetic produced, and the
+  # grouping is written out rather than left to the host's locale - so the
+  # same frame renders the same way in every browser.
+
+  - id: a09_title
+    kind: text
+    emphasis: title
+    label: "tween value: a number that counts"
+    pos: [50, 12]
+    style: { color: "#E6F4FA" }
+
+  - id: a09_whole
+    kind: text
+    emphasis: display
+    label: "{value} years"
+    pos: [50, 36]
+    style: { color: "#4FC3F7" }
+    tween:
+      - property: value
+        from: 0
+        to: 41
+        at: 0.5
+        duration: 5
+        easing: ease-out
+
+  - id: a09_decimal
+    kind: text
+    emphasis: title
+    label: "{value} cm a year"
+    pos: [50, 58]
+    style: { color: "#81D4FA" }
+    tween:
+      - property: value
+        from: 0
+        to: 2.5
+        at: 0.5
+        duration: 5
+        easing: linear
+
+  - id: a09_grouped
+    kind: text
+    emphasis: title
+    label: "{value} of them"
+    pos: [50, 76]
+    style: { color: "#D9A05B" }
+    tween:
+      - property: value
+        from: 0
+        to: 1835
+        at: 0.5
+        duration: 5
+        easing: ease-out
+
 scenes:
 
   - id: sc_01_draw
@@ -350,6 +493,30 @@ scenes:
       [a06_title, a06_linear, a06_in, a06_out, a06_inout, a06_spring, a06_bounce]
     content:
       caption: "Released together. The gaps between them are the curves."
+
+  - id: sc_07_rotate
+    sequence: 7
+    title: "Turning"
+    timing: { mode: fixed, intended: 7 }
+    annotation_ids: [a07_title, a07_bar, a07_pivoted]
+    content:
+      caption: "Degrees, about the shape's centre or a declared pivot."
+
+  - id: sc_08_scale
+    sequence: 8
+    title: "Growing"
+    timing: { mode: fixed, intended: 7 }
+    annotation_ids: [a08_title, a08_box, a08_both]
+    content:
+      caption: "Scale composes with rotation: pivot, turn, grow."
+
+  - id: sc_09_value
+    sequence: 9
+    title: "Counting"
+    timing: { mode: fixed, intended: 7 }
+    annotation_ids: [a09_title, a09_whole, a09_decimal, a09_grouped]
+    content:
+      caption: "The precision follows the document; the grouping is not the host's."
 
 attribution:
   - "OpenVerb Motion"

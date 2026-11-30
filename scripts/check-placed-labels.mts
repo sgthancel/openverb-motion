@@ -97,6 +97,7 @@ function recordingContext() {
     fill() {},
     translate() {},
     rotate() {},
+    scale() {},
     arc() {},
     setLineDash() {},
     ellipse() {},

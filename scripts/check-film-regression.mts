@@ -30,12 +30,23 @@ import { createHash } from "node:crypto"
 import { join } from "node:path"
 
 const require_ = createRequire(import.meta.url)
-const { drawAnnotations, drawAnnotationLabels } = require_("../dist/draw-annotations.js")
-const { drawFlow } = require_("../dist/draw-flow.js")
-const { withSpaces } = require_("../dist/space.js")
-const { flowScenesFor, toScreen } = require_("../dist/raster.js")
-const { totalDuration, sceneWindows, sceneAt, cameraFor } = require_("../dist/timeline.js")
-const { themeOf } = require_("../dist/theme.js")
+/**
+ * Which build to record.
+ *
+ * Defaults to this repo's own `dist`. Point MOTION_DIST at the compiled
+ * output of an older commit and the same harness records what the renderer
+ * drew THEN - which is how "these changes moved no film" gets proven against
+ * the previous renderer rather than against a file written after the fact.
+ */
+const DIST = process.env.MOTION_DIST ?? "../dist"
+const from = (file: string) => require_(`${DIST}/${file}`)
+
+const { drawAnnotations, drawAnnotationLabels } = from("draw-annotations.js")
+const { drawFlow } = from("draw-flow.js")
+const { withSpaces } = from("space.js")
+const { flowScenesFor, toScreen } = from("raster.js")
+const { totalDuration, sceneWindows, sceneAt, cameraFor } = from("timeline.js")
+const { themeOf } = from("theme.js")
 const yaml = require_("js-yaml")
 
 /**
@@ -170,6 +181,9 @@ function recordingContext(): Recorder {
     rotate(a: number) {
       trace.push(`rotate ${n(a)}`)
     },
+    scale(x: number, y: number) {
+      trace.push(`scale ${n(x)} ${n(y)}`)
+    },
     setLineDash(d: number[]) {
       trace.push(`dash ${JSON.stringify(d)}`)
     },
@@ -192,8 +206,20 @@ function recordingContext(): Recorder {
 
 /* ── one film, at several moments ─────────────────────────────────────── */
 
-/** Enough samples to catch a timing change, few enough to stay quick. */
-const SAMPLES = 9
+/**
+ * Samples per SCENE, not per film.
+ *
+ * Nine samples spread over a whole film sounded fine and was not: the feature
+ * fixture grew from six scenes to nine, its duration went 41s to 62s, and the
+ * recorded call count went DOWN - because the samples landed in different
+ * scenes and simply missed some. A regression suite that does not visit every
+ * scene cannot speak for the scenes it skipped.
+ *
+ * Three per scene: one while elements are arriving, one in the middle, one
+ * near the end, so an entrance, a tween mid-flight and a settled frame are
+ * all covered.
+ */
+const PER_SCENE = 3
 
 /**
  * The projection for a geographic film, at one instant.
@@ -223,14 +249,27 @@ function traceOf(doc: unknown): { trace: string[]; calls: number; frames: string
   const annotations = withSpaces(doc)
   const scenes = flowScenesFor(doc)
   const theme = themeOf(doc)
-  const duration = totalDuration(doc)
   const all: string[] = []
   const frames: string[] = []
 
-  for (let i = 0; i < SAMPLES; i++) {
-    // Inside the film, never exactly on a boundary where a window is
-    // ambiguous: a sample landing on an edge would flap between runs.
-    const now = (duration * (i + 0.5)) / SAMPLES
+  /**
+   * Every scene, sampled inside itself.
+   *
+   * Never on a boundary, where a window is ambiguous and a sample would flap
+   * between runs - so each sample sits a fraction into the scene rather than
+   * at its edges.
+   */
+  const moments: number[] = []
+  for (const window_ of sceneWindows(doc)) {
+    const span = window_.end - window_.start
+    for (let i = 0; i < PER_SCENE; i++) {
+      moments.push(window_.start + (span * (i + 0.5)) / PER_SCENE)
+    }
+  }
+  // A document with no scenes still gets looked at rather than passing empty.
+  if (!moments.length) moments.push(totalDuration(doc) / 2)
+
+  for (const now of moments) {
     const { context, trace } = recordingContext()
     const project = projectorAt(doc, now)
 
@@ -298,7 +337,7 @@ for (const { dir, file } of sources) {
   // A film that draws nothing would pass a hash comparison for ever while
   // rendering a blank frame, so the count is asserted as well as the hash.
   if (got.calls === 0) {
-    fail(`${name} made no drawing calls at any of ${SAMPLES} samples`)
+    fail(`${name} made no drawing calls at any of its ${got.frames.length} samples`)
     continue
   }
 
@@ -312,7 +351,7 @@ for (const { dir, file } of sources) {
    */
   if (dir === FIXTURES && new Set(got.frames).size < 2) {
     fail(
-      `${name} is a fixture and draws the same thing at all ${SAMPLES} samples, so it exercises no animation`
+      `${name} is a fixture and draws the same thing at all ${got.frames.length} samples, so it exercises no animation`
     )
     continue
   }

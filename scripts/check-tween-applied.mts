@@ -46,16 +46,20 @@ function check(what: string, holds: () => boolean, brokenHolds: () => boolean) {
 
 /* ── recorder ─────────────────────────────────────────────────────────── */
 
+const round = (v: number) => Math.round(v * 1000) / 1000
+
 interface Seen {
   arcs: Array<{ x: number; y: number; r: number; style: string; alpha: number }>
   strokes: Array<{ style: string; width: number; alpha: number }>
   fills: Array<{ style: string; alpha: number }>
   texts: Array<{ text: string; x: number; y: number }>
   path: Array<[number, number]>
+  /** Transform calls, in order, so a rotate/scale can be read back exactly. */
+  moves: string[]
 }
 
 function recorder() {
-  const out: Seen = { arcs: [], strokes: [], fills: [], texts: [], path: [] }
+  const out: Seen = { arcs: [], strokes: [], fills: [], texts: [], path: [], moves: [] }
   let pending: { x: number; y: number; r: number } | null = null
 
   const state = {
@@ -123,8 +127,15 @@ function recorder() {
     rect() {},
     fillRect() {},
     drawImage() {},
-    translate() {},
-    rotate() {},
+    translate(x: number, y: number) {
+      out.moves.push(`translate ${round(x)} ${round(y)}`)
+    },
+    rotate(a: number) {
+      out.moves.push(`rotate ${round(a)}`)
+    },
+    scale(x: number, y: number) {
+      out.moves.push(`scale ${round(x)} ${round(y)}`)
+    },
     setLineDash() {},
     clip() {},
     createLinearGradient: () => ({ addColorStop() {} }),
@@ -358,48 +369,288 @@ check(
   }
 )
 
-/* ── what is NOT wired ────────────────────────────────────────────────── */
+/* ── rotate ───────────────────────────────────────────────────────────── */
+
+check(
+  "an untransformed element gets no transform calls at all",
+  () => draw(line, MID).moves.length === 0,
+  () => {
+    const spun = {
+      ...line,
+      tween: [{ property: "rotate", to: 90, at: 0, duration: 10, easing: "linear" }],
+    }
+    return draw(spun, 10).moves.length === 0
+  }
+)
+
+check(
+  "a `rotate` tween turns the element about its own centre, in degrees",
+  () => {
+    const spun = {
+      ...line,
+      tween: [{ property: "rotate", to: 90, at: 0, duration: 10, easing: "linear" }],
+    }
+    const moves = draw(spun, 10).moves
+    // The line runs 10%..90% at y=50%, so its mean is the frame centre:
+    // x = 960, y = 540 on a 1920x1080 box. Pivot there, turn, pivot back.
+    const quarter = round(Math.PI / 2)
+    return (
+      moves.length === 3 &&
+      moves[0] === "translate 960 540" &&
+      moves[1] === `rotate ${quarter}` &&
+      moves[2] === "translate -960 -540"
+    )
+  },
+  () => {
+    const half = {
+      ...line,
+      tween: [{ property: "rotate", to: 45, at: 0, duration: 10, easing: "linear" }],
+    }
+    const moves = draw(half, 10).moves
+    return moves[1] === `rotate ${round(Math.PI / 2)}`
+  }
+)
+
+check(
+  "half way through a rotation, the element is half turned",
+  () => {
+    const spun = {
+      ...line,
+      tween: [{ property: "rotate", to: 90, at: 0, duration: 10, easing: "linear" }],
+    }
+    return draw(spun, 5).moves[1] === `rotate ${round(Math.PI / 4)}`
+  },
+  () => {
+    const spun = {
+      ...line,
+      tween: [{ property: "rotate", to: 90, at: 0, duration: 10, easing: "linear" }],
+    }
+    return draw(spun, 5).moves[1] === `rotate ${round(Math.PI / 2)}`
+  }
+)
+
+check(
+  "an explicit `pivot` overrides the element's own centre",
+  () => {
+    const spun = {
+      ...line,
+      pivot: [0, 0],
+      tween: [{ property: "rotate", to: 90, at: 0, duration: 10, easing: "linear" }],
+    }
+    return draw(spun, 10).moves[0] === "translate 0 0"
+  },
+  () => {
+    const spun = {
+      ...line,
+      tween: [{ property: "rotate", to: 90, at: 0, duration: 10, easing: "linear" }],
+    }
+    return draw(spun, 10).moves[0] === "translate 0 0"
+  }
+)
+
+/* ── scale ────────────────────────────────────────────────────────────── */
+
+check(
+  "a `scale` tween grows the element about its centre",
+  () => {
+    const grown = {
+      ...line,
+      tween: [{ property: "scale", to: 3, at: 0, duration: 10, easing: "linear" }],
+    }
+    const moves = draw(grown, 10).moves
+    return (
+      moves.length === 3 &&
+      moves[0] === "translate 960 540" &&
+      moves[1] === "scale 3 3" &&
+      moves[2] === "translate -960 -540"
+    )
+  },
+  () => draw(line, MID).moves.length === 3
+)
+
+check(
+  "scale and rotate compose, pivot then turn then grow",
+  () => {
+    const both = {
+      ...line,
+      tween: [
+        { property: "rotate", to: 90, at: 0, duration: 10, easing: "linear" },
+        { property: "scale", to: 2, at: 0, duration: 10, easing: "linear" },
+      ],
+    }
+    const moves = draw(both, 10).moves
+    return moves.length === 4 && moves[1].startsWith("rotate") && moves[2] === "scale 2 2"
+  },
+  () => {
+    const one = {
+      ...line,
+      tween: [{ property: "scale", to: 2, at: 0, duration: 10, easing: "linear" }],
+    }
+    return draw(one, 10).moves.length === 4
+  }
+)
+
+check(
+  "an element scaled to nothing is skipped rather than handed a singular matrix",
+  () => {
+    const gone = {
+      ...line,
+      tween: [{ property: "scale", to: 0, at: 0, duration: 2, easing: "linear" }],
+    }
+    const out = draw(gone, 10)
+    return out.strokes.length === 0 && out.moves.length === 0
+  },
+  () => draw(line, MID).strokes.length === 0
+)
+
+check(
+  "the label follows a scaled shape but is not itself turned over",
+  () => {
+    const spun = {
+      ...marker,
+      tween: [{ property: "rotate", to: 180, at: 0, duration: 10, easing: "linear" }],
+      pivot: [50, 50],
+    }
+    const out = label(spun, 10)
+    // The words moved with the shape...
+    const plain = label({ ...marker, pivot: [50, 50] }, 10).texts[0]
+    const turned = out.texts[0]
+    // ...and no rotation was applied to the text itself.
+    return (
+      turned !== undefined &&
+      Math.abs(turned.x - plain.x) > 100 &&
+      out.moves.every((m) => !m.startsWith("rotate"))
+    )
+  },
+  () => {
+    const plain = label({ ...marker, pivot: [50, 50] }, 10).texts[0]
+    const same = label({ ...marker, pivot: [50, 50] }, 10).texts[0]
+    return Math.abs(same.x - plain.x) > 100
+  }
+)
+
+/* ── value: counting numbers ──────────────────────────────────────────── */
 
 /**
- * Pinned deliberately. These three are in the evaluator's property list and
- * no drawing path reads them yet. When one is wired, this fails and says so,
- * which is the point: a property that animates nothing must not be able to
- * sit in the list quietly, the way `kind: image` did.
+ * Geometry written out rather than `pos`.
+ *
+ * `pos` is sugar that `withSpaces` expands into a Point geometry when a
+ * document is loaded, and these helpers hand annotations straight to the
+ * drawing passes without that step - so a specimen using `pos` alone has no
+ * geometry and draws nothing. The fixture film uses `pos`; this does not.
  */
-const NOT_WIRED = ["rotate", "scale", "value"]
-
-for (const property of NOT_WIRED) {
-  check(
-    `\`${property}\` is still unwired (pinned, so wiring it fails here on purpose)`,
-    () => {
-      const subject = {
-        ...line,
-        tween: [{ property, to: 3, at: 0, duration: 10, easing: "linear" }],
-      }
-      const base = draw(line, MID)
-      const got = draw(subject, 10)
-      return (
-        JSON.stringify(got.strokes) === JSON.stringify(base.strokes) &&
-        JSON.stringify(got.path) === JSON.stringify(base.path)
-      )
-    },
-    () => {
-      const moved = {
-        ...line,
-        tween: [{ property: "weight", to: 9, at: 0, duration: 10, easing: "linear" }],
-      }
-      return (
-        JSON.stringify(draw(moved, 10).strokes) ===
-        JSON.stringify(draw(line, MID).strokes)
-      )
-    }
-  )
+const counter = {
+  id: "a",
+  kind: "text",
+  space: "canvas",
+  label: "{value} years",
+  geometry: { type: "Point", coordinates: [50, 50] },
+  style: { color: "#E6F4FA" },
+  tween: [{ property: "value", from: 0, to: 41, at: 0, duration: 10, easing: "linear" }],
 }
 
 check(
-  `the registry lists ${TWEENABLE.length} properties, ${TWEENABLE.length - NOT_WIRED.length} of them wired`,
-  () => NOT_WIRED.every((p) => TWEENABLE.includes(p as never)),
-  () => NOT_WIRED.every((p) => p === "nonsense")
+  "a `{value}` slot counts, in whole numbers when the document wrote whole numbers",
+  () => {
+    const quarter = label(counter, 2.5).texts[0].text
+    const end = label(counter, 10).texts[0].text
+    return quarter === "10 years" && end === "41 years"
+  },
+  () => label(counter, 2.5).texts[0].text === "41 years"
+)
+
+check(
+  "a counter keeps the decimals the document wrote, and no more",
+  () => {
+    const precise = {
+      ...counter,
+      label: "{value} cm",
+      tween: [
+        { property: "value", from: 0, to: 2.5, at: 0, duration: 10, easing: "linear" },
+      ],
+    }
+    return label(precise, 5).texts[0].text === "1.3 cm"
+  },
+  () => {
+    const precise = {
+      ...counter,
+      label: "{value} cm",
+      tween: [
+        { property: "value", from: 0, to: 2.5, at: 0, duration: 10, easing: "linear" },
+      ],
+    }
+    return label(precise, 5).texts[0].text === "1.25 cm"
+  }
+)
+
+check(
+  "a large counter is grouped in threes, the same way in every browser",
+  () => {
+    const big = {
+      ...counter,
+      label: "{value} lives",
+      tween: [
+        { property: "value", from: 0, to: 1800, at: 0, duration: 10, easing: "linear" },
+      ],
+    }
+    return label(big, 10).texts[0].text === "1,800 lives"
+  },
+  () => {
+    const big = {
+      ...counter,
+      label: "{value} lives",
+      tween: [
+        { property: "value", from: 0, to: 1800, at: 0, duration: 10, easing: "linear" },
+      ],
+    }
+    return label(big, 10).texts[0].text === "1800 lives"
+  }
+)
+
+check(
+  "a label with no `{value}` slot is untouched",
+  () => label({ ...counter, label: "no slot here" }, 5).texts[0].text === "no slot here",
+  () => label({ ...counter, label: "no slot here" }, 5).texts[0].text === "41 no slot here"
+)
+
+check(
+  "a `{value}` slot with nothing counting falls back to the declared value",
+  () => {
+    const still = { ...counter, value: 41, tween: undefined }
+    return label(still, 5).texts[0].text === "41 years"
+  },
+  () => {
+    const still = { ...counter, value: 41, tween: undefined }
+    return label(still, 5).texts[0].text === "{value} years"
+  }
+)
+
+check(
+  "a typewriter reveals the counted text, not the template",
+  () => {
+    const typed = {
+      ...counter,
+      enter: { type: "typewriter", delay: 0, duration: 10 },
+    }
+    // Half way through the reveal the text is a prefix of the counted
+    // string, and must never contain the literal slot.
+    const mid = label(typed, 5).texts[0].text
+    return !mid.includes("{value}") && "21 years".startsWith(mid)
+  },
+  () => {
+    const typed = {
+      ...counter,
+      enter: { type: "typewriter", delay: 0, duration: 10 },
+    }
+    const mid = label(typed, 5).texts[0].text
+    return mid.includes("{value}")
+  }
+)
+
+check(
+  `all ${TWEENABLE.length} tweenable properties are now applied`,
+  () => TWEENABLE.length === 9,
+  () => TWEENABLE.length === 99
 )
 
 console.log(`\n${probes} assertions, ${failures} failed, ${blind} blind\n`)

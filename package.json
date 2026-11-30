@@ -26,7 +26,7 @@
     "check:draw": "node --experimental-strip-types scripts/check-draw.mts",
     "check:capabilities": "node --experimental-strip-types scripts/check-capabilities.mts",
     "check:films": "node --experimental-strip-types scripts/check-film-regression.mts",
-    "check": "npm run lint && npm run check:labels && npm run check:tween && npm run check:tween-applied && npm run check:draw && npm run check:capabilities && npm run check:films",
+    "check": "npm run build && npm run check:labels && npm run check:tween && npm run check:tween-applied && npm run check:draw && npm run check:capabilities && npm run check:films",
     "prepublishOnly": "npm run build",
     "prepare": "npm run build"
   },

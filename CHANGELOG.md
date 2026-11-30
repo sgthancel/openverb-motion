@@ -19,13 +19,30 @@ borrow its draw-in, then switch the particles off.
 
 ### Added
 
-- **`tween`** — a list of property tracks on any annotation. `pos`, `radius`,
-  `opacity`, `color`, `weight` and `fill_opacity` are applied; each takes
-  `from` (optional — it defaults to whatever the element already is), `to`,
-  `at`, `duration`, `easing` and `repeat: { count, alternate }`. A `pos`
-  tween moves the label with the element. A `radius` tween is read in the
-  units the element declared, metres or percent, so the same track means the
-  same thing on a map and on a frame.
+- **`tween`** — a list of property tracks on any annotation. All nine
+  properties are applied: `pos`, `radius`, `opacity`, `color`, `weight`,
+  `fill_opacity`, `rotate`, `scale` and `value`. Each takes `from` (optional —
+  it defaults to whatever the element already is), `to`, `at`, `duration`,
+  `easing` and `repeat: { count, alternate }`. A `pos` tween moves the label
+  with the element. A `radius` tween is read in the units the element
+  declared, metres or percent, so the same track means the same thing on a
+  map and on a frame.
+- **`rotate` and `scale`**, with **`pivot`**. `rotate` is in degrees, because
+  nobody writes a storyboard in radians. Both turn about the mean of the
+  element's own vertices — not its bounding-box centre, which drifts away
+  from the shape on anything asymmetric — unless `pivot: [x, y]` says
+  otherwise. They compose: pivot, turn, grow. A label follows a transformed
+  shape but is never itself rotated, because words past 90 degrees cannot be
+  read. An element scaled to zero or below is skipped rather than handed a
+  singular matrix.
+- **`value`** — a counter. `label: "{value} years"` with a `value` track
+  replaces the slot with the reading. The precision follows what the
+  *document* wrote, so a track running to `41` counts in whole numbers and
+  one running to `2.5` counts to one decimal — interpolating and printing the
+  raw float would put "17.436666666666667 years" on the frame. Grouping is
+  written out rather than left to `toLocaleString`, so the same document does
+  not render "1,800" in one browser and "1.800" in another. A typewriter
+  reveals the counted text, not the template.
 - **`draw`** — a path that strokes itself on, with no particle flow: `draw:
   2`, `draw: true`, or `{ at, duration, easing }`. A polygon's fill arrives
   with its outline and the outline closes only once finished. `animate` is
@@ -39,7 +56,8 @@ borrow its draw-in, then switch the particles off.
   entry saying whether this version puts it on a canvas. The format requires
   unknown fields to round-trip, so the schema cannot be the thing that
   rejects an undrawable feature; this is. `kind: "image"` is recorded as not
-  drawn, and `rotate`, `scale` and `value` are recorded as not yet applied.
+  drawn. The registry is checked against the renderer in both directions, so
+  it cannot claim a capability that does nothing or deny one that works.
 - **Lint rules** sourced from that registry: `kind-not-drawn`,
   `unknown-tween-property`, `tween-not-drawn`, `unknown-easing`,
   `tween-malformed`, `tween-no-property`, `tween-no-target`,
@@ -67,12 +85,18 @@ borrow its draw-in, then switch the particles off.
 ### Internal
 
 - **`scripts/check-film-regression.mts`** — records every drawing call for
-  all twenty films plus this repo's fixtures, at nine timestamps each, and
-  hashes the trace. Any change to an existing film's output fails with the
-  film named. A fixture that draws the same thing at every sample fails too:
-  it would keep passing while the feature it protects rotted.
-- `npm run check` runs the whole suite: types, labels, evaluator, tween
-  application, stroke-on, capability conformance, film regression.
+  all twenty films plus this repo's fixtures, three samples inside every
+  scene, and hashes the trace. Any change to an existing film's output fails
+  with the film named. A fixture that draws the same thing at every sample
+  fails too: it would keep passing while the feature it protects rotted.
+  `MOTION_DIST` points it at another build, which is how the claim above is
+  established — the baseline was recorded from the compiled renderer at
+  `65f88c7` and the current one compared against it, rather than against a
+  snapshot written after the changes.
+- `npm run check` builds before testing. It ran `tsc --noEmit` first, which
+  never writes `dist`, so for a while the whole suite was passing against a
+  stale build — including a capability check comparing a registry against a
+  linter that reads the same registry. Both are fixed.
 
 ## [0.2.0] - 2026-11-03
 

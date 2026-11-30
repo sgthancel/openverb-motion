@@ -119,6 +119,7 @@ function recorder() {
     drawImage() {},
     translate() {},
     rotate() {},
+    scale() {},
     setLineDash() {},
     clip() {},
     createLinearGradient: () => ({ addColorStop() {} }),
