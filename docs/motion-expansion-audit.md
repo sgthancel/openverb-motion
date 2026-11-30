@@ -82,6 +82,19 @@ authorial choice, not duplication to be eliminated.
 The brief's actual theme request — more presets, design tokens, richer typography — is
 additive and is treated that way in category 8 and 9 below.
 
+### 1.2b Correction: exits were already better than I said
+
+An earlier version of this document stated that `exit` is used twice in 1,835
+annotations "because fade is all there is." **That was wrong.** `entranceAt`
+runs `exit` through the same `offsetFor` as `enter`, so `rise`, `fall`, `left`
+and `right` all work as exits today and always have.
+
+The accurate statement: `exit` appears on 2 of 1,835 annotations and both are
+`fade` — so the directional exits work and nobody has reached for them. That
+is an adoption fact, not a capability gap, and it changes what is worth
+building: the missing exits are the ones needing new machinery (`shrink`,
+`wipe`), not the directional ones.
+
 ### 1.3 A conflict in the brief worth naming
 
 The brief requires "the renderer should report when a feature is unsupported instead of
@@ -184,6 +197,7 @@ Complexity: S / M / L / XL. Demand = evidence from the 20 films.
 | 2 | Independent stroke drawing / path animation | **Part** | Stroke-on exists **only** inside `animate` flow (`draw-flow.ts:129`) | **224 of 272 animate blocks set `particles: 0`** | 1 | S |
 | 3 | Rotation, scaling, morphing, easing, transforms | **None** | `rotate()` only for arrowheads/particles/vehicles; no scale; no morph; no element easing | `finding-north` is about the sky turning around Polaris | 1 | M |
 | 4 | Sequencing, loops, staggering, synchronization | **Part** | Per-element `delay`+`duration` (1,485 uses); `stagger` exists | `stagger` used in **2 of 190 scenes**; delays hand-computed to 52s | 1 | M |
+| 4a | Exits | **Part** | `fade`, `rise`, `fall`, `left`, `right` all work on `exit` — see the correction below | `exit` used on **2 of 1,835**, both `fade` | 1 | S |
 | 5 | Emojis, SVG characters, expressions, gestures, actors | **None** | No actor concept of any kind | Social/historical films carry no human figures at all | 1, 13 | **XL** |
 | 6 | Native application components (browser, phone, terminal, editor, cursor, dashboard…) | **None** | No device or UI component concept | `the-execution-layer` argues about software with 124 text + 23 lines | 1, 13 | **XL** |
 | 7 | Expanded geometry, curves, arrows, dimensions, grids | **Part** | 4 shapes + smoothing. No arrow kind, no dash, no hatch, no gradient, no shadow, no arc/wedge, no rect, no bracket, no SVG import, no clip path | Arrows faked via flow; boxes faked via polygon (37 uses) | — | M |

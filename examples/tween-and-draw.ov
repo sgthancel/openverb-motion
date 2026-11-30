@@ -494,6 +494,71 @@ annotations:
       coordinates: [[20, 86], [80, 86]]
     style: { color: "#37474F", weight: 1.5 }
 
+  # ═══ 11 ═══ leaving, and the curve an arrival takes ══════════════════════
+  # `exit` has always handled fade, rise, fall, left and right - two of 1,835
+  # annotations across the twenty films use it, and both are fades, so these
+  # are capabilities nobody reached for rather than capabilities missing.
+  # `shrink` is new, and so is naming the curve on an arrival or a departure.
+
+  - id: a11_title
+    kind: text
+    emphasis: title
+    label: "exit: four directions, a fade, and a shrink"
+    pos: [50, 12]
+    style: { color: "#E6F4FA" }
+
+  - id: a11_fade
+    kind: text
+    emphasis: body
+    label: "fades"
+    pos: [20, 36]
+    style: { color: "#90A4AE" }
+    exit: { type: fade, duration: 2 }
+
+  - id: a11_fall
+    kind: text
+    emphasis: body
+    label: "falls away"
+    pos: [40, 36]
+    style: { color: "#81D4FA" }
+    exit: { type: fall, duration: 2 }
+
+  - id: a11_right
+    kind: text
+    emphasis: body
+    label: "slides out"
+    pos: [60, 36]
+    style: { color: "#4FC3F7" }
+    exit: { type: right, duration: 2 }
+
+  - id: a11_shrink
+    kind: text
+    emphasis: body
+    label: "shrinks"
+    pos: [80, 36]
+    style: { color: "#D9A05B" }
+    exit: { type: shrink, duration: 2 }
+
+  - id: a11_grow_in
+    kind: circle
+    radius: 7
+    label: "arrives by growing"
+    geometry: { type: Point, coordinates: [32, 66] }
+    style: { color: "#0F766E", fill_color: "#0F766E", fill_opacity: 0.2, weight: 2 }
+    # A shrink on the way IN is a grow into place, eased with a spring so it
+    # settles rather than stopping dead.
+    enter: { type: shrink, delay: 1, duration: 1.6, easing: spring }
+
+  - id: a11_bounce_in
+    kind: circle
+    radius: 7
+    label: "arrives on a bounce"
+    geometry: { type: Point, coordinates: [68, 66] }
+    style: { color: "#E2899B", fill_color: "#E2899B", fill_opacity: 0.2, weight: 2 }
+    # The curve named on an arrival. The linter had been validating this field
+    # for a while before the renderer read it.
+    enter: { type: rise, delay: 1, duration: 1.6, easing: bounce }
+
 scenes:
 
   - id: sc_01_draw
@@ -586,6 +651,15 @@ scenes:
       - { at: 10, emphasize: [] }
     content:
       caption: "The scene takes the floor away, then hands it back."
+
+  - id: sc_11_leaving
+    sequence: 11
+    title: "Leaving"
+    timing: { mode: fixed, intended: 8 }
+    annotation_ids:
+      [a11_title, a11_fade, a11_fall, a11_right, a11_shrink, a11_grow_in, a11_bounce_in]
+    content:
+      caption: "Exits land on the end of the window, so leaving finishes when the scene does."
 
 attribution:
   - "OpenVerb Motion"

@@ -25,9 +25,10 @@
     "check:tween-applied": "node --experimental-strip-types scripts/check-tween-applied.mts",
     "check:draw": "node --experimental-strip-types scripts/check-draw.mts",
     "check:focus": "node --experimental-strip-types scripts/check-focus.mts",
+    "check:entrance": "node --experimental-strip-types scripts/check-entrance.mts",
     "check:capabilities": "node --experimental-strip-types scripts/check-capabilities.mts",
     "check:films": "node --experimental-strip-types scripts/check-film-regression.mts",
-    "check": "npm run build && npm run check:labels && npm run check:tween && npm run check:tween-applied && npm run check:draw && npm run check:focus && npm run check:capabilities && npm run check:films",
+    "check": "npm run build && npm run check:labels && npm run check:tween && npm run check:tween-applied && npm run check:draw && npm run check:focus && npm run check:entrance && npm run check:capabilities && npm run check:films",
     "prepublishOnly": "npm run build",
     "prepare": "npm run build"
   },

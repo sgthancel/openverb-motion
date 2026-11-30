@@ -38,12 +38,22 @@ export interface Entrance {
    * a half-transparent bar at full height.
    */
   progress: number
+  /**
+   * How big the element is while arriving or leaving. 1 means life size.
+   *
+   * Only `shrink` moves it. Separate from `alpha` because a thing getting
+   * smaller and a thing getting fainter read as different events: one is
+   * going away, the other is being forgotten.
+   */
+  scale: number
 }
 
 interface Step {
   type: string
   delay: number
   duration: number
+  /** The curve, or undefined for this step kind's default. */
+  easing?: string
 }
 
 const DEFAULT_DURATION = 0.6
@@ -58,12 +68,18 @@ function stepOf(raw: unknown, fallbackDuration: number): Step | null {
     return { type: raw, delay: 0, duration: fallbackDuration }
   }
   if (typeof raw !== "object") return null
-  const block = raw as { type?: unknown; delay?: unknown; duration?: unknown }
+  const block = raw as {
+    type?: unknown
+    delay?: unknown
+    duration?: unknown
+    easing?: unknown
+  }
   const duration = Number(block.duration)
   return {
     type: typeof block.type === "string" ? block.type : "fade",
     delay: Math.max(0, Number(block.delay) || 0),
     duration: Number.isFinite(duration) && duration > 0 ? duration : fallbackDuration,
+    easing: typeof block.easing === "string" ? block.easing : undefined,
   }
 }
 
@@ -114,18 +130,25 @@ export function entranceAt(
   let dy = 0
   let reveal = 1
   let progress = 1
+  let scale = 1
 
   if (enter) {
     const from = window_.start + enter.delay
     if (now < from) {
       // Declared but not yet due: nothing on screen, and nothing drawn.
-      return { alpha: 0, dx: 0, dy: 0, reveal: 0, progress: 0 }
+      return { alpha: 0, dx: 0, dy: 0, reveal: 0, progress: 0, scale: 1 }
     }
     const t = Math.min(1, (now - from) / enter.duration)
-    const eased = easeOut(t)
+    // The step's own curve when it names one, else the arriving default.
+    const eased = easingFor(enter.easing ?? "ease-out")(t)
     progress = eased
     if (enter.type === "typewriter") {
       reveal = eased
+    } else if (enter.type === "shrink") {
+      // Arriving by `shrink` means growing INTO place: the name describes
+      // the shape of the move, and the exit is the half authors reach for.
+      scale = Math.max(0, eased)
+      alpha = Math.min(alpha, eased)
     } else {
       alpha = Math.min(alpha, eased)
       const start = offsetFor(enter.type, travel)
@@ -140,16 +163,31 @@ export function entranceAt(
     const begins = window_.end - exit.duration - exit.delay
     if (now > begins) {
       const t = Math.min(1, Math.max(0, (now - begins) / exit.duration))
-      const eased = easeOut(t)
-      alpha = Math.min(alpha, 1 - eased)
-      const away = offsetFor(exit.type, travel)
-      // Leaving the way it came would read as rewinding, so it continues.
-      dx -= away.dx * eased
-      dy -= away.dy * eased
+      const eased = easingFor(exit.easing ?? "ease-out")(t)
+      if (exit.type === "shrink") {
+        // Collapsing to nothing, and NOT also fading: the point of shrink is
+        // that the thing is gone rather than merely faint, and fading it as
+        // well leaves a ghost at a tenth of its size that reads as a
+        // rendering fault.
+        scale = Math.min(scale, Math.max(0, 1 - eased))
+      } else {
+        alpha = Math.min(alpha, 1 - eased)
+        const away = offsetFor(exit.type, travel)
+        // Leaving the way it came would read as rewinding, so it continues.
+        dx -= away.dx * eased
+        dy -= away.dy * eased
+      }
     }
   }
 
-  return { alpha: Math.max(0, Math.min(1, alpha)), dx, dy, reveal, progress }
+  return {
+    alpha: Math.max(0, Math.min(1, alpha)),
+    dx,
+    dy,
+    reveal,
+    progress,
+    scale: Math.max(0, scale),
+  }
 }
 
 /** How much of a label to draw, given a typewriter in progress. */

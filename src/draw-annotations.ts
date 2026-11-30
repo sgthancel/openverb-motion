@@ -256,10 +256,12 @@ function pivotOf(
 function applyTransform(
   context: CanvasRenderingContext2D,
   pivot: Point | null,
-  tweened: Tweened
+  tweened: Tweened,
+  /** An entrance's own scale, for `shrink`. Multiplied with the tween's. */
+  arriving = 1
 ): boolean {
   const spin = typeof tweened.rotate === "number" ? tweened.rotate : 0
-  const grow = typeof tweened.scale === "number" ? tweened.scale : 1
+  const grow = (typeof tweened.scale === "number" ? tweened.scale : 1) * arriving
   if (!spin && grow === 1) return false
   if (!pivot) return false
 
@@ -275,9 +277,15 @@ function applyTransform(
   return true
 }
 
-/** Is this element scaled out of existence? */
-function collapsed(tweened: Tweened): boolean {
-  return typeof tweened.scale === "number" && tweened.scale <= 0
+/**
+ * Is this element scaled out of existence?
+ *
+ * By a tween, or by a `shrink` exit that has finished. Either way there is
+ * nothing to draw and the canvas must not be handed a singular matrix.
+ */
+function collapsed(tweened: Tweened, arriving = 1): boolean {
+  const grow = (typeof tweened.scale === "number" ? tweened.scale : 1) * arriving
+  return grow <= 0
 }
 
 /* -- Counting numbers -------------------------------------------------- */
@@ -764,12 +772,17 @@ export function drawAnnotations(
 
     // Scaled to nothing is not on the frame. Drawing it would hand the
     // canvas a singular matrix.
-    if (collapsed(tweened)) continue
+    if (collapsed(tweened, motion?.scale ?? 1)) continue
 
     context.save()
     context.globalAlpha = alpha
     if (motion && (motion.dx || motion.dy)) context.translate(motion.dx, motion.dy)
-    applyTransform(context, pivotOf(annotation, geometry, tweened, place), tweened)
+    applyTransform(
+      context,
+      pivotOf(annotation, geometry, tweened, place),
+      tweened,
+      motion?.scale ?? 1
+    )
     context.lineCap = "round"
     context.lineJoin = "round"
 
@@ -972,7 +985,7 @@ export function drawAnnotationLabels(
     const paint = paintOf(annotation, tweened)
 
     // Scaled to nothing: no shape, and so no label either.
-    if (collapsed(tweened)) continue
+    if (collapsed(tweened, motion?.scale ?? 1)) continue
 
     // A typewriter shortens the words rather than dimming them.
     const worded = countedLabel(String(annotation.label), annotation, tweened)
@@ -1051,7 +1064,8 @@ export function drawAnnotationLabels(
     const turned = pivotOf(annotation, geometry, tweened, place)
     if (turned) {
       const spin = typeof tweened.rotate === "number" ? tweened.rotate : 0
-      const grow = typeof tweened.scale === "number" ? tweened.scale : 1
+      const grow =
+        (typeof tweened.scale === "number" ? tweened.scale : 1) * (motion?.scale ?? 1)
       if (spin || grow !== 1) {
         const radians = (spin * Math.PI) / 180
         const cos = Math.cos(radians)

@@ -51,7 +51,14 @@ borrow its draw-in, then switch the particles off.
 - **Six easing curves** — `linear`, `ease-in`, `ease-out`, `ease-in-out`,
   `spring` and `bounce`, shared by `enter`, `exit`, `tween` and `draw`.
   `ease-out` and `ease-in-out` are the curves that were already in the
-  renderer, transcribed unchanged.
+  renderer, transcribed unchanged, and they remain the defaults — so an
+  arrival that names no curve is pixel-identical to before.
+- **`shrink`** as an entrance and an exit type. On the way out it collapses
+  to nothing and deliberately does *not* also fade: a thing getting smaller
+  and a thing getting fainter read as different events, and doing both leaves
+  a ghost at a tenth of its size that looks like a rendering fault. On the
+  way in it is a grow into place. It composes with a `scale` tween rather
+  than overriding it.
 - **`scenes[].focus`** — a scene narrowing attention: a list of
   `{ at, emphasize, dim }` moments, each taking effect at its `at` and holding
   until the next, so a scene reads as a sequence of attentions rather than a
@@ -97,6 +104,26 @@ borrow its draw-in, then switch the particles off.
   comment saying so, and nothing drew it. It validated, linted clean and
   rendered nothing. It is now reported as `kind-not-drawn`, an error, naming
   the `media` registry as the path that works.
+- **`enter.easing` and `exit.easing` were being read by the linter and
+  ignored by the renderer.** `stepOf` dropped the field, so an author who
+  named a curve on an arrival got the default and a lint pass that said the
+  document was fine. A linter approving a field the renderer ignores is worse
+  than no linter, because it tells the author the thing works. Both halves
+  honour it now.
+- The capability registry listed seven entrance types and **nothing executed
+  any of them** — the same shape as the `image` bug, in a vocabulary nobody
+  had got round to checking. Every entry is now run, and each must produce an
+  effect distinguishable from a plain fade.
+
+### Corrected
+
+- An earlier draft of `docs/motion-expansion-audit.md` said `exit` is used
+  twice in 1,835 annotations "because fade is all there is." That was wrong:
+  `exit` has always run through the same `offsetFor` as `enter`, so `rise`,
+  `fall`, `left` and `right` all worked as exits. The accurate reading is that
+  both uses happen to be fades — an adoption fact, not a capability gap — and
+  it changes what was worth building here: `shrink`, which needed new
+  machinery, rather than the directional exits, which did not.
 
 ### Changed
 

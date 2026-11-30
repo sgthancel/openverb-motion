@@ -75,6 +75,7 @@ export const ENTRANCE_CAPABILITIES: Capability[] = [
   yes("left"),
   yes("right"),
   yes("typewriter"),
+  yes("shrink"),
 ]
 
 /** Easing curves, for `enter`, `exit`, `tween` and `draw`. */
