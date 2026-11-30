@@ -559,6 +559,72 @@ annotations:
     # for a while before the renderer read it.
     enter: { type: rise, delay: 1, duration: 1.6, easing: bounce }
 
+  # ═══ 12 ═══ groups ══════════════════════════════════════════════════════
+  # Four marks on a dial, swung round the dial's centre rather than each
+  # spinning in place. That distinction is the whole reason groups exist, and
+  # it is the part an author cannot write by hand without computing the mean
+  # of eight coordinates by eye.
+  #
+  # `a12_hand` is a member AND carries a track of its own, which comes last
+  # and therefore wins: it stays put while the rest of the group turns.
+
+  - id: a12_title
+    kind: text
+    emphasis: title
+    label: "groups: one shared pivot, not four"
+    pos: [50, 12]
+    style: { color: "#E6F4FA" }
+
+  - id: a12_n
+    kind: marker
+    label: "N"
+    pos: [50, 34]
+    style: { color: "#4FC3F7" }
+
+  - id: a12_e
+    kind: marker
+    label: "E"
+    pos: [68, 56]
+    style: { color: "#81D4FA" }
+
+  - id: a12_s
+    kind: marker
+    label: "S"
+    pos: [50, 78]
+    style: { color: "#0F766E" }
+
+  - id: a12_w
+    kind: marker
+    label: "W"
+    pos: [32, 56]
+    style: { color: "#D9A05B" }
+
+  - id: a12_hand
+    kind: line
+    smooth: false
+    label: "held still"
+    geometry:
+      type: LineString
+      coordinates: [[50, 56], [50, 38]]
+    style: { color: "#E2899B", weight: 2.5 }
+    # Pulled out of the group move: its own track lands after the group's and
+    # names the same property, so this one does not turn.
+    tween:
+      - property: rotate
+        to: 0
+        at: 1
+        duration: 5
+
+groups:
+  - id: g_dial
+    members: [a12_n, a12_e, a12_s, a12_w, a12_hand]
+    tween:
+      - property: rotate
+        to: 180
+        at: 1
+        duration: 5
+        easing: ease-in-out
+
 scenes:
 
   - id: sc_01_draw
@@ -660,6 +726,14 @@ scenes:
       [a11_title, a11_fade, a11_fall, a11_right, a11_shrink, a11_grow_in, a11_bounce_in]
     content:
       caption: "Exits land on the end of the window, so leaving finishes when the scene does."
+
+  - id: sc_12_groups
+    sequence: 12
+    title: "Together"
+    timing: { mode: fixed, intended: 8 }
+    annotation_ids: [a12_title, a12_n, a12_e, a12_s, a12_w, a12_hand]
+    content:
+      caption: "Swung round the dial's centre, not each spinning in place."
 
 attribution:
   - "OpenVerb Motion"

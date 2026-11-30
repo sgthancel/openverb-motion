@@ -158,7 +158,133 @@ export function withSpaces(doc: GeoStoryDocument): GeoStoryAnnotation[] {
     } as GeoStoryAnnotation
   })
 
-  return withStagger(doc, resolved)
+  return withStagger(doc, withGroups(doc, resolved))
+}
+
+/**
+ * A `groups` entry turned into a tween on each of its members.
+ *
+ * WHY THIS IS A DOCUMENT TRANSFORM AND NOT RENDERER CODE. A group is several
+ * elements turning, growing or moving together about one shared point. The
+ * renderer can already do all of that per element - `tween` moves the
+ * properties and `pivot` says what to move them about - so a group needs no
+ * new drawing path. It needs the tween distributing and the pivot agreeing.
+ *
+ * That makes it a pure function over the document, testable without a canvas,
+ * and it means every host that reads `tween` gets groups for free rather than
+ * needing a second implementation. `withStagger` below is the same idea for
+ * time, and was the precedent.
+ *
+ * THE PIVOT IS THE POINT. Rotating four elements each about their own centre
+ * spins them in place; rotating them about a shared centre swings them round
+ * each other. The second is what a group means, and it is the only part an
+ * author cannot already write by hand without computing a mean by eye.
+ *
+ * A member's own tracks are appended AFTER the group's, so where both name
+ * the same property the member wins - the same "later track wins" rule the
+ * evaluator already follows, which is what lets one element be pulled out of
+ * a group move. A member that declares its own `pivot` keeps it.
+ */
+function withGroups(
+  doc: GeoStoryDocument,
+  annotations: GeoStoryAnnotation[]
+): GeoStoryAnnotation[] {
+  const groups = (doc as { groups?: unknown }).groups
+  if (!Array.isArray(groups) || !groups.length) return annotations
+
+  const byId = new Map(annotations.map((a) => [String(a.id), a]))
+  /** Per member: the tracks to prepend, and the pivot to share. */
+  const added = new Map<string, { tracks: unknown[]; pivot?: [number, number] }>()
+
+  for (const raw of groups) {
+    if (!raw || typeof raw !== "object") continue
+    const group = raw as {
+      members?: unknown
+      tween?: unknown
+      pivot?: unknown
+    }
+    const members = Array.isArray(group.members) ? group.members.map(String) : []
+    const tracks = Array.isArray(group.tween) ? group.tween : []
+    if (!members.length || !tracks.length) continue
+
+    const pivot = pivotForGroup(group.pivot, members, byId)
+
+    for (const id of members) {
+      if (!byId.has(id)) continue
+      const already = added.get(id)
+      if (already) {
+        // Two groups claiming one element: both moves apply, in the order
+        // the document lists the groups.
+        already.tracks.push(...tracks)
+        if (!already.pivot && pivot) already.pivot = pivot
+      } else {
+        added.set(id, { tracks: [...tracks], pivot: pivot ?? undefined })
+      }
+    }
+  }
+  if (!added.size) return annotations
+
+  return annotations.map((annotation) => {
+    const extra = added.get(String(annotation.id))
+    if (!extra) return annotation
+
+    const loose = annotation as GeoStoryAnnotation & {
+      tween?: unknown
+      pivot?: unknown
+    }
+    const own = Array.isArray(loose.tween) ? loose.tween : []
+
+    return {
+      ...annotation,
+      tween: [...extra.tracks, ...own],
+      ...(loose.pivot === undefined && extra.pivot ? { pivot: extra.pivot } : {}),
+    } as GeoStoryAnnotation
+  })
+}
+
+/**
+ * The point a group turns about: what it declared, or the mean of every
+ * vertex its members have between them.
+ *
+ * The mean of the VERTICES rather than of the members' centres, so a long
+ * line and a single marker do not weigh the same. A bounding-box centre was
+ * the alternative and drifts off the shape on anything asymmetric, which is
+ * the same reasoning the per-element pivot follows.
+ */
+function pivotForGroup(
+  declared: unknown,
+  members: string[],
+  byId: Map<string, GeoStoryAnnotation>
+): [number, number] | null {
+  if (Array.isArray(declared) && declared.length === 2) {
+    return [Number(declared[0]), Number(declared[1])]
+  }
+
+  let x = 0
+  let y = 0
+  let n = 0
+  for (const id of members) {
+    const member = byId.get(id)
+    const geometry = member?.geometry as
+      | { type?: string; coordinates?: unknown }
+      | undefined
+    if (!geometry || !Array.isArray(geometry.coordinates)) continue
+
+    const points: unknown[] =
+      geometry.type === "Point"
+        ? [geometry.coordinates]
+        : geometry.type === "Polygon"
+          ? ((geometry.coordinates[0] as unknown[]) ?? [])
+          : (geometry.coordinates as unknown[])
+
+    for (const point of points) {
+      if (!Array.isArray(point) || point.length < 2) continue
+      x += Number(point[0])
+      y += Number(point[1])
+      n++
+    }
+  }
+  return n ? [x / n, y / n] : null
 }
 
 /**

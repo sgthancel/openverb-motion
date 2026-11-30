@@ -121,6 +121,68 @@ export function lintGeoStory(doc: GeoStoryDocument): Finding[] {
     seen.add(id)
   }
 
+  // ── groups ────────────────────────────────────────────────────────────────
+  // A group distributes a tween across its members about a shared pivot. The
+  // failure modes are quiet ones: a member that does not exist is skipped, and
+  // a group with no tween distributes nothing, so neither draws anything wrong
+  // - it simply does not happen.
+  const groups = (doc as Anno).groups
+  if (groups !== undefined) {
+    if (!Array.isArray(groups)) {
+      add("groups-not-a-list", "error", "(document)",
+        "`groups` is a list. A single object here is ignored entirely.")
+    } else {
+      const spaceOfId = new Map<string, string>()
+      for (const a of annotations) {
+        const id = String(a?.id ?? "")
+        if (id) spaceOfId.set(id, String(a.space ?? defaultSpace))
+      }
+
+      groups.forEach((raw, index) => {
+        const where = `group[${index}]`
+        if (!raw || typeof raw !== "object") {
+          add("group-malformed", "error", where, "A group has to be an object with `members` and a `tween`.")
+          return
+        }
+        const group = raw as Anno
+        const members = Array.isArray(group.members) ? group.members.map(String) : []
+        const named = String(group.id ?? where)
+
+        if (!Array.isArray(group.members)) {
+          add("group-no-members", "error", named,
+            "`members` is a list of annotation ids. Without it the group moves nothing.")
+        } else if (!members.length) {
+          add("group-no-members", "warn", named, "This group lists no members, so it moves nothing.")
+        }
+
+        if (group.tween === undefined) {
+          add("group-no-tween", "warn", named,
+            "This group has no `tween`, so there is nothing to distribute to its members and it has no effect.")
+        } else if (!Array.isArray(group.tween)) {
+          add("tween-not-a-list", "error", named,
+            "A group's `tween` is a list of property tracks. A single object here is ignored entirely.")
+        }
+
+        const spaces = new Set<string>()
+        for (const id of members) {
+          if (!seen.has(id)) {
+            add("group-member-missing", "error", named,
+              `"${id}" is a member of this group and is not an annotation, so it is skipped and the group's shared pivot is computed without it.`)
+          } else {
+            spaces.add(spaceOfId.get(id) ?? defaultSpace)
+          }
+        }
+
+        // Degrees and percentages-of-frame cannot be averaged together, so a
+        // pivot computed across both is somewhere neither of them is.
+        if (spaces.size > 1 && group.pivot === undefined) {
+          add("group-mixed-spaces", "error", named,
+            `This group's members are addressed in more than one space (${[...spaces].sort().join(" and ")}), so the shared pivot averages degrees with percentages and lands nowhere. Declare \`pivot\` explicitly, or keep a group to one space.`)
+        }
+      })
+    }
+  }
+
   // ── references and lifetimes ──────────────────────────────────────────────
   const referencedIn = new Map<string, number[]>()
   windows.forEach((w, index) => {

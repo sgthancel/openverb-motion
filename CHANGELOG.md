@@ -59,6 +59,23 @@ borrow its draw-in, then switch the particles off.
   a ghost at a tenth of its size that looks like a rendering fault. On the
   way in it is a grow into place. It composes with a `scale` tween rather
   than overriding it.
+- **`groups`** — several elements turning, growing or moving together about
+  one shared point. `{ id, members, tween, pivot? }`, where the pivot
+  defaults to the mean of every vertex the members have between them.
+
+  That shared pivot is the whole reason groups exist: rotating four elements
+  each about its own centre spins them in place, and rotating them about a
+  common centre swings them round each other. The second is what a group
+  means, and it is the only part an author cannot already write by hand
+  without averaging coordinates by eye.
+
+  It adds no drawing path. A group compiles down to a `tween` and a `pivot` on
+  each member — a pure function over the document, testable without a canvas,
+  and every host that already reads `tween` gets groups without implementing
+  them. The member's own tracks are appended *after* the group's, so where
+  both name the same property the member wins and one element can be pulled
+  out of the move. Two groups claiming one element apply both, in document
+  order. A member's own `pivot` survives.
 - **`scenes[].focus`** — a scene narrowing attention: a list of
   `{ at, emphasize, dim }` moments, each taking effect at its `at` and holding
   until the next, so a scene reads as a sequence of attentions rather than a
@@ -88,8 +105,13 @@ borrow its draw-in, then switch the particles off.
   `draw-needs-a-path`, `focus-outside-scene`, `focus-dim-out-of-range`,
   `focus-after-the-scene`, `focus-not-a-list`, `focus-malformed`,
   `focus-emphasize-not-a-list`, `focus-emphasizes-nothing`,
-  `focus-dims-nothing`. A document asking for something this renderer will
+  `focus-dims-nothing`, `groups-not-a-list`, `group-malformed`,
+  `group-no-members`, `group-no-tween`, `group-member-missing`,
+  `group-mixed-spaces`. A document asking for something this renderer will
   not draw is now told, rather than left with a blank frame.
+  `group-mixed-spaces` is an error: members addressed in degrees and members
+  addressed in percentages-of-frame cannot be averaged, so a pivot computed
+  across both lands somewhere neither of them is.
   `focus-outside-scene` is an error for a reason worth stating: emphasising
   an id that is not in the scene lights nothing and dims everything that
   *is*, so the mistake makes the whole scene quiet rather than one thing
