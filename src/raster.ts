@@ -33,6 +33,7 @@ import {
   roleOf,
 } from "./draw-annotations"
 import { annotationWindow } from "./flow"
+import { easingFor } from "./tween"
 import {
   PAGE_COLOUR,
   chromeAt,
@@ -137,9 +138,8 @@ function resolve(
   return { center: camera.center, zoom: Math.min(camera.zoom, maxZoom) }
 }
 
-function easeInOut(t: number): number {
-  return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2
-}
+/** The shared curve, not a third copy of it. Formula unchanged. */
+const easeInOut = easingFor("ease-in-out")
 
 /** How long the camera takes to arrive, by transition. */
 const FLIGHT: Record<GeoCamera["transition"], number> = {

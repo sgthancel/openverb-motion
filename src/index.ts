@@ -35,9 +35,16 @@ export * from "./space"
 
 // ─── Motion ───────────────────────────────────────────────────────────────
 // How a line draws itself and what travels along it; how an annotation
-// arrives. Pure.
+// arrives and how it changes once it has. Pure.
 export * from "./flow"
 export * from "./entrance"
+export * from "./tween"
+
+// ─── What this renderer draws ─────────────────────────────────────────────
+// One list per vocabulary, each saying whether this version puts it on a
+// canvas. Read by the linter, and by anything generating documents that
+// would rather ask than guess. Pure.
+export * from "./capabilities"
 
 // ─── Look ─────────────────────────────────────────────────────────────────
 // Presets, scales, and the colours a document does not name. Pure.

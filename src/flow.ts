@@ -12,6 +12,7 @@
  * check without a canvas in the way.
  */
 import type { GeoStoryAnnotation, GeoStoryFlow } from "@openverb/geostory"
+import { easingFor } from "./tween"
 
 export interface FlowDefaults {
   direction: "forward" | "reverse" | "both"
@@ -152,9 +153,8 @@ export function pointAt(
   }
 }
 
-function easeInOut(t: number): number {
-  return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2
-}
+/** The shared curve, not a third copy of it. Formula unchanged. */
+const easeInOut = easingFor("ease-in-out")
 
 export interface FlowFrame {
   /** How far along the path the line has been drawn, 0 to 1. */

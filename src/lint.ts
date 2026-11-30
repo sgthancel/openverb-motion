@@ -23,6 +23,15 @@ import { sceneWindows } from "./timeline"
 import { FONT_ROLES, PRESETS, firstFamily } from "./theme"
 import type { GeoStoryDocument } from "@openverb/geostory"
 
+import {
+  EASING_CAPABILITIES,
+  ENTRANCE_CAPABILITIES,
+  KIND_CAPABILITIES,
+  TWEEN_CAPABILITIES,
+  namesOf,
+  shortfall,
+} from "./capabilities"
+
 export type Severity = "error" | "warn"
 
 export interface Finding {
@@ -34,10 +43,16 @@ export interface Finding {
 }
 
 /** Annotation kinds the renderer draws. Anything else is silently skipped. */
-const KINDS = ["text", "line", "polygon", "marker", "circle", "chart", "image"]
+const KINDS = namesOf(KIND_CAPABILITIES)
 
 /** Entrances `entranceAt` understands. Anything else falls back to a fade. */
-const ENTER_TYPES = ["fade", "rise", "fall", "left", "right", "typewriter"]
+const ENTER_TYPES = namesOf(ENTRANCE_CAPABILITIES)
+
+/** Easing curves this renderer has. */
+const EASINGS = namesOf(EASING_CAPABILITIES)
+
+/** Properties a tween may name, drawn or not. */
+const TWEEN_NAMES = namesOf(TWEEN_CAPABILITIES)
 
 /** Emphasis names the default theme scale carries. */
 const EMPHASIS = ["display", "title", "body", "caption"]
@@ -181,6 +196,12 @@ export function lintGeoStory(doc: GeoStoryDocument): Finding[] {
     const kind = String(a.kind ?? "")
     if (kind && !KINDS.includes(kind)) {
       add("unknown-kind", "warn", id, `kind "${kind}" is not one the renderer draws, so this is skipped silently.`)
+    } else if (kind) {
+      const missing = shortfall(KIND_CAPABILITIES, kind)
+      if (missing) {
+        add("kind-not-drawn", "error", id,
+          `kind "${kind}" is part of the format but this renderer does not draw it, so this element is silently absent. ${missing}`)
+      }
     }
 
     // `at` is WHEN, in seconds. A position written there blanks the element.
@@ -209,6 +230,74 @@ export function lintGeoStory(doc: GeoStoryDocument): Finding[] {
     if (enterType !== undefined && !ENTER_TYPES.includes(String(enterType))) {
       add("unknown-enter-type", "warn", id,
         `enter.type "${enterType}" is not understood, so it falls back to a fade.`)
+    }
+
+    for (const [field, step] of [
+      ["enter", a.enter],
+      ["exit", a.exit],
+      ["draw", a.draw],
+    ] as Array<[string, Anno | undefined]>) {
+      const easing = step && typeof step === "object" ? step.easing : undefined
+      if (easing !== undefined && !EASINGS.includes(String(easing))) {
+        add("unknown-easing", "warn", id,
+          `${field}.easing "${easing}" is not a curve this renderer has, so it falls back. Available: ${EASINGS.join(", ")}.`)
+      }
+    }
+
+    // ── tweens ──────────────────────────────────────────────────────────────
+    // A tween is the one place an author can name a property, so it is the
+    // one place a typo silently animates nothing.
+    const tween = a.tween
+    if (tween !== undefined) {
+      if (!Array.isArray(tween)) {
+        add("tween-not-a-list", "error", id,
+          "`tween` is a list of property tracks. A single object here is ignored entirely.")
+      } else {
+        tween.forEach((raw, index) => {
+          const where = `${id} tween[${index}]`
+          if (!raw || typeof raw !== "object") {
+            add("tween-malformed", "error", where, "A tween track has to be an object with a `property` and a `to`.")
+            return
+          }
+          const track = raw as Anno
+          const property = track.property
+
+          if (property === undefined) {
+            add("tween-no-property", "error", where, "This track names no `property`, so it is dropped.")
+          } else if (!TWEEN_NAMES.includes(String(property))) {
+            add("unknown-tween-property", "warn", where,
+              `property "${property}" is not one the renderer animates, so this track does nothing. Available: ${TWEEN_NAMES.join(", ")}.`)
+          } else {
+            const missing = shortfall(TWEEN_CAPABILITIES, property)
+            if (missing) {
+              add("tween-not-drawn", "warn", where,
+                `property "${property}" is understood but this renderer does not apply it yet, so this track does nothing. ${missing}`)
+            }
+          }
+
+          if (track.to === undefined) {
+            add("tween-no-target", "error", where, "This track has no `to`, so there is nothing to move towards and it is dropped.")
+          }
+          if (track.easing !== undefined && !EASINGS.includes(String(track.easing))) {
+            add("unknown-easing", "warn", where,
+              `easing "${track.easing}" is not a curve this renderer has, so it falls back. Available: ${EASINGS.join(", ")}.`)
+          }
+          if (track.duration !== undefined && !(Number(track.duration) > 0)) {
+            add("tween-zero-duration", "warn", where,
+              "A duration of zero or less is replaced by the default rather than snapping instantly.")
+          }
+        })
+      }
+    }
+
+    // `animate` claims a line for the flow pass, which never reads `draw`.
+    if (a.draw !== undefined && a.animate) {
+      add("draw-with-animate", "warn", id,
+        "`animate` sends this line to the flow renderer, which ignores `draw`. Use one or the other: `draw` for a plain stroke-on, `animate` for particles travelling it.")
+    }
+    if (a.draw !== undefined && !["line", "polygon"].includes(kind)) {
+      add("draw-needs-a-path", "warn", id,
+        `\`draw\` strokes a path on and ${kind || "this kind"} has none, so it does nothing.`)
     }
 
     if (a.emphasis !== undefined && !EMPHASIS.includes(String(a.emphasis))) {

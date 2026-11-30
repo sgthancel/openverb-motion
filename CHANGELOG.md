@@ -5,6 +5,75 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-11-29
+
+Elements can change after they arrive. Until now an entrance was the only
+thing that happened to an annotation: it faded or slid in, and then it was
+frozen for the rest of its window. The only property this renderer
+interpolated over time was the geographic camera — and a canvas document has
+no camera, so in practice nothing moved at all.
+
+The twenty Motion films showed what that cost. **224 of their 272 `animate`
+blocks set `particles: 0`**: they declare a whole particle flow purely to
+borrow its draw-in, then switch the particles off.
+
+### Added
+
+- **`tween`** — a list of property tracks on any annotation. `pos`, `radius`,
+  `opacity`, `color`, `weight` and `fill_opacity` are applied; each takes
+  `from` (optional — it defaults to whatever the element already is), `to`,
+  `at`, `duration`, `easing` and `repeat: { count, alternate }`. A `pos`
+  tween moves the label with the element. A `radius` tween is read in the
+  units the element declared, metres or percent, so the same track means the
+  same thing on a map and on a frame.
+- **`draw`** — a path that strokes itself on, with no particle flow: `draw:
+  2`, `draw: true`, or `{ at, duration, easing }`. A polygon's fill arrives
+  with its outline and the outline closes only once finished. `animate` is
+  untouched and still supported; this is the plain way to say the plain
+  thing.
+- **Six easing curves** — `linear`, `ease-in`, `ease-out`, `ease-in-out`,
+  `spring` and `bounce`, shared by `enter`, `exit`, `tween` and `draw`.
+  `ease-out` and `ease-in-out` are the curves that were already in the
+  renderer, transcribed unchanged.
+- **A capability registry** (`CAPABILITIES`) — one list per vocabulary, each
+  entry saying whether this version puts it on a canvas. The format requires
+  unknown fields to round-trip, so the schema cannot be the thing that
+  rejects an undrawable feature; this is. `kind: "image"` is recorded as not
+  drawn, and `rotate`, `scale` and `value` are recorded as not yet applied.
+- **Lint rules** sourced from that registry: `kind-not-drawn`,
+  `unknown-tween-property`, `tween-not-drawn`, `unknown-easing`,
+  `tween-malformed`, `tween-no-property`, `tween-no-target`,
+  `tween-not-a-list`, `tween-zero-duration`, `draw-with-animate`,
+  `draw-needs-a-path`. A document asking for something this renderer will
+  not draw is now told, rather than left with a blank frame.
+- **`examples/tween-and-draw.ov`** — the feature fixture, one scene per
+  capability. It ships in this commit rather than ahead of it, because a
+  demonstration document for syntax no renderer honours renders as nothing.
+
+### Fixed
+
+- `kind: "image"` was listed among the kinds this renderer draws, under a
+  comment saying so, and nothing drew it. It validated, linted clean and
+  rendered nothing. It is now reported as `kind-not-drawn`, an error, naming
+  the `media` registry as the path that works.
+
+### Changed
+
+- `easeOut` and `easeInOut` were written out three times, in `entrance.ts`,
+  `flow.ts` and `raster.ts`. They are one shared implementation now. The
+  formulas are unchanged and the film regression check proves it: all twenty
+  films draw call-for-call identically.
+
+### Internal
+
+- **`scripts/check-film-regression.mts`** — records every drawing call for
+  all twenty films plus this repo's fixtures, at nine timestamps each, and
+  hashes the trace. Any change to an existing film's output fails with the
+  film named. A fixture that draws the same thing at every sample fails too:
+  it would keep passing while the feature it protects rotted.
+- `npm run check` runs the whole suite: types, labels, evaluator, tween
+  application, stroke-on, capability conformance, film regression.
+
 ## [0.2.0] - 2026-11-03
 
 Seven themes instead of three, and a typeface per role rather than one for

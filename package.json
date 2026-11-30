@@ -1,6 +1,6 @@
 {
   "name": "@openverb/motion",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Renders OpenVerb .ov documents to frames and video \u2014 the drawing half of the GeoStory format",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -21,6 +21,12 @@
     "build": "tsc",
     "lint": "tsc --noEmit",
     "check:labels": "node --experimental-strip-types scripts/check-placed-labels.mts",
+    "check:tween": "node --experimental-strip-types scripts/check-tween.mts",
+    "check:tween-applied": "node --experimental-strip-types scripts/check-tween-applied.mts",
+    "check:draw": "node --experimental-strip-types scripts/check-draw.mts",
+    "check:capabilities": "node --experimental-strip-types scripts/check-capabilities.mts",
+    "check:films": "node --experimental-strip-types scripts/check-film-regression.mts",
+    "check": "npm run lint && npm run check:labels && npm run check:tween && npm run check:tween-applied && npm run check:draw && npm run check:capabilities && npm run check:films",
     "prepublishOnly": "npm run build",
     "prepare": "npm run build"
   },

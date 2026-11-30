@@ -20,6 +20,8 @@
  * existing fade. Nothing already written changes.
  */
 
+import { easingFor } from "./tween"
+
 export interface Entrance {
   /** Replaces the caller's default window fade. */
   alpha: number
@@ -65,10 +67,14 @@ function stepOf(raw: unknown, fallbackDuration: number): Step | null {
   }
 }
 
-/** Fast at first and settling at the end, which is how things arrive. */
-function easeOut(t: number): number {
-  return 1 - Math.pow(1 - t, 3)
-}
+/**
+ * Fast at first and settling at the end, which is how things arrive.
+ *
+ * Now the shared curve rather than a local copy, so an entrance and a tween
+ * ease identically. The formula is unchanged, and the evaluator's own check
+ * asserts it against this original to keep it that way.
+ */
+const easeOut = easingFor("ease-out")
 
 /**
  * Where a sliding element starts, per direction.

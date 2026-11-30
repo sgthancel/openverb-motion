@@ -1,0 +1,355 @@
+name: tween-and-draw
+version: 1.0.0
+profile: geostory
+description: The feature fixture for element tweens and stroke-on drawing
+
+# ─────────────────────────────────────────────────────────────────────────────
+# A FEATURE FIXTURE, NOT A FILM.
+#
+# One scene per capability, each exercising exactly one thing, so that when a
+# regression appears it names itself. It is deliberately plain: nobody is
+# meant to watch it.
+#
+# WHY THIS FILE SHIPS WITH THE CODE AND NOT BEFORE IT. A demonstration
+# document for syntax no renderer honours is not a demonstration - it renders
+# as nothing, silently, which is the exact failure `kind: image` is. So every
+# field used below is one this version actually draws, and the capability
+# registry in src/capabilities.ts is the list that says so.
+#
+# NOT EXERCISED HERE, because this renderer does not apply them yet:
+#   tween property `rotate`   - nothing rotates an element
+#   tween property `scale`    - nothing scales an element
+#   tween property `value`    - no label interpolates a number
+# The linter reports all three as `tween-not-drawn`, so a document asking for
+# them is told rather than left with a still frame. When one is wired, a scene
+# for it belongs here in the same commit.
+#
+# Canvas space throughout: coordinates are percentages of a 16:9 frame,
+# [0, 0] top left and [100, 100] bottom right. No basemap, no places, no
+# camera - so this is also a check that the frame renderer needs no geography.
+# ─────────────────────────────────────────────────────────────────────────────
+
+story:
+  title: "Tween and Draw"
+  author: "OpenVerb Motion"
+  tags: ["fixture", "animation"]
+
+settings:
+  default_space: canvas
+  default_duration: 8
+  default_transition: cut
+  loop: false
+
+theme:
+  preset: midnight
+
+basemaps: []
+audio: []
+media: []
+layers: []
+places: []
+
+annotations:
+
+  # ═══ 01 ═══ stroke-on ════════════════════════════════════════════════════
+  # The thing 224 of the 272 `animate` blocks in the existing films were
+  # faking by declaring a particle flow and setting `particles: 0`.
+
+  - id: a01_title
+    kind: text
+    emphasis: title
+    label: "draw: a line that strokes itself on"
+    pos: [50, 14]
+    style: { color: "#E6F4FA" }
+
+  - id: a01_line
+    kind: line
+    smooth: false
+    draw: { at: 0.5, duration: 3, easing: ease-in-out }
+    geometry:
+      type: LineString
+      coordinates: [[10, 40], [90, 40]]
+    style: { color: "#4FC3F7", weight: 3 }
+
+  - id: a01_curve
+    kind: line
+    draw: { at: 1, duration: 4, easing: linear }
+    label: "and a curve, linearly"
+    geometry:
+      type: LineString
+      coordinates: [[10, 62], [30, 56], [50, 68], [70, 54], [90, 60]]
+    style: { color: "#81D4FA", weight: 2.5 }
+
+  - id: a01_short
+    kind: line
+    smooth: false
+    # The shorthand: seconds, nothing else.
+    draw: 2
+    geometry:
+      type: LineString
+      coordinates: [[10, 80], [90, 80]]
+    style: { color: "#90A4AE", weight: 2 }
+
+  # ═══ 02 ═══ a polygon drawing its outline ════════════════════════════════
+  # The fill fades in with the outline rather than popping, and the outline
+  # only closes once it is finished.
+
+  - id: a02_title
+    kind: text
+    emphasis: title
+    label: "A polygon closes only when it is done"
+    pos: [50, 14]
+    style: { color: "#E6F4FA" }
+
+  - id: a02_box
+    kind: polygon
+    smooth: false
+    draw: { at: 0.5, duration: 4, easing: ease-in-out }
+    geometry:
+      type: Polygon
+      coordinates: [[[25, 32], [75, 32], [75, 78], [25, 78], [25, 32]]]
+    style: { color: "#0F766E", fill_color: "#0F766E", fill_opacity: 0.25, weight: 2.5 }
+
+  # ═══ 03 ═══ pos ══════════════════════════════════════════════════════════
+  # A marker that travels, with its label following. In the films this had to
+  # be a separate marker per scene.
+
+  - id: a03_title
+    kind: text
+    emphasis: title
+    label: "tween pos: one marker, travelling"
+    pos: [50, 14]
+    style: { color: "#E6F4FA" }
+
+  - id: a03_rule
+    kind: line
+    smooth: false
+    draw: { at: 0, duration: 1 }
+    geometry:
+      type: LineString
+      coordinates: [[10, 50], [90, 50]]
+    style: { color: "#37474F", weight: 1.5 }
+
+  - id: a03_runner
+    kind: marker
+    label: "here"
+    pos: [10, 50]
+    style: { color: "#D9A05B" }
+    tween:
+      - property: pos
+        to: [90, 50]
+        at: 1
+        duration: 6
+        easing: ease-in-out
+
+  # ═══ 04 ═══ radius ═══════════════════════════════════════════════════════
+  # Read in the units the element declared: a percentage of the frame here,
+  # metres on the ground for a geographic circle.
+
+  - id: a04_title
+    kind: text
+    emphasis: title
+    label: "tween radius: growing, and pulsing"
+    pos: [50, 14]
+    style: { color: "#E6F4FA" }
+
+  - id: a04_grow
+    kind: circle
+    radius: 2
+    geometry: { type: Point, coordinates: [32, 55] }
+    style: { color: "#4FC3F7", fill_color: "#4FC3F7", fill_opacity: 0.18, weight: 2 }
+    tween:
+      - property: radius
+        to: 14
+        at: 0.5
+        duration: 4
+        easing: spring
+
+  - id: a04_pulse
+    kind: circle
+    radius: 8
+    geometry: { type: Point, coordinates: [68, 55] }
+    style: { color: "#E2899B", fill_color: "#E2899B", fill_opacity: 0.12, weight: 2 }
+    tween:
+      # Alternating with an even count returns to where it began, so the
+      # circle is exactly its declared size again when the scene ends.
+      - property: radius
+        to: 12
+        at: 0.5
+        duration: 1.4
+        easing: ease-in-out
+        repeat: { count: 4, alternate: true }
+
+  # ═══ 05 ═══ colour, weight, opacity, fill ════════════════════════════════
+
+  - id: a05_title
+    kind: text
+    emphasis: title
+    label: "tween color, weight, opacity, fill_opacity"
+    pos: [50, 14]
+    style: { color: "#E6F4FA" }
+
+  - id: a05_colour
+    kind: line
+    smooth: false
+    label: "colour"
+    geometry:
+      type: LineString
+      coordinates: [[12, 38], [88, 38]]
+    style: { color: "#4FC3F7", weight: 3 }
+    tween:
+      - property: color
+        to: "#D9674A"
+        at: 0.5
+        duration: 4
+        easing: linear
+
+  - id: a05_weight
+    kind: line
+    smooth: false
+    label: "weight"
+    geometry:
+      type: LineString
+      coordinates: [[12, 54], [88, 54]]
+    style: { color: "#81D4FA", weight: 1 }
+    tween:
+      - property: weight
+        to: 9
+        at: 0.5
+        duration: 4
+        easing: ease-out
+
+  - id: a05_fade
+    kind: line
+    smooth: false
+    label: "opacity"
+    geometry:
+      type: LineString
+      coordinates: [[12, 70], [88, 70]]
+    style: { color: "#90A4AE", weight: 3 }
+    tween:
+      - property: opacity
+        to: 0.15
+        at: 0.5
+        duration: 4
+        easing: linear
+
+  - id: a05_fill
+    kind: circle
+    radius: 9
+    label: "fill_opacity"
+    geometry: { type: Point, coordinates: [50, 86] }
+    style: { color: "#0F766E", fill_color: "#0F766E", fill_opacity: 0.05, weight: 2 }
+    tween:
+      - property: fill_opacity
+        to: 0.75
+        at: 0.5
+        duration: 4
+        easing: linear
+
+  # ═══ 06 ═══ the easing curves, side by side ══════════════════════════════
+  # Six markers released together. The spacing between them at any instant IS
+  # the difference between the curves, which is the only honest way to show it.
+
+  - id: a06_title
+    kind: text
+    emphasis: title
+    label: "Six curves, released together"
+    pos: [50, 14]
+    style: { color: "#E6F4FA" }
+
+  - id: a06_linear
+    kind: marker
+    label: "linear"
+    pos: [12, 30]
+    style: { color: "#90A4AE" }
+    tween: [{ property: pos, to: [88, 30], at: 1, duration: 5, easing: linear }]
+
+  - id: a06_in
+    kind: marker
+    label: "ease-in"
+    pos: [12, 42]
+    style: { color: "#81D4FA" }
+    tween: [{ property: pos, to: [88, 42], at: 1, duration: 5, easing: ease-in }]
+
+  - id: a06_out
+    kind: marker
+    label: "ease-out"
+    pos: [12, 54]
+    style: { color: "#4FC3F7" }
+    tween: [{ property: pos, to: [88, 54], at: 1, duration: 5, easing: ease-out }]
+
+  - id: a06_inout
+    kind: marker
+    label: "ease-in-out"
+    pos: [12, 66]
+    style: { color: "#0F766E" }
+    tween: [{ property: pos, to: [88, 66], at: 1, duration: 5, easing: ease-in-out }]
+
+  - id: a06_spring
+    kind: marker
+    label: "spring"
+    pos: [12, 78]
+    style: { color: "#D9A05B" }
+    tween: [{ property: pos, to: [88, 78], at: 1, duration: 5, easing: spring }]
+
+  - id: a06_bounce
+    kind: marker
+    label: "bounce"
+    pos: [12, 90]
+    style: { color: "#E2899B" }
+    tween: [{ property: pos, to: [88, 90], at: 1, duration: 5, easing: bounce }]
+
+scenes:
+
+  - id: sc_01_draw
+    sequence: 1
+    title: "Stroke-on"
+    timing: { mode: fixed, intended: 6 }
+    annotation_ids: [a01_title, a01_line, a01_curve, a01_short]
+    content:
+      caption: "`draw` strokes a path on. No particle flow, no `particles: 0`."
+
+  - id: sc_02_polygon
+    sequence: 2
+    title: "A polygon drawn"
+    timing: { mode: fixed, intended: 6 }
+    annotation_ids: [a02_title, a02_box]
+    content:
+      caption: "The fill arrives with the outline; the outline closes last."
+
+  - id: sc_03_pos
+    sequence: 3
+    title: "Travelling"
+    timing: { mode: fixed, intended: 8 }
+    annotation_ids: [a03_title, a03_rule, a03_runner]
+    content:
+      caption: "One marker moving, and its label moving with it."
+
+  - id: sc_04_radius
+    sequence: 4
+    title: "Growing"
+    timing: { mode: fixed, intended: 7 }
+    annotation_ids: [a04_title, a04_grow, a04_pulse]
+    content:
+      caption: "A radius tween is read in the units the element declared."
+
+  - id: sc_05_paint
+    sequence: 5
+    title: "Paint"
+    timing: { mode: fixed, intended: 6 }
+    annotation_ids: [a05_title, a05_colour, a05_weight, a05_fade, a05_fill]
+    content:
+      caption: "Colour mixes through rgb; opacity scales the fade already there."
+
+  - id: sc_06_easings
+    sequence: 6
+    title: "Curves"
+    timing: { mode: fixed, intended: 8 }
+    annotation_ids:
+      [a06_title, a06_linear, a06_in, a06_out, a06_inout, a06_spring, a06_bounce]
+    content:
+      caption: "Released together. The gaps between them are the curves."
+
+attribution:
+  - "OpenVerb Motion"

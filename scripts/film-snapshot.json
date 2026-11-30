@@ -1,0 +1,86 @@
+{
+  "tween-and-draw": {
+    "hash": "c54b1776964945c3",
+    "calls": 204
+  },
+  "finding-north-paper": {
+    "hash": "9927cf8cbaf17d2e",
+    "calls": 681
+  },
+  "finding-north": {
+    "hash": "f9d89402c1bf7531",
+    "calls": 681
+  },
+  "lines-of-latitude-paper": {
+    "hash": "921eccad614c9919",
+    "calls": 1271
+  },
+  "lines-of-latitude": {
+    "hash": "99e49b3293ae83cb",
+    "calls": 1271
+  },
+  "lines-of-longitude-paper": {
+    "hash": "86265362e1b0dfc0",
+    "calls": 2659
+  },
+  "lines-of-longitude": {
+    "hash": "588ccf65e1f381fa",
+    "calls": 2659
+  },
+  "openverb-canvas": {
+    "hash": "0b7d18737d232a28",
+    "calls": 617
+  },
+  "openverb-paper": {
+    "hash": "0c58289ec1ca6adc",
+    "calls": 617
+  },
+  "openverb-policy-gate": {
+    "hash": "a803c23a0f1cd35d",
+    "calls": 879
+  },
+  "openverb-stdlib-paper": {
+    "hash": "a72895a0c904965f",
+    "calls": 950
+  },
+  "openverb-stdlib": {
+    "hash": "5336b386c6a9e384",
+    "calls": 950
+  },
+  "openverb-the-standard": {
+    "hash": "95598df561022406",
+    "calls": 872
+  },
+  "the-age-of-vulnerability": {
+    "hash": "e67e5b55117bc6ed",
+    "calls": 754
+  },
+  "the-blue-dot-paper": {
+    "hash": "26d1a93d71448dcf",
+    "calls": 3324
+  },
+  "the-blue-dot": {
+    "hash": "a40f50aa32daa047",
+    "calls": 3324
+  },
+  "the-execution-layer-paper": {
+    "hash": "01293d70995f0e39",
+    "calls": 491
+  },
+  "the-execution-layer": {
+    "hash": "c3d9baa09a164eea",
+    "calls": 491
+  },
+  "the-flight-that-never-reached-eleuthera": {
+    "hash": "27f6bdd5b95d5fe7",
+    "calls": 1032
+  },
+  "the-invisible-architecture": {
+    "hash": "79b6de5e53d2cfb3",
+    "calls": 254
+  },
+  "the-year-knowledge-got-cheap": {
+    "hash": "b6d05295fc3df66a",
+    "calls": 69
+  }
+}

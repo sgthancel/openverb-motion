@@ -14,7 +14,7 @@
  * all but research" are the content; a dot with no words is decoration.
  */
 import type { GeoStoryAnnotation } from "@openverb/geostory"
-import { annotationWindow, smooth, type Point } from "./flow"
+import { annotationWindow, smooth, measure, pointAt, type Point } from "./flow"
 import type { FlowScene, Project } from "./draw-flow"
 import {
   canvasProjector,
@@ -25,6 +25,41 @@ import {
 import { entranceAt, revealText } from "./entrance"
 import { DEFAULT_THEME, fontFor, type Theme } from "./theme"
 import { chartOf, drawChart } from "./draw-chart"
+import { drawOf, drawnAt, tweenedAt, type Tweened } from "./tween"
+
+/**
+ * Lay a path down, or the first `fraction` of one.
+ *
+ * At 1 this is the plain path every line has always drawn - same calls, same
+ * order - so an annotation without `draw` is unaffected. Below 1 it walks the
+ * measured length and finishes on an interpolated tip, which is how the flow
+ * pass has always drawn its reveal; doing it the same way means a line looks
+ * identical whether it draws itself on with `draw` or with a particle flow
+ * that has its particles switched off.
+ */
+function tracePath(
+  context: CanvasRenderingContext2D,
+  points: Point[],
+  fraction: number
+): void {
+  context.beginPath()
+  context.moveTo(points[0].x, points[0].y)
+
+  if (fraction >= 1) {
+    for (let i = 1; i < points.length; i++) {
+      context.lineTo(points[i].x, points[i].y)
+    }
+    return
+  }
+
+  const lengths = measure(points)
+  const to = lengths[lengths.length - 1] * fraction
+  for (let i = 1; i < points.length && lengths[i] <= to; i++) {
+    context.lineTo(points[i].x, points[i].y)
+  }
+  const tip = pointAt(points, lengths, to)
+  context.lineTo(tip.x, tip.y)
+}
 
 /** Style, with the format's optional fields resolved. */
 interface Paint {
@@ -34,7 +69,14 @@ interface Paint {
   weight: number
 }
 
-function paintOf(annotation: GeoStoryAnnotation): Paint {
+/**
+ * The style an element declares, before anything animates it.
+ *
+ * Kept separate from `paintOf` so a tween has a base to move FROM: a track
+ * written `{ property: color, to: "#fff" }` with no `from` means "from
+ * whatever this element already is", and this is where that is read.
+ */
+function declaredPaint(annotation: GeoStoryAnnotation): Paint {
   // fill_color is not in the published type but the examples use it, and the
   // format requires unknown fields to survive parsing - so it is here.
   const style = (annotation.style ?? {}) as {
@@ -51,6 +93,90 @@ function paintOf(annotation: GeoStoryAnnotation): Paint {
     fillOpacity: Number(style.fill_opacity ?? 0.15),
     weight: Number(style.weight ?? 2),
   }
+}
+
+/**
+ * The paint actually used this frame: what was declared, then whatever a
+ * tween has moved since.
+ *
+ * `tweened` is empty for every element that declares no tween, which is all
+ * 1,835 annotations in the existing films - so this returns the declared
+ * paint unchanged and nothing already written moves.
+ */
+function paintOf(annotation: GeoStoryAnnotation, tweened: Tweened = {}): Paint {
+  const base = declaredPaint(annotation)
+  if (!Object.keys(tweened).length) return base
+
+  const color = typeof tweened.color === "string" ? tweened.color : base.color
+  return {
+    color,
+    // A tweened colour carries the fill with it unless the document named a
+    // fill of its own, which is the same rule `fill_color` already follows.
+    fill:
+      typeof tweened.color === "string" && base.fill === base.color
+        ? color
+        : base.fill,
+    fillOpacity:
+      typeof tweened.fill_opacity === "number"
+        ? tweened.fill_opacity
+        : base.fillOpacity,
+    weight: typeof tweened.weight === "number" ? tweened.weight : base.weight,
+  }
+}
+
+/**
+ * Where an element is this frame, in its own space's units.
+ *
+ * A `pos` tween moves a point. Degrees for a geographic element, percentages
+ * of the frame for a canvas one - the same units the geometry was written
+ * in, because the tween replaces the coordinate rather than offsetting the
+ * pixels it became.
+ */
+function pointOf(
+  coordinates: [number, number],
+  tweened: Tweened
+): [number, number] {
+  const moved = tweened.pos
+  return Array.isArray(moved) && moved.length === 2
+    ? [Number(moved[0]), Number(moved[1])]
+    : coordinates
+}
+
+/**
+ * What every tweenable property is before a tween touches it.
+ *
+ * A track with no `from` means "from whatever this element already is", and
+ * the evaluator SKIPS a property it has no base for rather than snapping to
+ * the target - which is the right rule, and means an incomplete base here
+ * silently disables the tween. `pos` and `radius` were missing from the first
+ * version of this and both tweens did nothing at all while the colour and
+ * weight ones worked, so: every property the renderer honours gets a base,
+ * and `check-tween-applied.mts` reads each one back off the canvas.
+ */
+function baseOf(annotation: GeoStoryAnnotation, paint: Paint): Tweened {
+  const base: Tweened = {
+    color: paint.color,
+    weight: paint.weight,
+    fill_opacity: paint.fillOpacity,
+    opacity: 1,
+  }
+
+  const geometry = coordsOf(annotation)
+  if (geometry.type === "Point" && Array.isArray(geometry.coordinates)) {
+    const [x, y] = geometry.coordinates as [number, number]
+    base.pos = [Number(x), Number(y)]
+  }
+
+  // Metres on the ground, or a percentage of the frame. The base is the
+  // declared NUMBER rather than the pixels it becomes, so a tween is read in
+  // the same units the document wrote - and a circle starting at nothing
+  // still has somewhere to grow from.
+  const declaredRadius = isCanvas(annotation)
+    ? (annotation as { radius?: unknown }).radius
+    : (annotation as { radius_m?: unknown }).radius_m
+  base.radius = Number(declaredRadius) || 0
+
+  return base
 }
 
 /* -- Leader lines ------------------------------------------------------ */
@@ -413,7 +539,7 @@ export function drawAnnotations(
     const outOf = (window_.end - now) / 0.5
     const fade = Math.max(0, Math.min(1, into, outOf))
     const motion = entranceAt(annotation, window_, now, frame)
-    const alpha = motion ? motion.alpha : fade
+    let alpha = motion ? motion.alpha : fade
     if (alpha <= 0.01) continue
 
     const place = isCanvas(annotation) ? onCanvas : project
@@ -431,7 +557,25 @@ export function drawAnnotations(
       continue
     }
 
-    const paint = paintOf(annotation)
+    /**
+     * What a tween has moved this frame.
+     *
+     * The base is the element's own declared style, so a track with no
+     * `from` moves from what the document drew rather than from zero.
+     * Empty for an element with no `tween`, which is every annotation in
+     * the twenty existing films.
+     */
+    const declared = declaredPaint(annotation)
+    const tweened = tweenedAt(annotation, window_, now, baseOf(annotation, declared))
+    const paint = paintOf(annotation, tweened)
+
+    // An `opacity` tween scales whatever the window fade and the entrance
+    // already arrived at, rather than replacing it: a half-faded element
+    // being tweened to a third should be a sixth, not a third.
+    if (typeof tweened.opacity === "number") alpha *= tweened.opacity
+    if (alpha <= 0.001) {
+      continue
+    }
     const geometry = coordsOf(annotation)
     const leader = leaderOf(annotation)
 
@@ -447,12 +591,28 @@ export function drawAnnotations(
     context.lineJoin = "round"
 
     if (annotation.kind === "circle" && geometry.type === "Point") {
-      const [lng, lat] = geometry.coordinates as [number, number]
+      const [lng, lat] = pointOf(geometry.coordinates as [number, number], tweened)
       const centre = place(lng, lat)
-      // Metres on the ground, or a percentage of a frame that has none.
+      /**
+       * Metres on the ground, or a percentage of a frame that has none.
+       *
+       * A `radius` tween is read in whichever of those units the element
+       * declared, so the same track means the same thing on a map and on a
+       * frame. Handing the tweened value to the existing unit functions is
+       * what keeps that true, rather than scaling the pixels afterwards -
+       * which would divide by zero on a circle growing from nothing.
+       */
+      const grown = typeof tweened.radius === "number" ? tweened.radius : undefined
       const radius = isCanvas(annotation)
-        ? canvasRadius(annotation, frame)
-        : metresToPixels(Number(annotation.radius_m) || 0, lat, zoom)
+        ? canvasRadius(
+            grown === undefined ? annotation : { ...annotation, radius: grown },
+            frame
+          )
+        : metresToPixels(
+            grown === undefined ? Number(annotation.radius_m) || 0 : grown,
+            lat,
+            zoom
+          )
 
       if (radius >= 1) {
         context.beginPath()
@@ -471,7 +631,7 @@ export function drawAnnotations(
       edge = radius
       fallback = { x: centre.x, y: centre.y - radius - 14 * scale, align: "center" }
     } else if (annotation.kind === "marker" && geometry.type === "Point") {
-      const [lng, lat] = geometry.coordinates as [number, number]
+      const [lng, lat] = pointOf(geometry.coordinates as [number, number], tweened)
       const at = place(lng, lat)
       const size = Math.max(4, 5.5 * scale)
 
@@ -507,16 +667,30 @@ export function drawAnnotations(
           smoothingFor(annotation)
         )
 
-        context.beginPath()
-        context.moveTo(points[0].x, points[0].y)
-        for (let i = 1; i < points.length; i++) {
-          context.lineTo(points[i].x, points[i].y)
+        // `draw` strokes the path on over time. Absent, this is 1 and every
+        // call below is the one it always was.
+        const draw = drawOf(annotation)
+        const drawn = draw ? drawnAt(draw, window_, now) : 1
+        if (drawn <= 0) {
+          // Not yet begun. A line that has not started drawing is not on the
+          // frame at all - not a full line at zero opacity, which would still
+          // claim its label's space and show through a glow.
+          context.restore()
+          continue
         }
 
-        if (annotation.kind === "polygon") {
-          context.closePath()
+        const closed = annotation.kind === "polygon"
+        tracePath(context, points, drawn)
+
+        // Only a finished polygon closes its outline. Part-way through, the
+        // stroke stays open - `fill` closes the region implicitly without
+        // adding that last segment to the stroke, which is the difference
+        // between a shape being drawn and a shape that has snapped shut.
+        if (closed && drawn >= 1) context.closePath()
+
+        if (closed) {
           context.fillStyle = paint.fill
-          context.globalAlpha = alpha * paint.fillOpacity
+          context.globalAlpha = alpha * paint.fillOpacity * drawn
           context.fill()
           context.globalAlpha = alpha
         }
@@ -584,7 +758,7 @@ export function drawAnnotationLabels(
     const outOf = (window_.end - now) / 0.5
     const fade = Math.max(0, Math.min(1, into, outOf))
     const motion = entranceAt(annotation, window_, now, frame)
-    const alpha = motion ? motion.alpha : fade
+    let alpha = motion ? motion.alpha : fade
     if (alpha <= 0.01) continue
 
     // A typewriter shortens the words rather than dimming them.
@@ -596,7 +770,32 @@ export function drawAnnotationLabels(
     const place = isCanvas(annotation) ? onCanvas : project
     if (!place) continue
 
-    const paint = paintOf(annotation)
+    // A label must not arrive before the shape it names. `drawAnnotations`
+    // skips a line whose stroke-on has not begun, and this pass has to agree
+    // or the words hang in the air with nothing under them - the one failure
+    // mode of a two-pass renderer where the passes disagree about a window.
+    const drawing = drawOf(annotation)
+    if (drawing && drawnAt(drawing, window_, now) <= 0) continue
+
+    /**
+     * What a tween has moved this frame.
+     *
+     * The base is the element's own declared style, so a track with no
+     * `from` moves from what the document drew rather than from zero.
+     * Empty for an element with no `tween`, which is every annotation in
+     * the twenty existing films.
+     */
+    const declared = declaredPaint(annotation)
+    const tweened = tweenedAt(annotation, window_, now, baseOf(annotation, declared))
+    const paint = paintOf(annotation, tweened)
+
+    // An `opacity` tween scales whatever the window fade and the entrance
+    // already arrived at, rather than replacing it: a half-faded element
+    // being tweened to a third should be a sixth, not a third.
+    if (typeof tweened.opacity === "number") alpha *= tweened.opacity
+    if (alpha <= 0.001) {
+      continue
+    }
     const geometry = coordsOf(annotation)
     const leader = leaderOf(annotation)
 
@@ -605,7 +804,7 @@ export function drawAnnotationLabels(
     let fallback: { x: number; y: number; align: CanvasTextAlign } | null = null
 
     if (geometry.type === "Point") {
-      const [lng, lat] = geometry.coordinates as [number, number]
+      const [lng, lat] = pointOf(geometry.coordinates as [number, number], tweened)
       const at = place(lng, lat)
       anchor = at
 
