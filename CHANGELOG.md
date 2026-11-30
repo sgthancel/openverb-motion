@@ -52,6 +52,22 @@ borrow its draw-in, then switch the particles off.
   `spring` and `bounce`, shared by `enter`, `exit`, `tween` and `draw`.
   `ease-out` and `ease-in-out` are the curves that were already in the
   renderer, transcribed unchanged.
+- **`scenes[].focus`** — a scene narrowing attention: a list of
+  `{ at, emphasize, dim }` moments, each taking effect at its `at` and holding
+  until the next, so a scene reads as a sequence of attentions rather than a
+  set of windows. An empty `emphasize` hands the floor back. One scene of
+  `the-execution-layer` holds 124 text elements, every one at full strength
+  from the moment it arrives, because there was no way to say "these two, and
+  quieten the rest" — the most common move in explainer film and the format
+  could not express it.
+
+  It belongs to the scene, not the element: the same element is the subject at
+  one moment and background at the next, which it cannot be if the emphasis is
+  written on the element. All three passes obey it, the flow layer included —
+  without that, dimming a scene would quieten the static elements and leave
+  the moving one shouting, which is the reverse of what an author means.
+  Only the scene actually on screen dims, so an element whose window spans
+  several scenes is dimmed by the one showing it rather than by all of them.
 - **A capability registry** (`CAPABILITIES`) — one list per vocabulary, each
   entry saying whether this version puts it on a canvas. The format requires
   unknown fields to round-trip, so the schema cannot be the thing that
@@ -62,8 +78,15 @@ borrow its draw-in, then switch the particles off.
   `unknown-tween-property`, `tween-not-drawn`, `unknown-easing`,
   `tween-malformed`, `tween-no-property`, `tween-no-target`,
   `tween-not-a-list`, `tween-zero-duration`, `draw-with-animate`,
-  `draw-needs-a-path`. A document asking for something this renderer will
+  `draw-needs-a-path`, `focus-outside-scene`, `focus-dim-out-of-range`,
+  `focus-after-the-scene`, `focus-not-a-list`, `focus-malformed`,
+  `focus-emphasize-not-a-list`, `focus-emphasizes-nothing`,
+  `focus-dims-nothing`. A document asking for something this renderer will
   not draw is now told, rather than left with a blank frame.
+  `focus-outside-scene` is an error for a reason worth stating: emphasising
+  an id that is not in the scene lights nothing and dims everything that
+  *is*, so the mistake makes the whole scene quiet rather than one thing
+  loud.
 - **`examples/tween-and-draw.ov`** — the feature fixture, one scene per
   capability. It ships in this commit rather than ahead of it, because a
   demonstration document for syntax no renderer honours renders as nothing.

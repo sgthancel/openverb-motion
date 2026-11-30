@@ -443,6 +443,57 @@ annotations:
         duration: 5
         easing: ease-out
 
+  # ═══ 10 ═══ focus ════════════════════════════════════════════════════════
+  # Six elements arrive together, then the scene takes the floor away from
+  # five of them and gives it to one at a time. This belongs to the SCENE
+  # rather than to the elements: the same element is the subject at one
+  # moment and background at the next, which it cannot be if the emphasis is
+  # written on the element.
+
+  - id: a10_title
+    kind: text
+    emphasis: title
+    label: "scene focus: one at a time"
+    pos: [50, 12]
+    style: { color: "#E6F4FA" }
+
+  - id: a10_one
+    kind: text
+    emphasis: body
+    label: "the first thing"
+    pos: [50, 32]
+    style: { color: "#4FC3F7" }
+
+  - id: a10_two
+    kind: text
+    emphasis: body
+    label: "the second thing"
+    pos: [50, 46]
+    style: { color: "#81D4FA" }
+
+  - id: a10_three
+    kind: text
+    emphasis: body
+    label: "the third thing"
+    pos: [50, 60]
+    style: { color: "#D9A05B" }
+
+  - id: a10_four
+    kind: text
+    emphasis: body
+    label: "the fourth thing"
+    pos: [50, 74]
+    style: { color: "#E2899B" }
+
+  - id: a10_rule
+    kind: line
+    smooth: false
+    draw: { at: 0, duration: 1 }
+    geometry:
+      type: LineString
+      coordinates: [[20, 86], [80, 86]]
+    style: { color: "#37474F", weight: 1.5 }
+
 scenes:
 
   - id: sc_01_draw
@@ -517,6 +568,24 @@ scenes:
     annotation_ids: [a09_title, a09_whole, a09_decimal, a09_grouped]
     content:
       caption: "The precision follows the document; the grouping is not the host's."
+
+  - id: sc_10_focus
+    sequence: 10
+    title: "Attention"
+    timing: { mode: fixed, intended: 12 }
+    annotation_ids:
+      [a10_title, a10_one, a10_two, a10_three, a10_four, a10_rule]
+    # Each step takes effect at its `at` and holds until the next, so the
+    # scene reads as a sequence of attentions. The last step names nobody,
+    # which hands the floor back to everything.
+    focus:
+      - { at: 2, emphasize: [a10_one], dim: 0.2 }
+      - { at: 4, emphasize: [a10_two], dim: 0.2 }
+      - { at: 6, emphasize: [a10_three], dim: 0.2 }
+      - { at: 8, emphasize: [a10_four], dim: 0.2 }
+      - { at: 10, emphasize: [] }
+    content:
+      caption: "The scene takes the floor away, then hands it back."
 
 attribution:
   - "OpenVerb Motion"

@@ -12,6 +12,8 @@
  */
 import { canvasProjector, isCanvas, smoothingFor } from "./space"
 import type { GeoStoryAnnotation } from "@openverb/geostory"
+import type { FocusStep } from "./flow"
+import { focusAt } from "./flow"
 import {
   annotationWindow,
   flowAt,
@@ -31,6 +33,8 @@ export interface FlowScene {
   start: number
   end: number
   annotationIds: string[]
+  /** Moments where this scene narrows attention. Absent means it never does. */
+  focus?: FocusStep[]
 }
 
 /** Where a coordinate falls, in context pixels. */
@@ -111,7 +115,14 @@ export function drawFlow(
 
     const elapsed = now - window_.start
     const frame = flowAt(settings, elapsed, window_.end - window_.start, total)
-    if (frame.alpha <= 0.01) continue
+
+    // An animated line obeys the scene's focus like anything else. Without
+    // this, dimming a scene would quieten its static elements and leave the
+    // moving ones at full strength - which is the reverse of what an author
+    // means, since the moving one draws the most attention of all.
+    const loudness = focusAt(annotation, scenes, now)
+    const alpha = frame.alpha * loudness
+    if (alpha <= 0.01) continue
 
     context.save()
     context.lineCap = "round"
@@ -138,18 +149,18 @@ export function drawFlow(
       context.stroke()
     }
 
-    context.globalAlpha = frame.alpha * 0.35
+    context.globalAlpha = alpha * 0.35
     context.strokeStyle = "#06121c"
     context.lineWidth = (settings.width + 2.5) * scale
     trace()
 
-    context.globalAlpha = frame.alpha * 0.85
+    context.globalAlpha = alpha * 0.85
     context.strokeStyle = settings.color
     context.lineWidth = settings.width * scale
     trace()
 
     // Then the particles travelling it.
-    context.globalAlpha = frame.alpha
+    context.globalAlpha = alpha
     context.fillStyle = settings.color
     for (const offset of frame.offsets) {
       drawParticle(context, pointAt(projected, lengths, offset), settings, scale)

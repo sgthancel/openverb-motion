@@ -32,7 +32,7 @@ import {
   emphasisOf,
   roleOf,
 } from "./draw-annotations"
-import { annotationWindow } from "./flow"
+import { annotationWindow, focusStepsOf } from "./flow"
 import { easingFor } from "./tween"
 import {
   PAGE_COLOUR,
@@ -913,6 +913,7 @@ export function flowScenesFor(doc: GeoStoryDocument): FlowScene[] {
     start,
     end,
     annotationIds: scene.annotation_ids ?? [],
+    focus: focusStepsOf(scene),
   }))
 }
 

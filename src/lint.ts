@@ -131,6 +131,60 @@ export function lintGeoStory(doc: GeoStoryDocument): Finding[] {
       add("empty-scene", "warn", sceneId, "This scene references no annotations, so nothing is drawn in it.")
     }
 
+    // ── focus ───────────────────────────────────────────────────────────────
+    // Focus dims everything in the scene it did not name, so an id that is
+    // not in the scene dims the whole scene and emphasises nothing.
+    const focus = (w.scene as Anno).focus
+    if (focus !== undefined) {
+      if (!Array.isArray(focus)) {
+        add("focus-not-a-list", "error", sceneId,
+          "`focus` is a list of moments, each with `at` and `emphasize`. A single object here is ignored entirely.")
+      } else {
+        const span = w.end - w.start
+        focus.forEach((raw, index) => {
+          const where = `${sceneId} focus[${index}]`
+          if (!raw || typeof raw !== "object") {
+            add("focus-malformed", "error", where, "A focus step has to be an object with `at` and `emphasize`.")
+            return
+          }
+          const step = raw as Anno
+          const named = Array.isArray(step.emphasize) ? step.emphasize.map(String) : []
+
+          if (step.emphasize === undefined) {
+            add("focus-emphasizes-nothing", "warn", where,
+              "This step names no `emphasize`, so it hands the floor back to everything and dims nobody. That is how a focus is cleared, so this is only a warning.")
+          } else if (!Array.isArray(step.emphasize)) {
+            add("focus-emphasize-not-a-list", "error", where,
+              "`emphasize` is a list of annotation ids. A bare id here is read as no ids and the step dims nothing.")
+          }
+
+          for (const id of named) {
+            if (!ids.map(String).includes(id)) {
+              add("focus-outside-scene", "error", where,
+                `"${id}" is emphasised here and is not in this scene's annotation_ids, so it cannot be lit - and everything that IS in the scene is dimmed instead.`)
+            }
+          }
+
+          if (step.dim !== undefined) {
+            const dim = Number(step.dim)
+            if (!Number.isFinite(dim) || dim < 0 || dim > 1) {
+              add("focus-dim-out-of-range", "warn", where,
+                `dim ${step.dim} is outside 0 to 1, so the default is used instead.`)
+            } else if (dim === 1) {
+              add("focus-dims-nothing", "warn", where,
+                "dim 1 leaves the rest of the scene at full strength, so this step changes nothing visible.")
+            }
+          }
+
+          const at = Number(step.at) || 0
+          if (at >= span) {
+            add("focus-after-the-scene", "warn", where,
+              `This step begins ${at}s into a scene that lasts ${Math.round(span * 100) / 100}s, so it never takes effect.`)
+          }
+        })
+      }
+    }
+
     for (const raw of ids) {
       const id = String(raw)
       if (!seen.has(id)) {

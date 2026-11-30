@@ -14,7 +14,14 @@
  * all but research" are the content; a dot with no words is decoration.
  */
 import type { GeoStoryAnnotation } from "@openverb/geostory"
-import { annotationWindow, smooth, measure, pointAt, type Point } from "./flow"
+import {
+  annotationWindow,
+  focusAt,
+  smooth,
+  measure,
+  pointAt,
+  type Point,
+} from "./flow"
 import type { FlowScene, Project } from "./draw-flow"
 import {
   canvasProjector,
@@ -739,6 +746,11 @@ export function drawAnnotations(
     // already arrived at, rather than replacing it: a half-faded element
     // being tweened to a third should be a sixth, not a third.
     if (typeof tweened.opacity === "number") alpha *= tweened.opacity
+
+    // And a scene that has narrowed attention quietens everything it did not
+    // name. Multiplied for the same reason: focus is the scene's statement
+    // about this moment, not an override of the element's own fade.
+    alpha *= focusAt(annotation, scenes, now)
     if (alpha <= 0.001) {
       continue
     }
@@ -971,6 +983,11 @@ export function drawAnnotationLabels(
     // already arrived at, rather than replacing it: a half-faded element
     // being tweened to a third should be a sixth, not a third.
     if (typeof tweened.opacity === "number") alpha *= tweened.opacity
+
+    // And a scene that has narrowed attention quietens everything it did not
+    // name. Multiplied for the same reason: focus is the scene's statement
+    // about this moment, not an override of the element's own fade.
+    alpha *= focusAt(annotation, scenes, now)
     if (alpha <= 0.001) {
       continue
     }
