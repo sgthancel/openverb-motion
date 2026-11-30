@@ -193,11 +193,11 @@ Complexity: S / M / L / XL. Demand = evidence from the 20 films.
 
 | # | Category | Status | Verified state | Demand evidence | Deps | Cx |
 |---|---|---|---|---|---|---|
-| 1 | Element keyframes / continuous property animation | **None** | No tween mechanism on annotations; entrance then static | Everything below is blocked on it | — | **L** |
-| 2 | Independent stroke drawing / path animation | **Part** | Stroke-on exists **only** inside `animate` flow (`draw-flow.ts:129`) | **224 of 272 animate blocks set `particles: 0`** | 1 | S |
-| 3 | Rotation, scaling, morphing, easing, transforms | **None** | `rotate()` only for arrowheads/particles/vehicles; no scale; no morph; no element easing | `finding-north` is about the sky turning around Polaris | 1 | M |
-| 4 | Sequencing, loops, staggering, synchronization | **Part** | Per-element `delay`+`duration` (1,485 uses); `stagger` exists | `stagger` used in **2 of 190 scenes**; delays hand-computed to 52s | 1 | M |
-| 4a | Exits | **Part** | `fade`, `rise`, `fall`, `left`, `right` all work on `exit` — see the correction below | `exit` used on **2 of 1,835**, both `fade` | 1 | S |
+| 1 | Element keyframes / continuous property animation | **Impl** (phase 1) | `tween` with all 9 properties applied; one shared evaluator | — | — | done |
+| 2 | Independent stroke drawing / path animation | **Impl** (phase 1) | `draw` strokes a path on with no particle flow | 224 of 272 animate blocks were faking it | 1 | done |
+| 3 | Rotation, scaling, morphing, easing, transforms | **Part** (phase 1) | `rotate`, `scale`, `pivot`, 6 easings shared by enter/exit/tween/draw. **Morphing still absent** | `finding-north` turns the sky around Polaris | 1 | M |
+| 4 | Sequencing, loops, staggering, synchronization | **Part** (phase 1) | `delay`, `duration`, `stagger`, and `repeat: { count, alternate }` on a tween. **No named events, no nested timelines** | `stagger` used in 2 of 190 scenes | 1 | M |
+| 4a | Exits | **Impl** (phase 1) | the five directional types, plus `shrink`, plus named easing | `exit` used on 2 of 1,835, both `fade` | 1 | done |
 | 5 | Emojis, SVG characters, expressions, gestures, actors | **None** | No actor concept of any kind | Social/historical films carry no human figures at all | 1, 13 | **XL** |
 | 6 | Native application components (browser, phone, terminal, editor, cursor, dashboard…) | **None** | No device or UI component concept | `the-execution-layer` argues about software with 124 text + 23 lines | 1, 13 | **XL** |
 | 7 | Expanded geometry, curves, arrows, dimensions, grids | **Part** | 4 shapes + smoothing. No arrow kind, no dash, no hatch, no gradient, no shadow, no arc/wedge, no rect, no bracket, no SVG import, no clip path | Arrows faked via flow; boxes faked via polygon (37 uses) | — | M |
@@ -206,7 +206,7 @@ Complexity: S / M / L / XL. Demand = evidence from the 20 films.
 | 10 | Images, SVG, video, sprites, portable assets | **Part** | Media images render (placements, fit, opacity). **No video, no sprites, no SVG elements, no Ken Burns**; `kind: image` annotation silently draws nothing | `media_ids` on 2 of 190 scenes | 1 | L |
 | 11 | Camera movement, framing, tracking, zoom | **Part (geo) / None (canvas)** | Geo camera + 4 transitions. **No canvas camera** — see §1.1 | 0 of 190 scenes have a camera, because none can | 1 | L |
 | 12 | Scene transitions, persistent actors, cross-scene state | **Part** | 4 transitions; annotation windows already span scenes continuously (`min(start)..max(end)`) | `the-age-of-vulnerability` builds its whole accumulating ruler on this | 1 | M |
-| 13 | Declarative layout, grouping, anchors, responsive aspect | **None** | Absolute coordinates only; no group; canvas locked 16:9 and letterboxed | **2,295 hand-aligned coordinates**; vertical export fills 31.6% | — | **L** |
+| 13 | Declarative layout, grouping, anchors, responsive aspect | **Part** (phase 1) | `groups` move elements together about a shared pivot. **Layout containers and aspect-aware canvas still absent** | **2,295 hand-aligned coordinates**; vertical export fills 31.6% | — | **L** |
 | 14 | Animated charts and data visualization | **Part** | `bars`/`line` only — no axes, scales, legends, stacked, scatter, Sankey, network, ranking | **1 chart in 1,835 annotations** | 1 | L |
 | 15 | Scientific / mathematical / surveying / engineering visuals | **None** | No equations, vectors, angles, dimensions, profiles, curves, traverses | Surveying lessons are currently animated text | 1, 7 | **XL** |
 | 16 | Shared primitives / GeoStory interoperability | **Impl** | One package; drawing code takes an injected `place(x,y)` and cannot tell geo from canvas | The lab page's whole thesis, and it holds | — | S |
@@ -216,17 +216,22 @@ Complexity: S / M / L / XL. Demand = evidence from the 20 films.
 | 20 | Chapters, partial render, caching, 10–30 min films | **None** | No chapter concept; no partial render; no cache; no checkpoint; no frame streaming | Longest scene observed: 64s | 18 | L |
 | 21 | 2.5D / 3D | **None** | Flat 2D only | — | 1, 3 | **XL** |
 | 22 | Interactive playback, accessibility, export formats | **Part** | MP4 + WebM, 5 resolutions, live player exists | No GIF, no SVG, no PNG, no frame sequence, no reduced-motion, no transcript export | — | M |
-| 23 | Schema validation, capability discovery, lint, migration, AI tooling | **Part** | JSON Schema (round-tripping by design), TS types, 20 lint rules, `sortProblems`, `extensionNote` | No capability registry, no layout/asset/timeline validator, no migration tool, no visual regression | — | M |
+| 23 | Schema validation, capability discovery, lint, migration, AI tooling | **Part** (phase 1) | Capability registry checked against the renderer both ways; 46 lint rules; trace-based regression over all 21 documents. **No layout/asset/timeline validator, no migration tool** | — | — | M |
 | 24 | Compatibility across rendering environments | **Part** | **Good news:** one renderer package, no duplicate copy in map-interface | Geo films draw via Leaflet layers in the live player but via canvas `renderFrame` on export — two paths for geo, one for canvas | 23 | M |
 
 ### Counts
 
-- **Implemented:** 1 of 24 (category 16)
-- **Partial:** 12
-- **Missing entirely:** 11
+**As first audited:** 1 implemented of 24, 12 partial, 11 missing entirely. The brief's
+judgement was correct: the infrastructure was real and the content vocabulary mostly absent.
 
-The brief's judgement is correct: the infrastructure is real and the content vocabulary is
-mostly absent.
+**After phase 1** (`4cb2d70`..`f35ae86`): **4 implemented, 12 partial, 8 missing.** Categories
+1, 2, 4a and 16 are done; 3, 4, 13 and 23 moved forward, and each row above says what remains
+in it.
+
+Everything phase 1 added is verified against the renderer rather than asserted — 146
+assertions across seven check scripts, each paired with a probe proving it can fail — and the
+twenty existing films draw call-for-call as they did at `65f88c7`, established by recording a
+baseline from that commit's compiled output and comparing the current build against it.
 
 ---
 
@@ -463,7 +468,7 @@ audio:
 
 Ordered by dependency, then by demand evidence. Each phase ends shippable.
 
-### Phase 1 — Animation foundation  (unblocks 11 categories)
+### Phase 1 — Animation foundation  (unblocks 11 categories) — **DONE**
 
 Timeline evaluator · element tweens · easing library · transforms (rotate/scale) · groups ·
 `draw` stroke-on · counting values · real exits · focus (highlight/dim) · capability registry.
