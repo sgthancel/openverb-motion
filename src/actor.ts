@@ -85,8 +85,16 @@ const P = {
   shoulderX: 0.105,
   hipY: 0.545,
   hipX: 0.055,
-  armLength: 0.17,
-  legLength: 0.23,
+  /**
+   * Arms reach mid-thigh and legs reach the floor.
+   *
+   * These were 0.17 and 0.23, which put a standing figure's feet at 0.775 of
+   * its own height - so every person in the film hovered a quarter of their
+   * body above the ground. It read as walking in the sky, and it was not a
+   * placement bug: the legs were simply too short to arrive.
+   */
+  armLength: 0.385,
+  legLength: 0.455,
   torsoWidth: 0.115,
   footLength: 0.07,
 } as const
@@ -123,6 +131,17 @@ export interface Figure {
   legs: FigurePoint[][]
   /** Ankle - toe, twice. */
   feet: FigurePoint[][]
+  /**
+   * The skull in profile: the head outline with a nose and chin on it.
+   *
+   * A side view used to be the same circle as the front with one eye on it,
+   * which reads as a cyclops rather than a person seen from the side. A face
+   * in profile is recognised by its EDGE - brow, nose, lip, chin - so that
+   * edge is what gets drawn. Absent for a front view, where a circle is right.
+   */
+  profile?: FigurePoint[]
+  /** A small mark for the ear, on the away side. Absent face-on. */
+  ear?: FigurePoint
   /** Eye centres, empty when the face is turned away. */
   eyes: FigurePoint[]
   /** Mouth, as a short polyline. */
@@ -296,13 +315,16 @@ export function figureFor(spec: PoseSpec): Figure {
 
   const eyeY = headCentre.y - P.headR * 0.08
   const eyeX = P.headR * 0.36
+  // In profile the eye sits well forward, just behind the brow, rather than
+  // in the middle of the skull where a front-view eye belongs.
   const eyes: FigurePoint[] = side
-    ? [at(headCentre.x + eyeX * 0.9 * sign, eyeY)]
+    ? [at(headCentre.x + P.headR * 0.44 * sign, eyeY - P.headR * 0.04)]
     : [at(headCentre.x - eyeX, eyeY), at(headCentre.x + eyeX, eyeY)]
 
   const mouthY = headCentre.y + P.headR * 0.42
   const mouthW = P.headR * 0.34
-  const mouthCentre = side ? headCentre.x + P.headR * 0.3 * sign : headCentre.x
+  // And the mouth goes on the front of the face, under the nose.
+  const mouthCentre = side ? headCentre.x + P.headR * 0.56 * sign : headCentre.x
   const curve =
     spec.expression === "happy"
       ? P.headR * 0.16
@@ -315,38 +337,89 @@ export function figureFor(spec: PoseSpec): Figure {
     at(mouthCentre + mouthW * (side ? 0.5 : 1), mouthY),
   ]
 
-  /* ── a seat, where the pose implies one ─────────────────────────────── */
+  /* -- the tip forward, applied to everything above the hips ----------- */
+
+  const lean = (q: FigurePoint): FigurePoint => turnAbout(q, hipCentre, tip)
+  const leanAll = (list: FigurePoint[]) => list.map(lean)
+
+  /**
+   * Put the feet on the floor, whatever the pose is doing.
+   *
+   * A pose arranges joints and has no idea how far down they end up: sitting
+   * folds the legs and leaves the heels well above where standing leaves
+   * them. Anchoring the figure at a nominal feet line therefore floated
+   * everyone who was not standing - which is exactly what a chair hanging in
+   * mid-air looks like.
+   *
+   * So the LOWEST point the figure actually reaches is found, and everything
+   * is shifted so that point lands on the base. Nobody can hover after this,
+   * in any pose, including poses added later.
+   */
+  const touching = [...legs, ...feet].flat()
+  const lowest = touching.length ? Math.max(...touching.map((q) => q.y)) : 1
+  const drop = 1 - lowest
+  const ground = (q: FigurePoint): FigurePoint => ({ x: q.x, y: q.y + drop })
+  const groundAll = (list: FigurePoint[]) => list.map(ground)
+
+  const settledHip = ground(hipCentre)
+  const settledHead = ground(lean(headCentre))
+
+  /* -- a seat, where the pose implies one ------------------------------ */
 
   let seat: FigurePoint[] | undefined
   if (pose === "sit" || pose === "drive" || pose === "lean") {
-    // Behind the hips and running forward under them. An open polyline, so
-    // the renderer strokes a chair rather than filling a slab the figure
-    // appears to be set into.
-    const back = side ? -sign * 0.13 : -0.17
-    const front = side ? sign * 0.17 : 0.17
-    const seatY = P.hipY + 0.045
+    // Built from the hip AFTER the figure has been grounded, and its front
+    // leg runs all the way down to the floor - a chair whose legs stop in
+    // mid-air is the same defect as a person whose feet do.
+    const back = settledHip.x + (side ? -sign * 0.16 : -0.18)
+    const front = settledHip.x + (side ? sign * 0.18 : 0.18)
+    const seatY = settledHip.y + 0.05
     seat = [
-      at(back, P.hipY - 0.3),
+      at(back, seatY - 0.36),
       at(back, seatY),
       at(front, seatY),
-      at(front, seatY + 0.17),
+      at(front, 1),
     ]
   }
 
-  /* ── the tip forward, applied to everything above the hips ──────────── */
+  /* -- the profile edge ------------------------------------------------ */
 
-  const lean = (p: FigurePoint): FigurePoint => turnAbout(p, hipCentre, tip)
-  const leanAll = (list: FigurePoint[]) => list.map(lean)
+  let profile: FigurePoint[] | undefined
+  let ear: FigurePoint | undefined
+  if (side) {
+    const r = P.headR
+    const f = sign
+    // Traced down the facing edge - brow, nose, under-nose, lip, chin - then
+    // closed back round the skull.
+    profile = [
+      at(settledHead.x + f * r * 0.12, settledHead.y - r * 1.0),
+      at(settledHead.x + f * r * 0.8, settledHead.y - r * 0.45),
+      at(settledHead.x + f * r * 0.76, settledHead.y - r * 0.08),
+      at(settledHead.x + f * r * 1.2, settledHead.y + r * 0.2),
+      at(settledHead.x + f * r * 0.78, settledHead.y + r * 0.3),
+      at(settledHead.x + f * r * 0.82, settledHead.y + r * 0.58),
+      at(settledHead.x + f * r * 0.46, settledHead.y + r * 0.88),
+      at(settledHead.x - f * r * 0.12, settledHead.y + r * 0.98),
+      at(settledHead.x - f * r * 0.86, settledHead.y + r * 0.5),
+      at(settledHead.x - f * r * 1.0, settledHead.y - r * 0.28),
+      at(settledHead.x - f * r * 0.58, settledHead.y - r * 0.92),
+    ]
+    // Well back on the skull and small. At a third of a radius it sat on
+    // the cheek at the same size as the eye, which read as a second eye.
+    ear = at(settledHead.x - f * r * 0.56, settledHead.y + r * 0.12)
+  }
 
   return {
-    head: { centre: lean(headCentre), r: P.headR },
-    hair: leanAll(hair),
-    torso: leanAll(torso),
-    arms: arms.map(leanAll),
-    legs,
-    feet,
-    eyes: leanAll(eyes),
-    mouth: leanAll(mouth),
+    head: { centre: settledHead, r: P.headR },
+    hair: groundAll(leanAll(hair)),
+    torso: groundAll(leanAll(torso)),
+    arms: arms.map((a) => groundAll(leanAll(a))),
+    legs: legs.map(groundAll),
+    feet: feet.map(groundAll),
+    eyes: groundAll(leanAll(eyes)),
+    mouth: groundAll(leanAll(mouth)),
+    profile,
+    ear,
     seat,
   }
 }

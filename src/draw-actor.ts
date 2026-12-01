@@ -217,12 +217,20 @@ export function drawFigure(
     context.fill()
   }
 
-  // Head, hair, face.
+  // Head. In profile that is the traced edge - brow, nose, lip, chin -
+  // rather than the circle a front view uses, because the edge is what makes
+  // a face read as a face from the side.
   const head = map(figure.head.centre)
-  context.beginPath()
-  context.arc(head.x, head.y, figure.head.r * pixels, 0, Math.PI * 2)
-  context.fillStyle = palette.skin
-  context.fill()
+  if (figure.profile) {
+    polyline(context, [...figure.profile, figure.profile[0]], map)
+    context.fillStyle = palette.skin
+    context.fill()
+  } else {
+    context.beginPath()
+    context.arc(head.x, head.y, figure.head.r * pixels, 0, Math.PI * 2)
+    context.fillStyle = palette.skin
+    context.fill()
+  }
 
   polyline(context, [...figure.hair, figure.hair[0]], map)
   context.fillStyle = palette.hair
@@ -242,6 +250,17 @@ export function drawFigure(
     context.lineWidth = Math.max(0.9, stroke * 0.42)
     polyline(context, figure.mouth, map)
     context.stroke()
+
+    // An ear on the away side: a small thing that stops a profile reading as
+    // a face that has simply lost an eye.
+    if (figure.ear) {
+      const ear = map(figure.ear)
+      context.strokeStyle = shade(palette.skin, 0.72)
+      context.lineWidth = Math.max(0.9, stroke * 0.5)
+      context.beginPath()
+      context.arc(ear.x, ear.y, figure.head.r * pixels * 0.13, 0, Math.PI * 2)
+      context.stroke()
+    }
   }
 
   void scale

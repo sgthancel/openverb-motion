@@ -123,6 +123,118 @@ check(
   () => Boolean(specFor("stand").seat)
 )
 
+/* ── nobody hovers ────────────────────────────────────────────────────── */
+
+/**
+ * The feet land on the base, in every pose, exactly.
+ *
+ * This is here because they did not. The legs were short enough that a
+ * standing figure's heels stopped at 0.775 of its own height, and the poses
+ * that fold the legs stopped higher still - so every person in the film was
+ * walking a quarter of their body above the ground, and the chair under a
+ * sitting one hung in mid-air beside them. It is the kind of fault that is
+ * invisible in a pose sheet with no floor in it and obvious the moment
+ * something is drawn to stand on.
+ */
+{
+  const floating: string[] = []
+  for (const pose of POSES) {
+    for (const facing of ["front", "left", "right"]) {
+      const f = specFor(pose, facing)
+      const lowest = Math.max(
+        ...[...f.legs, ...f.feet].flat().map((p: P) => p.y)
+      )
+      if (!near(lowest, 1, 1e-9)) floating.push(`${pose}/${facing} at ${lowest.toFixed(3)}`)
+    }
+  }
+  check(
+    `every pose stands on the base, all ${POSES.length} x 3 of them`,
+    () => floating.length === 0,
+    // A figure whose feet stop short must NOT pass this.
+    () => near(0.775, 1, 1e-9)
+  )
+}
+
+check(
+  "a chair's legs reach the floor, not just the figure's feet",
+  () => {
+    for (const pose of ["sit", "drive", "lean"]) {
+      const seat = specFor(pose, "right").seat
+      if (!seat) return false
+      if (!near(Math.max(...seat.map((p: P) => p.y)), 1, 1e-9)) return false
+    }
+    return true
+  },
+  () => near(0.76, 1, 1e-9)
+)
+
+check(
+  "the chair is behind the figure, on whichever side it faces away from",
+  () => {
+    for (const facing of ["left", "right"] as const) {
+      const f = specFor("sit", facing)
+      const sign = facing === "right" ? 1 : -1
+      const back = f.seat![0].x
+      const knee = f.legs[1][1].x
+      // Facing right: the backrest is to the left of the knee, and the knee
+      // is forward of it. Mirrored for left. A chair in front of the sitter
+      // fails this, which is what it looked like before the seat was built
+      // from the grounded hip.
+      if ((knee - back) * sign <= 0) return false
+    }
+    return true
+  },
+  // The same comparison with the sign inverted must not hold.
+  () => {
+    const f = specFor("sit", "right")
+    return (f.legs[1][1].x - f.seat![0].x) * -1 > 0
+  }
+)
+
+/* ── a face from the side ─────────────────────────────────────────────── */
+
+check(
+  "a profile has a nose that stands out past the skull",
+  () => {
+    for (const facing of ["left", "right"] as const) {
+      const f = specFor("stand", facing)
+      if (!f.profile) return false
+      const sign = facing === "right" ? 1 : -1
+      // The furthest-forward point of the outline must sit outside the circle
+      // the front view would have drawn, or there is no nose on the face.
+      const reach = Math.max(
+        ...f.profile.map((p: P) => (p.x - f.head.centre.x) * sign)
+      )
+      if (reach <= f.head.r * 1.05) return false
+    }
+    return true
+  },
+  // A plain circle, which is what the side view used to be, must fail this.
+  () => {
+    const f = specFor("stand", "front")
+    return f.profile !== undefined
+  }
+)
+
+check(
+  "a front view has no profile outline, because a circle is right there",
+  () => specFor("stand", "front").profile === undefined && specFor("stand", "front").ear === undefined,
+  () => specFor("stand", "right").profile === undefined
+)
+
+check(
+  "the ear sits behind the eye rather than beside it",
+  () => {
+    const f = specFor("stand", "right")
+    // Eye forward of the head centre, ear behind it, and not the same size.
+    return f.ear!.x < f.head.centre.x && f.eyes[0].x > f.head.centre.x
+  },
+  () => {
+    const f = specFor("stand", "right")
+    return f.ear!.x > f.head.centre.x && f.eyes[0].x > f.head.centre.x
+  }
+)
+
 /* ── facing ───────────────────────────────────────────────────────────── */
 
 check(

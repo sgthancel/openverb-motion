@@ -120,7 +120,7 @@ export interface Registry {
  * what varies between hosts is how much of it each one can draw.
  */
 export const CAPABILITIES: Registry = {
-  version: "0.6.0",
+  version: "0.6.1",
   kinds: KIND_CAPABILITIES,
   tween: TWEEN_CAPABILITIES,
   entrances: ENTRANCE_CAPABILITIES,

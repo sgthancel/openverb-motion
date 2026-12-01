@@ -5,6 +5,40 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.1] - 2026-11-30
+
+Four faults found by watching the film rather than reading the code.
+
+### Fixed
+
+- **Everyone was walking a quarter of their height above the ground.** The
+  legs were too short to reach: `legLength` 0.23 from a hip at 0.545 put a
+  standing figure's heels at 0.775 of its own height, and the poses that fold
+  the legs stopped higher still. A leg now spans hip to heel, and every pose
+  is additionally *grounded* — the lowest point the figure actually reaches is
+  found and the whole figure shifted so it lands on the base. Nobody can hover
+  after that, in any pose, including poses added later.
+- **The chair hung in mid-air.** Same cause, plus a seat built from the
+  ungrounded hip. It is built from the settled hip now and its front leg runs
+  all the way to the floor.
+- **A face in profile read as a cyclops** — the same circle as the front view
+  with one eye on it. A side view is now a traced outline: brow, nose,
+  under-nose, lip, chin, jaw. The eye moved forward to just behind the brow,
+  the mouth onto the front of the face under the nose, and the ear back onto
+  the skull where it stops looking like a second eye.
+- **The car changed between shots.** There were three different vehicles. There
+  is now one car, defined once as a unit shape and placed at two distances —
+  a wide shot for the driver alone and a close one for the ride with
+  passengers. It is drawn in three pieces, cabin then people then doors, so
+  the occupants sit *inside* it instead of on the roof.
+
+### Internal
+
+- Six new assertions pin all of it: every pose standing on the base across all
+  three facings, a chair's legs reaching the floor, the chair sitting behind
+  its occupant, a profile's nose standing out past the skull, a front view
+  having no profile outline, and the ear sitting behind the eye.
+
 ## [0.6.0] - 2026-11-30
 
 People, and a film made of them.

@@ -154,51 +154,58 @@ annotations:
 
   # The car. Drawn as one silhouette and one set of wheels so it can be moved
   # as a unit by the group below.
-  - id: s1_car_body
+  # The car. One shape, drawn in three pieces so he can sit inside it.
+  - id: s1_cabin
     kind: polygon
     smooth: false
-    enter: { type: left, delay: 1.4, duration: 1.4 }
+    enter: { type: fade, delay: 0.4, duration: 1 }
     geometry:
       type: Polygon
-      coordinates:
-        [[[56, 80], [58, 72], [64, 64], [73, 64], [78, 72], [80, 80], [80, 83], [56, 83], [56, 80]]]
-    style: { color: "#8FB3C9", fill_color: "#20313F", fill_opacity: 1, weight: 2 }
-
-  - id: s1_car_glass
-    kind: polygon
+      coordinates: [[[57.8, 73.65], [62.9, 68.55], [74.8, 68.55], [78.62, 73.65], [57.8, 73.65]]]
+    style: { color: "#8FB3C9", fill_color: "#0E1A24", fill_opacity: 1, weight: 2 }
+  - id: s1_pillar
+    kind: line
     smooth: false
-    enter: { type: left, delay: 1.4, duration: 1.4 }
-    geometry:
-      type: Polygon
-      coordinates: [[[61, 79], [64.5, 66], [72, 66], [76, 79], [61, 79]]]
-    style: { color: "#5C7C93", fill_color: "#0E1A24", fill_opacity: 1, weight: 1.2 }
-
-  - id: s1_wheel_a
-    kind: circle
-    radius: 2.1
-    enter: { type: left, delay: 1.4, duration: 1.4 }
-    geometry: { type: Point, coordinates: [62, 83] }
-    style: { color: "#8FB3C9", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
-
-  - id: s1_wheel_b
-    kind: circle
-    radius: 2.1
-    enter: { type: left, delay: 1.4, duration: 1.4 }
-    geometry: { type: Point, coordinates: [75, 83] }
-    style: { color: "#8FB3C9", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
+    enter: { type: fade, delay: 0.4, duration: 1 }
+    geometry: { type: LineString, coordinates: [[68.17, 73.65], [69.02, 68.55]] }
+    style: { color: "#8FB3C9", weight: 1.6 }
 
   - id: s1_eli_driving
     kind: actor
-    height: 14
+    height: 13.5
     facing: right
     pose: drive
     expression: tired
-    geometry: { type: Point, coordinates: [68, 81] }
+    geometry: { type: Point, coordinates: [65.0, 80.45] }
     palette: { skin: "#C98A5E", hair: "#241A14", top: "#D9A05B", legs: "#2E3F52", shoe: "#161F28" }
     enter: { type: fade, delay: 11.4, duration: 0.5 }
 
   # The clock. Two lines on a dial, turned by a tween about a stated pivot -
   # the same machinery a group uses, pointed at a clock face.
+
+  - id: s1_lower
+    kind: polygon
+    smooth: false
+    enter: { type: fade, delay: 0.4, duration: 1 }
+    geometry:
+      type: Polygon
+      coordinates: [[[55.25, 83.0], [55.25, 79.6], [57.8, 73.65], [78.62, 73.65], [80.75, 79.6], [80.75, 83.0], [55.25, 83.0]]]
+    style: { color: "#8FB3C9", fill_color: "#20313F", fill_opacity: 1, weight: 2 }
+
+  - id: s1_wheel_a
+    kind: circle
+    radius: 1.95
+    enter: { type: fade, delay: 0.4, duration: 1 }
+    geometry: { type: Point, coordinates: [60.77, 83.0] }
+    style: { color: "#8FB3C9", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
+
+  - id: s1_wheel_b
+    kind: circle
+    radius: 1.95
+    enter: { type: fade, delay: 0.4, duration: 1 }
+    geometry: { type: Point, coordinates: [75.22, 83.0] }
+    style: { color: "#8FB3C9", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
+
   - id: s1_dial
     kind: circle
     radius: 9
@@ -301,44 +308,55 @@ annotations:
         at: 5.8
         duration: 0.3
 
-  - id: s2_car_body
+  # The same car, the same place on the frame.
+  - id: s2_cabin
     kind: polygon
     smooth: false
+    enter: { type: fade, delay: 0.4, duration: 1 }
     geometry:
       type: Polygon
-      coordinates:
-        [[[56, 80], [58, 72], [64, 64], [73, 64], [78, 72], [80, 80], [80, 83], [56, 83], [56, 80]]]
-    style: { color: "#8FB3C9", fill_color: "#20313F", fill_opacity: 1, weight: 2 }
+      coordinates: [[[57.8, 73.65], [62.9, 68.55], [74.8, 68.55], [78.62, 73.65], [57.8, 73.65]]]
+    style: { color: "#8FB3C9", fill_color: "#0E1A24", fill_opacity: 1, weight: 2 }
+  - id: s2_pillar
+    kind: line
+    smooth: false
+    enter: { type: fade, delay: 0.4, duration: 1 }
+    geometry: { type: LineString, coordinates: [[68.17, 73.65], [69.02, 68.55]] }
+    style: { color: "#8FB3C9", weight: 1.6 }
 
-  - id: s2_car_glass
+  - id: s2_eli_driving
+    kind: actor
+    height: 13.5
+    facing: right
+    pose: drive
+    expression: tired
+    geometry: { type: Point, coordinates: [65.0, 80.45] }
+    palette: { skin: "#C98A5E", hair: "#241A14", top: "#D9A05B", legs: "#2E3F52", shoe: "#161F28" }
+    enter: { type: fade, delay: 5.9, duration: 0.4 }
+
+
+  - id: s2_lower
     kind: polygon
     smooth: false
+    enter: { type: fade, delay: 0.4, duration: 1 }
     geometry:
       type: Polygon
-      coordinates: [[[61, 79], [64.5, 66], [72, 66], [76, 79], [61, 79]]]
-    style: { color: "#5C7C93", fill_color: "#0E1A24", fill_opacity: 1, weight: 1.2 }
+      coordinates: [[[55.25, 83.0], [55.25, 79.6], [57.8, 73.65], [78.62, 73.65], [80.75, 79.6], [80.75, 83.0], [55.25, 83.0]]]
+    style: { color: "#8FB3C9", fill_color: "#20313F", fill_opacity: 1, weight: 2 }
 
   - id: s2_wheel_a
     kind: circle
-    radius: 2.1
-    geometry: { type: Point, coordinates: [62, 83] }
+    radius: 1.95
+    enter: { type: fade, delay: 0.4, duration: 1 }
+    geometry: { type: Point, coordinates: [60.77, 83.0] }
     style: { color: "#8FB3C9", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
 
   - id: s2_wheel_b
     kind: circle
-    radius: 2.1
-    geometry: { type: Point, coordinates: [75, 83] }
+    radius: 1.95
+    enter: { type: fade, delay: 0.4, duration: 1 }
+    geometry: { type: Point, coordinates: [75.22, 83.0] }
     style: { color: "#8FB3C9", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
-
-  - id: s2_eli_driving
-    kind: actor
-    height: 14
-    facing: right
-    pose: drive
-    expression: tired
-    geometry: { type: Point, coordinates: [68, 81] }
-    palette: { skin: "#C98A5E", hair: "#241A14", top: "#D9A05B", legs: "#2E3F52", shoe: "#161F28" }
-    enter: { type: fade, delay: 5.9, duration: 0.4 }
 
   - id: s2_dial
     kind: circle
@@ -571,39 +589,57 @@ annotations:
     geometry: { type: Point, coordinates: [82.6, 55.6] }
     style: { color: "#F0C56B", fill_color: "#F0C56B", fill_opacity: 0.35, weight: 1.2 }
 
-  - id: s4_car_body
+  # The same car again, under the streetlights.
+  - id: s4_cabin
     kind: polygon
     smooth: false
     enter: { type: fade, delay: 0.4, duration: 1 }
     geometry:
       type: Polygon
-      coordinates:
-        [[[36, 80], [38, 72], [44, 64], [53, 64], [58, 72], [60, 80], [60, 83], [36, 83], [36, 80]]]
-    style: { color: "#A8C6DA", fill_color: "#22333F", fill_opacity: 1, weight: 2 }
+      coordinates: [[[37.8, 73.65], [42.9, 68.55], [54.8, 68.55], [58.62, 73.65], [37.8, 73.65]]]
+    style: { color: "#A8C6DA", fill_color: "#0E1A24", fill_opacity: 1, weight: 2 }
+  - id: s4_pillar
+    kind: line
+    smooth: false
+    enter: { type: fade, delay: 0.4, duration: 1 }
+    geometry: { type: LineString, coordinates: [[48.17, 73.65], [49.02, 68.55]] }
+    style: { color: "#A8C6DA", weight: 1.6 }
 
-  - id: s4_car_glass
+  - id: s4_eli_driving
+    kind: actor
+    height: 13.5
+    facing: right
+    pose: drive
+    expression: happy
+    geometry: { type: Point, coordinates: [45.0, 80.45] }
+    palette: { skin: "#C98A5E", hair: "#241A14", top: "#D9A05B", legs: "#2E3F52", shoe: "#161F28" }
+    enter: { type: fade, delay: 6.3, duration: 0.5 }
+
+  # The music he taps along to: three bars that rise and fall on their own.
+
+  - id: s4_lower
     kind: polygon
     smooth: false
     enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry: { type: Polygon, coordinates: [[[41, 79], [44.5, 66], [52, 66], [56, 79], [41, 79]]] }
-    style: { color: "#6E90A8", fill_color: "#0E1A24", fill_opacity: 1, weight: 1.2 }
+    geometry:
+      type: Polygon
+      coordinates: [[[35.25, 83.0], [35.25, 79.6], [37.8, 73.65], [58.62, 73.65], [60.75, 79.6], [60.75, 83.0], [35.25, 83.0]]]
+    style: { color: "#A8C6DA", fill_color: "#20313F", fill_opacity: 1, weight: 2 }
 
   - id: s4_wheel_a
     kind: circle
-    radius: 2.1
+    radius: 1.95
     enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry: { type: Point, coordinates: [42, 83] }
+    geometry: { type: Point, coordinates: [40.77, 83.0] }
     style: { color: "#A8C6DA", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
 
   - id: s4_wheel_b
     kind: circle
-    radius: 2.1
+    radius: 1.95
     enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry: { type: Point, coordinates: [55, 83] }
+    geometry: { type: Point, coordinates: [55.23, 83.0] }
     style: { color: "#A8C6DA", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
 
-  # Upright this time, and quicker. Same reach, same car, same place on the
-  # frame as scene 1 - so the difference is only in him.
   - id: s4_eli
     kind: actor
     height: 31
@@ -632,17 +668,6 @@ annotations:
         at: 6.2
         duration: 0.3
 
-  - id: s4_eli_driving
-    kind: actor
-    height: 14
-    facing: right
-    pose: drive
-    expression: happy
-    geometry: { type: Point, coordinates: [48, 81] }
-    palette: { skin: "#C98A5E", hair: "#241A14", top: "#D9A05B", legs: "#2E3F52", shoe: "#161F28" }
-    enter: { type: fade, delay: 6.3, duration: 0.5 }
-
-  # The music he taps along to: three bars that rise and fall on their own.
   - id: s4_beat_a
     kind: line
     smooth: false
@@ -758,37 +783,29 @@ annotations:
     style: { color: "#2A2030", fill_color: "#241B2B", fill_opacity: 1, weight: 0 }
 
   # The cabin, seen from the side: driver in front, two riders behind.
+  # The same car, close enough to see who is in the back.
   - id: s5_cabin
     kind: polygon
     smooth: false
-    enter: { type: fade, delay: 0, duration: 1.2 }
+    enter: { type: fade, delay: 0.4, duration: 1 }
     geometry:
       type: Polygon
-      coordinates:
-        [[[14, 80], [17, 66], [30, 58], [66, 58], [78, 66], [84, 80], [84, 84], [14, 84], [14, 80]]]
-    style: { color: "#A8C6DA", fill_color: "#1B2935", fill_opacity: 1, weight: 2 }
-
-  - id: s5_window_front
-    kind: polygon
+      coordinates: [[[27.2, 63.1], [38.6, 51.7], [65.2, 51.7], [73.75, 63.1], [27.2, 63.1]]]
+    style: { color: "#A8C6DA", fill_color: "#101C25", fill_opacity: 1, weight: 2 }
+  - id: s5_pillar
+    kind: line
     smooth: false
-    enter: { type: fade, delay: 0.2, duration: 1.2 }
-    geometry: { type: Polygon, coordinates: [[[20, 78], [23, 62], [40, 62], [40, 78], [20, 78]]] }
-    style: { color: "#6E90A8", fill_color: "#101C25", fill_opacity: 1, weight: 1.2 }
-
-  - id: s5_window_rear
-    kind: polygon
-    smooth: false
-    enter: { type: fade, delay: 0.2, duration: 1.2 }
-    geometry: { type: Polygon, coordinates: [[[45, 78], [45, 62], [68, 62], [74, 78], [45, 78]]] }
-    style: { color: "#6E90A8", fill_color: "#101C25", fill_opacity: 1, weight: 1.2 }
+    enter: { type: fade, delay: 0.4, duration: 1 }
+    geometry: { type: LineString, coordinates: [[50.38, 63.1], [52.28, 51.7]] }
+    style: { color: "#A8C6DA", weight: 1.6 }
 
   - id: s5_eli
     kind: actor
-    height: 19
+    height: 29.5
     facing: right
     pose: drive
     expression: neutral
-    geometry: { type: Point, coordinates: [28, 81] }
+    geometry: { type: Point, coordinates: [36.0, 78.3] }
     palette: { skin: "#C98A5E", hair: "#241A14", top: "#D9A05B", legs: "#2E3F52", shoe: "#161F28" }
     enter: { type: fade, delay: 0.6, duration: 0.8 }
     poses:
@@ -797,13 +814,14 @@ annotations:
 
   # Two riders with deliberately unlike silhouettes: one broad and leaning in
   # to make a joke, one narrower who turns to speak at the end.
+
   - id: s5_rider_joker
     kind: actor
-    height: 20
+    height: 31.0
     facing: left
     pose: sit
     expression: happy
-    geometry: { type: Point, coordinates: [55, 81] }
+    geometry: { type: Point, coordinates: [57.0, 78.3] }
     palette: { skin: "#8D5A3B", hair: "#12100E", top: "#4E7F6E", legs: "#1F2B36", shoe: "#161F28" }
     enter: { type: fade, delay: 1, duration: 0.8 }
     poses:
@@ -811,18 +829,43 @@ annotations:
       - { at: 5.2, pose: lean, expression: happy }
       - { at: 9.5, pose: sit }
 
+
   - id: s5_rider_quiet
     kind: actor
-    height: 18
+    height: 28.5
     facing: left
     pose: sit
     expression: neutral
-    geometry: { type: Point, coordinates: [67, 81] }
+    geometry: { type: Point, coordinates: [66.5, 78.3] }
     palette: { skin: "#E0B088", hair: "#3B2A1E", top: "#8C5E8A", legs: "#2A3340", shoe: "#161F28" }
     enter: { type: fade, delay: 1.2, duration: 0.8 }
     poses:
       - { at: 0, pose: sit, facing: left, expression: neutral }
       - { at: 12.8, pose: turn, expression: happy }
+
+
+  - id: s5_lower
+    kind: polygon
+    smooth: false
+    enter: { type: fade, delay: 0.4, duration: 1 }
+    geometry:
+      type: Polygon
+      coordinates: [[[21.5, 84.0], [21.5, 76.4], [27.2, 63.1], [73.75, 63.1], [78.5, 76.4], [78.5, 84.0], [21.5, 84.0]]]
+    style: { color: "#A8C6DA", fill_color: "#20313F", fill_opacity: 1, weight: 2 }
+
+  - id: s5_wheel_a
+    kind: circle
+    radius: 4.37
+    enter: { type: fade, delay: 0.4, duration: 1 }
+    geometry: { type: Point, coordinates: [33.85, 84.0] }
+    style: { color: "#A8C6DA", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
+
+  - id: s5_wheel_b
+    kind: circle
+    radius: 4.37
+    enter: { type: fade, delay: 0.4, duration: 1 }
+    geometry: { type: Point, coordinates: [66.15, 84.0] }
+    style: { color: "#A8C6DA", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
 
   - id: s5_ride_count
     kind: text
@@ -989,7 +1032,7 @@ scenes:
     timing: { mode: fixed, intended: 20 }
     annotation_ids:
       [s1_ground, s1_office, s1_windows, s1_doorway, s1_door, s1_eli,
-       s1_car_body, s1_car_glass, s1_wheel_a, s1_wheel_b, s1_eli_driving,
+       s1_cabin, s1_pillar, s1_eli_driving, s1_lower, s1_wheel_a, s1_wheel_b,
        s1_dial, s1_hand_hour, s1_hand_minute, s1_time]
     content:
       caption: "Four o'clock. The door closes behind him."
@@ -1006,7 +1049,7 @@ scenes:
     timing: { mode: fixed, intended: 14 }
     annotation_ids:
       [s2_ground, s2_office, s2_doorway, s2_door, s2_eli,
-       s2_car_body, s2_car_glass, s2_wheel_a, s2_wheel_b, s2_eli_driving,
+       s2_cabin, s2_pillar, s2_eli_driving, s2_lower, s2_wheel_a, s2_wheel_b,
        s2_dial, s2_hand_hour, s2_hand_minute, s2_time, s2_again]
     content:
       caption: "And again. The shape of it did the deciding."
@@ -1042,8 +1085,8 @@ scenes:
     timing: { mode: fixed, intended: 26 }
     annotation_ids:
       [s4_sky, s4_ground, s4_lamp_a, s4_glow_a, s4_lamp_b, s4_glow_b,
-       s4_car_body, s4_car_glass, s4_wheel_a, s4_wheel_b, s4_eli,
-       s4_eli_driving, s4_beat_a, s4_beat_b, s4_beat_c,
+       s4_cabin, s4_pillar, s4_eli_driving, s4_lower, s4_wheel_a, s4_wheel_b,
+       s4_eli, s4_beat_a, s4_beat_b, s4_beat_c,
        s4_dial, s4_hand_hour, s4_hand_minute, s4_time, s4_line, s4_line2]
     content:
       caption: "Three hours late, and wide awake."
@@ -1059,8 +1102,9 @@ scenes:
     transition: dissolve
     timing: { mode: fixed, intended: 24 }
     annotation_ids:
-      [s5_sky, s5_ground, s5_cabin, s5_window_front, s5_window_rear,
-       s5_eli, s5_rider_joker, s5_rider_quiet, s5_ride_count, s5_thanks]
+      [s5_sky, s5_ground, s5_cabin, s5_pillar,
+       s5_eli, s5_rider_joker, s5_rider_quiet, s5_lower, s5_wheel_a, s5_wheel_b,
+       s5_ride_count, s5_thanks]
     content:
       caption: "The seventh ride."
       narration: >-
