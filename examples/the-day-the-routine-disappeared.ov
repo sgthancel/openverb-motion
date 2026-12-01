@@ -1,1134 +1,2506 @@
 name: the-day-the-routine-disappeared
-version: 1.0.0
+version: 1.1.0
 profile: geostory
-description: A man gets a day off, and finds out what the day off was holding up
-
-# ─────────────────────────────────────────────────────────────────────────────
-# THE DAY THE ROUTINE DISAPPEARED
-#
-# Five scenes, no map, no basemap, no places. Everything is canvas space:
-# percentages of a 16:9 frame, [0,0] top left and [100,100] bottom right.
-#
-# THE RULE THIS FILM IS BUILT ON: show it, then say it. The audience sees the
-# same ignition twice - once with the shoulders down at four o'clock, once
-# upright at seven - before any narration explains what changed. The line
-# about the office door only lands because the door has already closed twice
-# on screen.
-#
-# ── WHAT CARRIES THE STORY ───────────────────────────────────────────────────
-#
-# Eli is one actor, defined once, reused in all five scenes with the same
-# proportions and palette. A pose moves his joints; it never changes a limb's
-# length. That is what makes the man leaving the office and the man leaning on
-# a steering wheel read as the same person rather than two drawings.
-#
-# The clock is the other spine. Its hands are two lines with a `rotate` tween
-# about a declared `pivot` at the dial's centre - no clock primitive, no new
-# renderer code, just the animation foundation pointed at a clock face. Every
-# time the film states a time, the hands are genuinely at that time.
-#
-# ── THE TWO IGNITIONS ────────────────────────────────────────────────────────
-#
-# Scene 1 and scene 3 are deliberately the same shot: the same car at the same
-# place on the frame, the same reach for the key. What differs is Eli's pose
-# and the colour of the sky. The repetition IS the argument.
-# ─────────────────────────────────────────────────────────────────────────────
-
+description: A short animated story about the difference between having time, having energy, and having a structure
+  that helps us act.
 story:
-  title: "The Day the Routine Disappeared"
-  author: "OpenVerb Motion"
-  tags: ["psychology", "habit", "routine", "time"]
-
+  title: The Day the Routine Disappeared
+  author: OpenVerb Motion
+  tags:
+  - psychology
+  - habit
+  - routine
+  - time
 settings:
   default_space: canvas
   default_duration: 30
   default_transition: dissolve
   loop: false
-
 theme:
   preset: midnight
-  page: "#0C1620"
-  title: "#F2E9DC"
-  dek: "#9FB3C4"
-  caption: "#EADFCF"
-  slab: "rgba(8, 14, 20, 0.82)"
-  slabInk: "#EADFCF"
-  note: "#5E7183"
-  counter: "rgba(234, 223, 207, 0.06)"
-  label: "#D9C3A5"
-
+  page: '#0C1620'
+  title: '#F2E9DC'
+  dek: '#9FB3C4'
+  caption: '#EADFCF'
+  slab: rgba(8, 14, 20, 0.82)
+  slabInk: '#EADFCF'
+  note: '#5E7183'
+  counter: rgba(234, 223, 207, 0.06)
+  label: '#D9C3A5'
 basemaps: []
 audio: []
 media: []
 layers: []
 places: []
-
 annotations:
-
-  # ═══════════════════════════════════════════════════════════════════════════
-  # SCENE 1 — Four o'clock, and the door that closes
-  # ═══════════════════════════════════════════════════════════════════════════
-
-  - id: s1_ground
-    kind: line
-    smooth: false
-    draw: { at: 0, duration: 1.2, easing: ease-out }
-    geometry: { type: LineString, coordinates: [[0, 82], [100, 82]] }
-    style: { color: "#24323F", weight: 2 }
-
-  # The office: a slab with a lit doorway cut into it.
-  - id: s1_office
-    kind: polygon
-    smooth: false
-    enter: { type: fade, delay: 0.3, duration: 1 }
-    geometry:
-      type: Polygon
-      coordinates: [[[4, 82], [4, 12], [36, 12], [36, 82], [4, 82]]]
-    style: { color: "#2B3B49", fill_color: "#172530", fill_opacity: 1, weight: 2 }
-
-  - id: s1_windows
-    kind: line
-    smooth: false
-    draw: { at: 1, duration: 1.4 }
-    geometry:
-      type: LineString
-      coordinates: [[9, 22], [31, 22], [31, 32], [9, 32], [9, 42], [31, 42], [31, 52], [9, 52]]
-    style: { color: "#3B5062", weight: 1.5 }
-
-  - id: s1_doorway
-    kind: polygon
-    smooth: false
-    enter: { type: fade, delay: 0.6, duration: 1 }
-    geometry:
-      type: Polygon
-      coordinates: [[[14, 82], [14, 58], [26, 58], [26, 82], [14, 82]]]
-    style: { color: "#C9A227", fill_color: "#E8C45C", fill_opacity: 0.5, weight: 1.5 }
-
-  # The door panel swings shut behind him. Hinged on its left edge, which is
-  # why the pivot is stated rather than computed: a door turns on its hinge,
-  # not on its middle.
-  - id: s1_door
-    kind: polygon
-    smooth: false
-    pivot: [14, 70]
-    geometry:
-      type: Polygon
-      coordinates: [[[14, 82], [14, 58], [26, 58], [26, 82], [14, 82]]]
-    style: { color: "#1A2832", fill_color: "#101C25", fill_opacity: 1, weight: 1.5 }
-    tween:
-      - property: rotate
-        from: -78
-        to: 0
-        at: 5.5
-        duration: 2.2
-        easing: ease-in-out
-
-  - id: s1_eli
-    kind: actor
-    height: 31
-    facing: right
+- id: s1_ground
+  kind: line
+  draw:
+    at: 0
+    duration: 1.2
+    easing: ease-out
+  geometry:
+    type: LineString
+    coordinates:
+    - - 0
+      - 82
+    - - 100
+      - 82
+  style:
+    color: '#24323F'
+    weight: 2
+- id: s1_office
+  kind: polygon
+  enter:
+    type: fade
+    delay: 0.3
+    duration: 1
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 4
+        - 82
+      - - 4
+        - 12
+      - - 36
+        - 12
+      - - 36
+        - 82
+      - - 4
+        - 82
+  style:
+    color: '#2B3B49'
+    fill_color: '#172530'
+    fill_opacity: 1
+    weight: 2
+- id: s1_windows
+  kind: line
+  draw:
+    at: 1
+    duration: 1.4
+  geometry:
+    type: LineString
+    coordinates:
+    - - 9
+      - 22
+    - - 31
+      - 22
+    - - 31
+      - 32
+    - - 9
+      - 32
+    - - 9
+      - 42
+    - - 31
+      - 42
+    - - 31
+      - 52
+    - - 9
+      - 52
+  style:
+    color: '#3B5062'
+    weight: 1.5
+- id: s1_doorway
+  kind: polygon
+  enter:
+    type: fade
+    delay: 0.6
+    duration: 1
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 14
+        - 82
+      - - 14
+        - 58
+      - - 26
+        - 58
+      - - 26
+        - 82
+      - - 14
+        - 82
+  style:
+    color: '#C9A227'
+    fill_color: '#E8C45C'
+    fill_opacity: 0.5
+    weight: 1.5
+- id: s1_door
+  kind: polygon
+  enter:
+    type: fade
+    delay: 9.9
+    duration: 1.4
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 14
+        - 82
+      - - 14
+        - 58
+      - - 26
+        - 58
+      - - 26
+        - 82
+      - - 14
+        - 82
+  style:
+    color: '#1A2832'
+    fill_color: '#101C25'
+    fill_opacity: 1
+    weight: 1.5
+- id: s1_eli
+  kind: actor
+  height: 31
+  facing: right
+  pose: slump
+  expression: tired
+  geometry:
+    type: Point
+    coordinates:
+    - 21
+    - 82
+  palette:
+    skin: '#C98A5E'
+    hair: '#241A14'
+    top: '#D9A05B'
+    legs: '#2E3F52'
+    shoe: '#161F28'
+  poses:
+  - at: 0.0
     pose: slump
+    facing: right
     expression: tired
-    geometry: { type: Point, coordinates: [21, 82] }
-    palette: { skin: "#C98A5E", hair: "#241A14", top: "#D9A05B", legs: "#2E3F52", shoe: "#161F28" }
-    poses:
-      - { at: 0, pose: slump, facing: right, expression: tired }
-      - { at: 2.2, pose: walk }
-      - { at: 9.5, pose: reach }
-      - { at: 11.5, pose: drive, expression: tired }
-    tween:
-      - property: pos
-        to: [52, 82]
-        at: 2.2
-        duration: 7
-        easing: linear
-      - property: pos
-        to: [55, 82]
-        at: 10.4
-        duration: 0.9
-        easing: ease-in-out
-      - property: opacity
-        to: 0
-        at: 11.2
-        duration: 0.4
-
-  # The car. Drawn as one silhouette and one set of wheels so it can be moved
-  # as a unit by the group below.
-  # The car. One shape, drawn in three pieces so he can sit inside it.
-  - id: s1_cabin
-    kind: polygon
-    smooth: false
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry:
-      type: Polygon
-      coordinates: [[[57.8, 73.65], [62.9, 68.55], [74.8, 68.55], [78.62, 73.65], [57.8, 73.65]]]
-    style: { color: "#8FB3C9", fill_color: "#0E1A24", fill_opacity: 1, weight: 2 }
-  - id: s1_pillar
-    kind: line
-    smooth: false
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry: { type: LineString, coordinates: [[68.17, 73.65], [69.02, 68.55]] }
-    style: { color: "#8FB3C9", weight: 1.6 }
-
-  - id: s1_eli_driving
-    kind: actor
-    height: 13.5
-    facing: right
-    pose: drive
-    expression: tired
-    geometry: { type: Point, coordinates: [65.0, 80.45] }
-    palette: { skin: "#C98A5E", hair: "#241A14", top: "#D9A05B", legs: "#2E3F52", shoe: "#161F28" }
-    enter: { type: fade, delay: 11.4, duration: 0.5 }
-
-  # The clock. Two lines on a dial, turned by a tween about a stated pivot -
-  # the same machinery a group uses, pointed at a clock face.
-
-  - id: s1_lower
-    kind: polygon
-    smooth: false
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry:
-      type: Polygon
-      coordinates: [[[55.25, 83.0], [55.25, 79.6], [57.8, 73.65], [78.62, 73.65], [80.75, 79.6], [80.75, 83.0], [55.25, 83.0]]]
-    style: { color: "#8FB3C9", fill_color: "#20313F", fill_opacity: 1, weight: 2 }
-
-  - id: s1_wheel_a
-    kind: circle
-    radius: 1.95
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry: { type: Point, coordinates: [60.77, 83.0] }
-    style: { color: "#8FB3C9", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
-
-  - id: s1_wheel_b
-    kind: circle
-    radius: 1.95
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry: { type: Point, coordinates: [75.22, 83.0] }
-    style: { color: "#8FB3C9", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
-
-  - id: s1_dial
-    kind: circle
-    radius: 9
-    enter: { type: shrink, delay: 0.8, duration: 1, easing: spring }
-    geometry: { type: Point, coordinates: [87, 20] }
-    style: { color: "#8FA8BC", fill_color: "#101C25", fill_opacity: 1, weight: 2 }
-
-  - id: s1_hand_hour
-    kind: line
-    smooth: false
-    pivot: [87, 20]
-    enter: { type: fade, delay: 1.4, duration: 0.6 }
-    # Straight up is twelve, so four o'clock is a hundred and twenty degrees.
-    geometry: { type: LineString, coordinates: [[87, 20], [87, 15.2]] }
-    style: { color: "#F2E9DC", weight: 2.4 }
-    tween: [{ property: rotate, from: 120, to: 120, at: 0, duration: 0.1 }]
-
-  - id: s1_hand_minute
-    kind: line
-    smooth: false
-    pivot: [87, 20]
-    enter: { type: fade, delay: 1.4, duration: 0.6 }
-    geometry: { type: LineString, coordinates: [[87, 20], [87, 13.2]] }
-    style: { color: "#D9C3A5", weight: 1.6 }
-
-  - id: s1_time
-    kind: text
-    emphasis: caption
-    label: "4:00 PM"
-    pos: [87, 34]
-    style: { color: "#9FB3C4" }
-    enter: { type: rise, delay: 1.8, duration: 0.8 }
-
-  # ═══════════════════════════════════════════════════════════════════════════
-  # SCENE 2 — The same again, faster. This is the part that teaches the shape.
-  # ═══════════════════════════════════════════════════════════════════════════
-
-  - id: s2_ground
-    kind: line
-    smooth: false
-    geometry: { type: LineString, coordinates: [[0, 82], [100, 82]] }
-    style: { color: "#24323F", weight: 2 }
-
-  - id: s2_office
-    kind: polygon
-    smooth: false
-    geometry:
-      type: Polygon
-      coordinates: [[[4, 82], [4, 12], [36, 12], [36, 82], [4, 82]]]
-    style: { color: "#2B3B49", fill_color: "#172530", fill_opacity: 1, weight: 2 }
-
-  - id: s2_doorway
-    kind: polygon
-    smooth: false
-    geometry:
-      type: Polygon
-      coordinates: [[[14, 82], [14, 58], [26, 58], [26, 82], [14, 82]]]
-    style: { color: "#C9A227", fill_color: "#E8C45C", fill_opacity: 0.5, weight: 1.5 }
-
-  - id: s2_door
-    kind: polygon
-    smooth: false
-    pivot: [14, 70]
-    geometry:
-      type: Polygon
-      coordinates: [[[14, 82], [14, 58], [26, 58], [26, 82], [14, 82]]]
-    style: { color: "#1A2832", fill_color: "#101C25", fill_opacity: 1, weight: 1.5 }
-    tween:
-      - property: rotate
-        from: -78
-        to: 0
-        at: 3.4
-        duration: 1.3
-        easing: ease-in-out
-
-  - id: s2_eli
-    kind: actor
-    height: 31
-    facing: right
-    pose: slump
-    expression: tired
-    geometry: { type: Point, coordinates: [21, 82] }
-    palette: { skin: "#C98A5E", hair: "#241A14", top: "#D9A05B", legs: "#2E3F52", shoe: "#161F28" }
-    poses:
-      - { at: 0, pose: walk, facing: right, expression: tired }
-      - { at: 4.6, pose: reach }
-      - { at: 6, pose: drive }
-    tween:
-      - property: pos
-        to: [52, 82]
-        at: 0
-        duration: 4.4
-        easing: linear
-      - property: pos
-        to: [55, 82]
-        at: 5
-        duration: 0.7
-      - property: opacity
-        to: 0
-        at: 5.8
-        duration: 0.3
-
-  # The same car, the same place on the frame.
-  - id: s2_cabin
-    kind: polygon
-    smooth: false
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry:
-      type: Polygon
-      coordinates: [[[57.8, 73.65], [62.9, 68.55], [74.8, 68.55], [78.62, 73.65], [57.8, 73.65]]]
-    style: { color: "#8FB3C9", fill_color: "#0E1A24", fill_opacity: 1, weight: 2 }
-  - id: s2_pillar
-    kind: line
-    smooth: false
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry: { type: LineString, coordinates: [[68.17, 73.65], [69.02, 68.55]] }
-    style: { color: "#8FB3C9", weight: 1.6 }
-
-  - id: s2_eli_driving
-    kind: actor
-    height: 13.5
-    facing: right
-    pose: drive
-    expression: tired
-    geometry: { type: Point, coordinates: [65.0, 80.45] }
-    palette: { skin: "#C98A5E", hair: "#241A14", top: "#D9A05B", legs: "#2E3F52", shoe: "#161F28" }
-    enter: { type: fade, delay: 5.9, duration: 0.4 }
-
-
-  - id: s2_lower
-    kind: polygon
-    smooth: false
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry:
-      type: Polygon
-      coordinates: [[[55.25, 83.0], [55.25, 79.6], [57.8, 73.65], [78.62, 73.65], [80.75, 79.6], [80.75, 83.0], [55.25, 83.0]]]
-    style: { color: "#8FB3C9", fill_color: "#20313F", fill_opacity: 1, weight: 2 }
-
-  - id: s2_wheel_a
-    kind: circle
-    radius: 1.95
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry: { type: Point, coordinates: [60.77, 83.0] }
-    style: { color: "#8FB3C9", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
-
-  - id: s2_wheel_b
-    kind: circle
-    radius: 1.95
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry: { type: Point, coordinates: [75.22, 83.0] }
-    style: { color: "#8FB3C9", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
-
-  - id: s2_dial
-    kind: circle
-    radius: 9
-    geometry: { type: Point, coordinates: [87, 20] }
-    style: { color: "#8FA8BC", fill_color: "#101C25", fill_opacity: 1, weight: 2 }
-
-  - id: s2_hand_hour
-    kind: line
-    smooth: false
-    pivot: [87, 20]
-    geometry: { type: LineString, coordinates: [[87, 20], [87, 15.2]] }
-    style: { color: "#F2E9DC", weight: 2.4 }
-    tween: [{ property: rotate, from: 120, to: 120, at: 0, duration: 0.1 }]
-
-  - id: s2_hand_minute
-    kind: line
-    smooth: false
-    pivot: [87, 20]
-    geometry: { type: LineString, coordinates: [[87, 20], [87, 13.2]] }
-    style: { color: "#D9C3A5", weight: 1.6 }
-
-  - id: s2_time
-    kind: text
-    emphasis: caption
-    label: "4:00 PM"
-    pos: [87, 34]
-    style: { color: "#9FB3C4" }
-
-  - id: s2_again
-    kind: text
-    emphasis: body
-    label: "Again."
-    pos: [50, 20]
-    style: { color: "#D9C3A5" }
-    enter: { type: fade, delay: 7.4, duration: 0.9 }
-
-  # ═══════════════════════════════════════════════════════════════════════════
-  # SCENE 3 — A day off. The clock reaches four and nothing happens.
-  # ═══════════════════════════════════════════════════════════════════════════
-
-  - id: s3_floor
-    kind: line
-    smooth: false
-    draw: { at: 0, duration: 1 }
-    geometry: { type: LineString, coordinates: [[0, 82], [100, 82]] }
-    style: { color: "#24323F", weight: 2 }
-
-  - id: s3_wall
-    kind: line
-    smooth: false
-    draw: { at: 0.3, duration: 1.2 }
-    geometry: { type: LineString, coordinates: [[12, 82], [12, 30], [88, 30]] }
-    style: { color: "#1E2C38", weight: 1.5 }
-
-  # The flat's own door, with his shoes beside it. They never move.
-  - id: s3_door
-    kind: polygon
-    smooth: false
-    enter: { type: fade, delay: 0.6, duration: 1 }
-    geometry:
-      type: Polygon
-      coordinates: [[[15, 82], [15, 58], [23, 58], [23, 82], [15, 82]]]
-    style: { color: "#2B3B49", fill_color: "#141F29", fill_opacity: 1, weight: 1.5 }
-
-  - id: s3_shoes
-    kind: polygon
-    smooth: false
-    enter: { type: rise, delay: 1.4, duration: 0.8 }
-    geometry:
-      type: Polygon
-      coordinates: [[[25, 82], [25, 80.4], [30, 80.4], [31, 82], [25, 82]]]
-    style: { color: "#6E8CA4", fill_color: "#2A3B49", fill_opacity: 1, weight: 1.4 }
-
-  - id: s3_basket
-    kind: polygon
-    smooth: false
-    enter: { type: rise, delay: 2.2, duration: 0.8 }
-    geometry:
-      type: Polygon
-      coordinates: [[[34, 82], [35, 77], [41, 77], [42, 82], [34, 82]]]
-    style: { color: "#6E8CA4", fill_color: "#243441", fill_opacity: 1, weight: 1.4 }
-
-  # The desk, the laptop, and the man making real progress on something.
-  - id: s3_desk
-    kind: line
-    smooth: false
-    draw: { at: 2.6, duration: 0.9 }
-    geometry: { type: LineString, coordinates: [[56, 74], [76, 74], [76, 82]] }
-    style: { color: "#4A6173", weight: 2 }
-
-  - id: s3_laptop
-    kind: polygon
-    smooth: false
-    enter: { type: rise, delay: 3.2, duration: 0.7 }
-    geometry:
-      type: Polygon
-      coordinates: [[[62, 74], [63.5, 67], [70.5, 67], [72, 74], [62, 74]]]
-    style: { color: "#7FA3BC", fill_color: "#15242E", fill_opacity: 1, weight: 1.4 }
-
-  - id: s3_screenglow
-    kind: polygon
-    smooth: false
-    enter: { type: fade, delay: 3.8, duration: 1.2 }
-    geometry:
-      type: Polygon
-      coordinates: [[[63.4, 73], [64.4, 68], [69.6, 68], [70.6, 73], [63.4, 73]]]
-    style: { color: "#58C7F0", fill_color: "#2C7FA3", fill_opacity: 0.55, weight: 0 }
-    tween:
-      - property: fill_opacity
-        to: 0.8
-        at: 6
-        duration: 9
-        easing: ease-in-out
-        repeat: { count: 2, alternate: true }
-
-  - id: s3_eli
-    kind: actor
-    height: 27
-    facing: right
-    pose: sit
-    expression: neutral
-    geometry: { type: Point, coordinates: [55, 82] }
-    palette: { skin: "#C98A5E", hair: "#241A14", top: "#D9A05B", legs: "#2E3F52", shoe: "#161F28" }
-    enter: { type: fade, delay: 3.4, duration: 0.8 }
-    poses:
-      - { at: 0, pose: sit, facing: right, expression: neutral }
-      - { at: 14, expression: thinking }
-
-  - id: s3_dial
-    kind: circle
-    radius: 9
-    enter: { type: fade, delay: 0.8, duration: 0.8 }
-    geometry: { type: Point, coordinates: [87, 20] }
-    style: { color: "#8FA8BC", fill_color: "#101C25", fill_opacity: 1, weight: 2 }
-
-  # Eleven in the morning, running round to four in the afternoon: five hours
-  # is a hundred and fifty degrees of hour hand, and five full turns of minute.
-  - id: s3_hand_hour
-    kind: line
-    smooth: false
-    pivot: [87, 20]
-    enter: { type: fade, delay: 1.2, duration: 0.6 }
-    geometry: { type: LineString, coordinates: [[87, 20], [87, 15.2]] }
-    style: { color: "#F2E9DC", weight: 2.4 }
-    tween:
-      - property: rotate
-        from: -30
-        to: 120
-        at: 4
-        duration: 22
-        easing: ease-in-out
-
-  - id: s3_hand_minute
-    kind: line
-    smooth: false
-    pivot: [87, 20]
-    enter: { type: fade, delay: 1.2, duration: 0.6 }
-    geometry: { type: LineString, coordinates: [[87, 20], [87, 13.2]] }
-    style: { color: "#D9C3A5", weight: 1.6 }
-    tween:
-      - property: rotate
-        from: 0
-        to: 1800
-        at: 4
-        duration: 22
-        easing: ease-in-out
-
-  - id: s3_time
-    kind: text
-    emphasis: caption
-    label: "4:00 PM"
-    pos: [87, 34]
-    style: { color: "#D9674A" }
-    enter: { type: fade, delay: 26.4, duration: 1 }
-
-  - id: s3_nodoor
-    kind: text
-    emphasis: body
-    label: "No door closes."
-    pos: [50, 16]
-    style: { color: "#D9C3A5" }
-    enter: { type: fade, delay: 28, duration: 1.2 }
-
-  # ═══════════════════════════════════════════════════════════════════════════
-  # SCENE 4 — Seven o'clock. The same ignition, a different man.
-  # ═══════════════════════════════════════════════════════════════════════════
-
-  - id: s4_ground
-    kind: line
-    smooth: false
-    geometry: { type: LineString, coordinates: [[0, 82], [100, 82]] }
-    style: { color: "#2A3340", weight: 2 }
-
-  # Evening: a band of warmer sky behind the street.
-  - id: s4_sky
-    kind: polygon
-    smooth: false
-    enter: { type: fade, delay: 0, duration: 1.6 }
-    geometry:
-      type: Polygon
-      coordinates: [[[0, 82], [0, 46], [100, 46], [100, 82], [0, 82]]]
-    style: { color: "#2A2030", fill_color: "#241B2B", fill_opacity: 1, weight: 0 }
-
-  - id: s4_lamp_a
-    kind: line
-    smooth: false
-    draw: { at: 0.6, duration: 0.8 }
-    geometry: { type: LineString, coordinates: [[16, 82], [16, 58], [21, 56]] }
-    style: { color: "#4A5A6B", weight: 1.6 }
-
-  - id: s4_glow_a
-    kind: circle
-    radius: 2.4
-    enter: { type: shrink, delay: 1.4, duration: 0.8, easing: spring }
-    geometry: { type: Point, coordinates: [21.4, 55.6] }
-    style: { color: "#F0C56B", fill_color: "#F0C56B", fill_opacity: 0.35, weight: 1.2 }
-
-  - id: s4_lamp_b
-    kind: line
-    smooth: false
-    draw: { at: 0.9, duration: 0.8 }
-    geometry: { type: LineString, coordinates: [[88, 82], [88, 58], [83, 56]] }
-    style: { color: "#4A5A6B", weight: 1.6 }
-
-  - id: s4_glow_b
-    kind: circle
-    radius: 2.4
-    enter: { type: shrink, delay: 1.7, duration: 0.8, easing: spring }
-    geometry: { type: Point, coordinates: [82.6, 55.6] }
-    style: { color: "#F0C56B", fill_color: "#F0C56B", fill_opacity: 0.35, weight: 1.2 }
-
-  # The same car again, under the streetlights.
-  - id: s4_cabin
-    kind: polygon
-    smooth: false
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry:
-      type: Polygon
-      coordinates: [[[37.8, 73.65], [42.9, 68.55], [54.8, 68.55], [58.62, 73.65], [37.8, 73.65]]]
-    style: { color: "#A8C6DA", fill_color: "#0E1A24", fill_opacity: 1, weight: 2 }
-  - id: s4_pillar
-    kind: line
-    smooth: false
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry: { type: LineString, coordinates: [[48.17, 73.65], [49.02, 68.55]] }
-    style: { color: "#A8C6DA", weight: 1.6 }
-
-  - id: s4_eli_driving
-    kind: actor
-    height: 13.5
-    facing: right
-    pose: drive
-    expression: happy
-    geometry: { type: Point, coordinates: [45.0, 80.45] }
-    palette: { skin: "#C98A5E", hair: "#241A14", top: "#D9A05B", legs: "#2E3F52", shoe: "#161F28" }
-    enter: { type: fade, delay: 6.3, duration: 0.5 }
-
-  # The music he taps along to: three bars that rise and fall on their own.
-
-  - id: s4_lower
-    kind: polygon
-    smooth: false
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry:
-      type: Polygon
-      coordinates: [[[35.25, 83.0], [35.25, 79.6], [37.8, 73.65], [58.62, 73.65], [60.75, 79.6], [60.75, 83.0], [35.25, 83.0]]]
-    style: { color: "#A8C6DA", fill_color: "#20313F", fill_opacity: 1, weight: 2 }
-
-  - id: s4_wheel_a
-    kind: circle
-    radius: 1.95
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry: { type: Point, coordinates: [40.77, 83.0] }
-    style: { color: "#A8C6DA", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
-
-  - id: s4_wheel_b
-    kind: circle
-    radius: 1.95
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry: { type: Point, coordinates: [55.23, 83.0] }
-    style: { color: "#A8C6DA", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
-
-  - id: s4_eli
-    kind: actor
-    height: 31
-    facing: right
+  - at: 3.96
     pose: walk
-    expression: neutral
-    geometry: { type: Point, coordinates: [16, 82] }
-    palette: { skin: "#C98A5E", hair: "#241A14", top: "#D9A05B", legs: "#2E3F52", shoe: "#161F28" }
-    enter: { type: fade, delay: 1.6, duration: 0.6 }
-    poses:
-      - { at: 0, pose: walk, facing: right, expression: happy }
-      - { at: 4.6, pose: reach }
-      - { at: 6.4, pose: drive }
-    tween:
-      - property: pos
-        to: [32, 82]
-        at: 1.8
-        duration: 2.9
-        easing: linear
-      - property: pos
-        to: [35, 82]
-        at: 5
-        duration: 0.8
-      - property: opacity
-        to: 0
-        at: 6.2
-        duration: 0.3
-
-  - id: s4_beat_a
-    kind: line
-    smooth: false
-    pivot: [52, 66]
-    enter: { type: rise, delay: 8, duration: 0.6 }
-    geometry: { type: LineString, coordinates: [[52, 66], [52, 61]] }
-    style: { color: "#58C7F0", weight: 2.6 }
-    tween:
-      - property: scale
-        to: 1.7
-        at: 8.4
-        duration: 0.55
-        easing: ease-in-out
-        repeat: { count: 12, alternate: true }
-
-  - id: s4_beat_b
-    kind: line
-    smooth: false
-    pivot: [55.5, 66]
-    enter: { type: rise, delay: 8.2, duration: 0.6 }
-    geometry: { type: LineString, coordinates: [[55.5, 66], [55.5, 62.5]] }
-    style: { color: "#8FD9F5", weight: 2.6 }
-    tween:
-      - property: scale
-        to: 2.1
-        at: 8.3
-        duration: 0.42
-        easing: ease-in-out
-        repeat: { count: 15, alternate: true }
-
-  - id: s4_beat_c
-    kind: line
-    smooth: false
-    pivot: [59, 66]
-    enter: { type: rise, delay: 8.4, duration: 0.6 }
-    geometry: { type: LineString, coordinates: [[59, 66], [59, 60]] }
-    style: { color: "#58C7F0", weight: 2.6 }
-    tween:
-      - property: scale
-        to: 1.5
-        at: 8.6
-        duration: 0.62
-        easing: ease-in-out
-        repeat: { count: 11, alternate: true }
-
-  - id: s4_dial
-    kind: circle
-    radius: 9
-    enter: { type: fade, delay: 0.6, duration: 0.8 }
-    geometry: { type: Point, coordinates: [87, 20] }
-    style: { color: "#8FA8BC", fill_color: "#101C25", fill_opacity: 1, weight: 2 }
-
-  - id: s4_hand_hour
-    kind: line
-    smooth: false
-    pivot: [87, 20]
-    enter: { type: fade, delay: 1, duration: 0.6 }
-    geometry: { type: LineString, coordinates: [[87, 20], [87, 15.2]] }
-    style: { color: "#F2E9DC", weight: 2.4 }
-    # Seven o'clock: two hundred and ten degrees from twelve.
-    tween: [{ property: rotate, from: 210, to: 210, at: 0, duration: 0.1 }]
-
-  - id: s4_hand_minute
-    kind: line
-    smooth: false
-    pivot: [87, 20]
-    enter: { type: fade, delay: 1, duration: 0.6 }
-    geometry: { type: LineString, coordinates: [[87, 20], [87, 13.2]] }
-    style: { color: "#D9C3A5", weight: 1.6 }
-
-  - id: s4_time
-    kind: text
-    emphasis: caption
-    label: "7:00 PM"
-    pos: [87, 34]
-    style: { color: "#F0C56B" }
-    enter: { type: rise, delay: 1.4, duration: 0.8 }
-
-  - id: s4_line
-    kind: text
-    emphasis: title
-    label: "At four, he had a routine."
-    pos: [50, 14]
-    style: { color: "#F2E9DC" }
-    enter: { type: fade, delay: 10, duration: 1 }
-    exit: { type: fade, duration: 1.2 }
-
-  - id: s4_line2
-    kind: text
-    emphasis: title
-    label: "At seven, he had energy."
-    pos: [50, 21]
-    style: { color: "#F0C56B" }
-    enter: { type: fade, delay: 12.4, duration: 1 }
-    exit: { type: fade, duration: 1.2 }
-
-  # ═══════════════════════════════════════════════════════════════════════════
-  # SCENE 5 — The seventh ride, and a key on a hook
-  # ═══════════════════════════════════════════════════════════════════════════
-
-  - id: s5_ground
-    kind: line
-    smooth: false
-    geometry: { type: LineString, coordinates: [[0, 84], [100, 84]] }
-    style: { color: "#2A3340", weight: 2 }
-
-  - id: s5_sky
-    kind: polygon
-    smooth: false
-    geometry:
-      type: Polygon
-      coordinates: [[[0, 84], [0, 40], [100, 40], [100, 84], [0, 84]]]
-    style: { color: "#2A2030", fill_color: "#241B2B", fill_opacity: 1, weight: 0 }
-
-  # The cabin, seen from the side: driver in front, two riders behind.
-  # The same car, close enough to see who is in the back.
-  - id: s5_cabin
-    kind: polygon
-    smooth: false
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry:
-      type: Polygon
-      coordinates: [[[27.2, 63.1], [38.6, 51.7], [65.2, 51.7], [73.75, 63.1], [27.2, 63.1]]]
-    style: { color: "#A8C6DA", fill_color: "#101C25", fill_opacity: 1, weight: 2 }
-  - id: s5_pillar
-    kind: line
-    smooth: false
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry: { type: LineString, coordinates: [[50.38, 63.1], [52.28, 51.7]] }
-    style: { color: "#A8C6DA", weight: 1.6 }
-
-  - id: s5_eli
-    kind: actor
-    height: 29.5
-    facing: right
+  - at: 17.1
+    pose: reach
+  - at: 20.7
     pose: drive
-    expression: neutral
-    geometry: { type: Point, coordinates: [36.0, 78.3] }
-    palette: { skin: "#C98A5E", hair: "#241A14", top: "#D9A05B", legs: "#2E3F52", shoe: "#161F28" }
-    enter: { type: fade, delay: 0.6, duration: 0.8 }
-    poses:
-      - { at: 0, pose: drive, facing: right, expression: neutral }
-      - { at: 13.5, pose: turn, facing: left, expression: happy }
-
-  # Two riders with deliberately unlike silhouettes: one broad and leaning in
-  # to make a joke, one narrower who turns to speak at the end.
-
-  - id: s5_rider_joker
-    kind: actor
-    height: 31.0
-    facing: left
-    pose: sit
-    expression: happy
-    geometry: { type: Point, coordinates: [57.0, 78.3] }
-    palette: { skin: "#8D5A3B", hair: "#12100E", top: "#4E7F6E", legs: "#1F2B36", shoe: "#161F28" }
-    enter: { type: fade, delay: 1, duration: 0.8 }
-    poses:
-      - { at: 0, pose: sit, facing: left, expression: neutral }
-      - { at: 5.2, pose: lean, expression: happy }
-      - { at: 9.5, pose: sit }
-
-
-  - id: s5_rider_quiet
-    kind: actor
-    height: 28.5
-    facing: left
-    pose: sit
-    expression: neutral
-    geometry: { type: Point, coordinates: [66.5, 78.3] }
-    palette: { skin: "#E0B088", hair: "#3B2A1E", top: "#8C5E8A", legs: "#2A3340", shoe: "#161F28" }
-    enter: { type: fade, delay: 1.2, duration: 0.8 }
-    poses:
-      - { at: 0, pose: sit, facing: left, expression: neutral }
-      - { at: 12.8, pose: turn, expression: happy }
-
-
-  - id: s5_lower
-    kind: polygon
-    smooth: false
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry:
-      type: Polygon
-      coordinates: [[[21.5, 84.0], [21.5, 76.4], [27.2, 63.1], [73.75, 63.1], [78.5, 76.4], [78.5, 84.0], [21.5, 84.0]]]
-    style: { color: "#A8C6DA", fill_color: "#20313F", fill_opacity: 1, weight: 2 }
-
-  - id: s5_wheel_a
-    kind: circle
-    radius: 4.37
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry: { type: Point, coordinates: [33.85, 84.0] }
-    style: { color: "#A8C6DA", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
-
-  - id: s5_wheel_b
-    kind: circle
-    radius: 4.37
-    enter: { type: fade, delay: 0.4, duration: 1 }
-    geometry: { type: Point, coordinates: [66.15, 84.0] }
-    style: { color: "#A8C6DA", fill_color: "#131E27", fill_opacity: 1, weight: 1.8 }
-
-  - id: s5_ride_count
-    kind: text
-    emphasis: caption
-    label: "ride {value}"
-    pos: [88, 20]
-    value: 1
-    style: { color: "#9FB3C4" }
-    enter: { type: fade, delay: 0.8, duration: 0.8 }
-    tween:
-      - property: value
-        from: 1
-        to: 7
-        at: 1.4
-        duration: 4
-        easing: ease-out
-
-  - id: s5_thanks
-    kind: text
-    emphasis: title
-    label: "“Thanks for getting us here.”"
-    pos: [50, 22]
-    style: { color: "#F2E9DC" }
-    enter: { type: fade, delay: 13.6, duration: 1.1 }
-    exit: { type: fade, duration: 1.4 }
-
-  # ═══════════════════════════════════════════════════════════════════════════
-  # SCENE 6 — 8:54 PM. One small decision about tomorrow.
-  # ═══════════════════════════════════════════════════════════════════════════
-
-  - id: s6_floor
-    kind: line
-    smooth: false
-    geometry: { type: LineString, coordinates: [[0, 82], [100, 82]] }
-    style: { color: "#24323F", weight: 2 }
-
-  - id: s6_wall
-    kind: line
-    smooth: false
-    geometry: { type: LineString, coordinates: [[12, 82], [12, 30], [88, 30]] }
-    style: { color: "#1E2C38", weight: 1.5 }
-
-  - id: s6_door
-    kind: polygon
-    smooth: false
-    enter: { type: fade, delay: 0, duration: 1 }
-    geometry:
-      type: Polygon
-      coordinates: [[[15, 82], [15, 58], [23, 58], [23, 82], [15, 82]]]
-    style: { color: "#2B3B49", fill_color: "#141F29", fill_opacity: 1, weight: 1.5 }
-
-  - id: s6_hook
-    kind: line
-    smooth: false
-    draw: { at: 0.6, duration: 0.6 }
-    geometry: { type: LineString, coordinates: [[31, 52], [31, 55]] }
-    style: { color: "#5E7183", weight: 1.6 }
-
-  # The keys arrive on the hook, dropping the last of the way.
-  - id: s6_keys
-    kind: polygon
-    smooth: false
-    enter: { type: fall, delay: 2.4, duration: 0.9, easing: bounce }
-    geometry:
-      type: Polygon
-      coordinates: [[[29.6, 55.2], [32.4, 55.2], [32.4, 60], [31, 62], [29.6, 60], [29.6, 55.2]]]
-    style: { color: "#F0C56B", fill_color: "#C9A227", fill_opacity: 1, weight: 1.3 }
-
-  - id: s6_eli
-    kind: actor
-    height: 31
-    facing: left
+    expression: tired
+  tween:
+  - property: pos
+    to:
+    - 52
+    - 82
+    at: 3.96
+    duration: 12.6
+    easing: linear
+  - property: pos
+    to:
+    - 55
+    - 82
+    at: 18.72
+    duration: 1.62
+    easing: ease-in-out
+  - property: opacity
+    to: 0
+    at: 20.16
+    duration: 0.72
+- id: s1_cabin
+  kind: polygon
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 57.8
+        - 73.65
+      - - 62.9
+        - 68.55
+      - - 74.8
+        - 68.55
+      - - 78.62
+        - 73.65
+      - - 57.8
+        - 73.65
+  style:
+    color: '#8FB3C9'
+    fill_color: '#0E1A24'
+    fill_opacity: 1
+    weight: 2
+- id: s1_pillar
+  kind: line
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: LineString
+    coordinates:
+    - - 68.17
+      - 73.65
+    - - 69.02
+      - 68.55
+  style:
+    color: '#8FB3C9'
+    weight: 1.6
+- id: s1_eli_driving
+  kind: actor
+  height: 13.5
+  facing: right
+  pose: drive
+  expression: tired
+  geometry:
+    type: Point
+    coordinates:
+    - 65.0
+    - 80.45
+  palette:
+    skin: '#C98A5E'
+    hair: '#241A14'
+    top: '#D9A05B'
+    legs: '#2E3F52'
+    shoe: '#161F28'
+  enter:
+    type: fade
+    delay: 20.52
+    duration: 0.9
+- id: s1_lower
+  kind: polygon
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 55.25
+        - 83.0
+      - - 55.25
+        - 79.6
+      - - 57.8
+        - 73.65
+      - - 78.62
+        - 73.65
+      - - 80.75
+        - 79.6
+      - - 80.75
+        - 83.0
+      - - 55.25
+        - 83.0
+  style:
+    color: '#8FB3C9'
+    fill_color: '#20313F'
+    fill_opacity: 1
+    weight: 2
+- id: s1_wheel_a
+  kind: circle
+  radius: 1.95
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: Point
+    coordinates:
+    - 60.77
+    - 83.0
+  style:
+    color: '#8FB3C9'
+    fill_color: '#131E27'
+    fill_opacity: 1
+    weight: 1.8
+- id: s1_wheel_b
+  kind: circle
+  radius: 1.95
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: Point
+    coordinates:
+    - 75.22
+    - 83.0
+  style:
+    color: '#8FB3C9'
+    fill_color: '#131E27'
+    fill_opacity: 1
+    weight: 1.8
+- id: s1_dial
+  kind: circle
+  radius: 9
+  enter:
+    type: shrink
+    delay: 0.8
+    duration: 1
+    easing: spring
+  geometry:
+    type: Point
+    coordinates:
+    - 87
+    - 20
+  style:
+    color: '#8FA8BC'
+    fill_color: '#101C25'
+    fill_opacity: 1
+    weight: 2
+- id: s1_hand_hour
+  kind: line
+  pivot:
+  - 87
+  - 20
+  enter:
+    type: fade
+    delay: 1.4
+    duration: 0.6
+  geometry:
+    type: LineString
+    coordinates:
+    - - 87
+      - 20
+    - - 89.3383
+      - 22.4
+  style:
+    color: '#F2E9DC'
+    weight: 2.4
+- id: s1_hand_minute
+  kind: line
+  pivot:
+  - 87
+  - 20
+  enter:
+    type: fade
+    delay: 1.4
+    duration: 0.6
+  geometry:
+    type: LineString
+    coordinates:
+    - - 87
+      - 20
+    - - 87
+      - 13.2
+  style:
+    color: '#D9C3A5'
+    weight: 1.6
+- id: s1_time
+  kind: text
+  emphasis: caption
+  label: 4:00 PM
+  pos:
+  - 87
+  - 34
+  style:
+    color: '#9FB3C4'
+  enter:
+    type: rise
+    delay: 1.8
+    duration: 0.8
+- id: s2_ground
+  kind: line
+  geometry:
+    type: LineString
+    coordinates:
+    - - 0
+      - 82
+    - - 100
+      - 82
+  style:
+    color: '#24323F'
+    weight: 2
+- id: s2_office
+  kind: polygon
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 4
+        - 82
+      - - 4
+        - 12
+      - - 36
+        - 12
+      - - 36
+        - 82
+      - - 4
+        - 82
+  style:
+    color: '#2B3B49'
+    fill_color: '#172530'
+    fill_opacity: 1
+    weight: 2
+- id: s2_doorway
+  kind: polygon
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 14
+        - 82
+      - - 14
+        - 58
+      - - 26
+        - 58
+      - - 26
+        - 82
+      - - 14
+        - 82
+  style:
+    color: '#C9A227'
+    fill_color: '#E8C45C'
+    fill_opacity: 0.5
+    weight: 1.5
+- id: s2_door
+  kind: polygon
+  enter:
+    type: fade
+    delay: 7.8
+    duration: 1.4
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 14
+        - 82
+      - - 14
+        - 58
+      - - 26
+        - 58
+      - - 26
+        - 82
+      - - 14
+        - 82
+  style:
+    color: '#1A2832'
+    fill_color: '#101C25'
+    fill_opacity: 1
+    weight: 1.5
+- id: s2_eli
+  kind: actor
+  height: 31
+  facing: right
+  pose: slump
+  expression: tired
+  geometry:
+    type: Point
+    coordinates:
+    - 21
+    - 82
+  palette:
+    skin: '#C98A5E'
+    hair: '#241A14'
+    top: '#D9A05B'
+    legs: '#2E3F52'
+    shoe: '#161F28'
+  poses:
+  - at: 0.0
     pose: walk
+    facing: right
+    expression: tired
+  - at: 10.53
+    pose: reach
+  - at: 13.74
+    pose: drive
+  tween:
+  - property: pos
+    to:
+    - 52
+    - 82
+    at: 0.0
+    duration: 10.08
+    easing: linear
+  - property: pos
+    to:
+    - 55
+    - 82
+    at: 11.45
+    duration: 1.6
+  - property: opacity
+    to: 0
+    at: 13.28
+    duration: 0.69
+- id: s2_cabin
+  kind: polygon
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 57.8
+        - 73.65
+      - - 62.9
+        - 68.55
+      - - 74.8
+        - 68.55
+      - - 78.62
+        - 73.65
+      - - 57.8
+        - 73.65
+  style:
+    color: '#8FB3C9'
+    fill_color: '#0E1A24'
+    fill_opacity: 1
+    weight: 2
+- id: s2_pillar
+  kind: line
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: LineString
+    coordinates:
+    - - 68.17
+      - 73.65
+    - - 69.02
+      - 68.55
+  style:
+    color: '#8FB3C9'
+    weight: 1.6
+- id: s2_eli_driving
+  kind: actor
+  height: 13.5
+  facing: right
+  pose: drive
+  expression: tired
+  geometry:
+    type: Point
+    coordinates:
+    - 65.0
+    - 80.45
+  palette:
+    skin: '#C98A5E'
+    hair: '#241A14'
+    top: '#D9A05B'
+    legs: '#2E3F52'
+    shoe: '#161F28'
+  enter:
+    type: fade
+    delay: 13.51
+    duration: 0.92
+- id: s2_lower
+  kind: polygon
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 55.25
+        - 83.0
+      - - 55.25
+        - 79.6
+      - - 57.8
+        - 73.65
+      - - 78.62
+        - 73.65
+      - - 80.75
+        - 79.6
+      - - 80.75
+        - 83.0
+      - - 55.25
+        - 83.0
+  style:
+    color: '#8FB3C9'
+    fill_color: '#20313F'
+    fill_opacity: 1
+    weight: 2
+- id: s2_wheel_a
+  kind: circle
+  radius: 1.95
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: Point
+    coordinates:
+    - 60.77
+    - 83.0
+  style:
+    color: '#8FB3C9'
+    fill_color: '#131E27'
+    fill_opacity: 1
+    weight: 1.8
+- id: s2_wheel_b
+  kind: circle
+  radius: 1.95
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: Point
+    coordinates:
+    - 75.22
+    - 83.0
+  style:
+    color: '#8FB3C9'
+    fill_color: '#131E27'
+    fill_opacity: 1
+    weight: 1.8
+- id: s2_dial
+  kind: circle
+  radius: 9
+  geometry:
+    type: Point
+    coordinates:
+    - 87
+    - 20
+  style:
+    color: '#8FA8BC'
+    fill_color: '#101C25'
+    fill_opacity: 1
+    weight: 2
+- id: s2_hand_hour
+  kind: line
+  pivot:
+  - 87
+  - 20
+  geometry:
+    type: LineString
+    coordinates:
+    - - 87
+      - 20
+    - - 89.3383
+      - 22.4
+  style:
+    color: '#F2E9DC'
+    weight: 2.4
+- id: s2_hand_minute
+  kind: line
+  pivot:
+  - 87
+  - 20
+  geometry:
+    type: LineString
+    coordinates:
+    - - 87
+      - 20
+    - - 87
+      - 13.2
+  style:
+    color: '#D9C3A5'
+    weight: 1.6
+- id: s2_time
+  kind: text
+  emphasis: caption
+  label: 4:00 PM
+  pos:
+  - 87
+  - 34
+  style:
+    color: '#9FB3C4'
+- id: s2_again
+  kind: text
+  emphasis: body
+  label: One thing leads to another.
+  pos:
+  - 51
+  - 9
+  style:
+    color: '#D9C3A5'
+  enter:
+    type: fade
+    delay: 9
+    duration: 0.9
+- id: s3_floor
+  kind: line
+  draw:
+    at: 0
+    duration: 1
+  geometry:
+    type: LineString
+    coordinates:
+    - - 0
+      - 82
+    - - 100
+      - 82
+  style:
+    color: '#24323F'
+    weight: 2
+- id: s3_wall
+  kind: line
+  draw:
+    at: 0.3
+    duration: 1.2
+  geometry:
+    type: LineString
+    coordinates:
+    - - 12
+      - 82
+    - - 12
+      - 30
+    - - 88
+      - 30
+  style:
+    color: '#1E2C38'
+    weight: 1.5
+- id: s3_door
+  kind: polygon
+  enter:
+    type: fade
+    delay: 0.6
+    duration: 1
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 15
+        - 82
+      - - 15
+        - 58
+      - - 23
+        - 58
+      - - 23
+        - 82
+      - - 15
+        - 82
+  style:
+    color: '#2B3B49'
+    fill_color: '#141F29'
+    fill_opacity: 1
+    weight: 1.5
+- id: s3_shoes
+  kind: polygon
+  enter:
+    type: rise
+    delay: 1.4
+    duration: 0.8
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 25
+        - 82
+      - - 25
+        - 80.4
+      - - 30
+        - 80.4
+      - - 31
+        - 82
+      - - 25
+        - 82
+  style:
+    color: '#6E8CA4'
+    fill_color: '#2A3B49'
+    fill_opacity: 1
+    weight: 1.4
+- id: s3_basket
+  kind: polygon
+  enter:
+    type: rise
+    delay: 2.2
+    duration: 0.8
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 34
+        - 82
+      - - 35
+        - 77
+      - - 41
+        - 77
+      - - 42
+        - 82
+      - - 34
+        - 82
+  style:
+    color: '#6E8CA4'
+    fill_color: '#243441'
+    fill_opacity: 1
+    weight: 1.4
+- id: s3_desk
+  kind: line
+  draw:
+    at: 2.6
+    duration: 0.9
+  geometry:
+    type: LineString
+    coordinates:
+    - - 56
+      - 74
+    - - 76
+      - 74
+    - - 76
+      - 82
+  style:
+    color: '#4A6173'
+    weight: 2
+- id: s3_laptop
+  kind: polygon
+  enter:
+    type: rise
+    delay: 3.2
+    duration: 0.7
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 62
+        - 74
+      - - 63.5
+        - 67
+      - - 70.5
+        - 67
+      - - 72
+        - 74
+      - - 62
+        - 74
+  style:
+    color: '#7FA3BC'
+    fill_color: '#15242E'
+    fill_opacity: 1
+    weight: 1.4
+- id: s3_screenglow
+  kind: polygon
+  enter:
+    type: fade
+    delay: 3.8
+    duration: 1.2
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 63.4
+        - 73
+      - - 64.4
+        - 68
+      - - 69.6
+        - 68
+      - - 70.6
+        - 73
+      - - 63.4
+        - 73
+  style:
+    color: '#58C7F0'
+    fill_color: '#2C7FA3'
+    fill_opacity: 0.55
+    weight: 0
+  tween:
+  - property: fill_opacity
+    to: 0.8
+    at: 6
+    duration: 9
+    easing: ease-in-out
+- id: s3_eli
+  kind: actor
+  height: 27
+  facing: right
+  pose: sit
+  expression: neutral
+  geometry:
+    type: Point
+    coordinates:
+    - 55
+    - 82
+  palette:
+    skin: '#C98A5E'
+    hair: '#241A14'
+    top: '#D9A05B'
+    legs: '#2E3F52'
+    shoe: '#161F28'
+  enter:
+    type: fade
+    delay: 3.4
+    duration: 0.8
+  poses:
+  - at: 0
+    pose: sit
+    facing: right
     expression: neutral
-    geometry: { type: Point, coordinates: [58, 82] }
-    palette: { skin: "#C98A5E", hair: "#241A14", top: "#D9A05B", legs: "#2E3F52", shoe: "#161F28" }
-    enter: { type: fade, delay: 0.2, duration: 0.8 }
-    poses:
-      - { at: 0, pose: walk, facing: left, expression: neutral }
-      - { at: 2, pose: reach }
-      - { at: 4, pose: stand }
-      - { at: 6.5, pose: reach, expression: happy }
-      - { at: 9, pose: stand, facing: front, expression: happy }
-    tween:
-      - property: pos
-        to: [43, 82]
-        at: 0.3
-        duration: 1.8
-        easing: ease-out
-
-  # The shoes were by the door all day. Now they move, six inches, to sit
-  # under the keys - which is the entire ending.
-  - id: s6_shoes
-    kind: polygon
-    smooth: false
-    enter: { type: fade, delay: 0.4, duration: 0.8 }
-    geometry:
-      type: Polygon
-      coordinates: [[[41, 82], [41, 80.4], [46, 80.4], [47, 82], [41, 82]]]
-    style: { color: "#D9C3A5", fill_color: "#6E8CA4", fill_opacity: 1, weight: 1.8 }
-    tween:
-      - property: pos
-        to: [31, 80.9]
-        at: 6.8
-        duration: 1.6
-        easing: ease-in-out
-
-  - id: s6_dial
-    kind: circle
-    radius: 9
-    enter: { type: fade, delay: 0.4, duration: 0.8 }
-    geometry: { type: Point, coordinates: [87, 20] }
-    style: { color: "#8FA8BC", fill_color: "#101C25", fill_opacity: 1, weight: 2 }
-
-  - id: s6_hand_hour
-    kind: line
-    smooth: false
-    pivot: [87, 20]
-    enter: { type: fade, delay: 0.6, duration: 0.6 }
-    geometry: { type: LineString, coordinates: [[87, 20], [87, 15.2]] }
-    style: { color: "#F2E9DC", weight: 2.4 }
-    # 8:54 — the hour hand is nine tenths of the way from eight to nine.
-    tween: [{ property: rotate, from: 267, to: 267, at: 0, duration: 0.1 }]
-
-  - id: s6_hand_minute
-    kind: line
-    smooth: false
-    pivot: [87, 20]
-    enter: { type: fade, delay: 0.6, duration: 0.6 }
-    geometry: { type: LineString, coordinates: [[87, 20], [87, 13.2]] }
-    style: { color: "#D9C3A5", weight: 1.6 }
-    tween: [{ property: rotate, from: 324, to: 324, at: 0, duration: 0.1 }]
-
-  - id: s6_time
-    kind: text
-    emphasis: caption
-    label: "8:54 PM"
-    pos: [87, 34]
-    style: { color: "#9FB3C4" }
-    enter: { type: fade, delay: 1, duration: 0.8 }
-
-  - id: s6_close
-    kind: text
-    emphasis: title
-    label: "Freedom gave him the time."
-    pos: [50, 14]
-    style: { color: "#F2E9DC" }
-    enter: { type: rise, delay: 11, duration: 1.1 }
-
-  - id: s6_close2
-    kind: text
-    emphasis: title
-    label: "The shoes by the door gave it somewhere to go."
-    pos: [50, 21]
-    style: { color: "#F0C56B" }
-    enter: { type: rise, delay: 13.4, duration: 1.1 }
-
+  - at: 14
+    expression: thinking
+- id: s3_dial
+  kind: circle
+  radius: 9
+  enter:
+    type: fade
+    delay: 0.8
+    duration: 0.8
+  geometry:
+    type: Point
+    coordinates:
+    - 87
+    - 20
+  style:
+    color: '#8FA8BC'
+    fill_color: '#101C25'
+    fill_opacity: 1
+    weight: 2
+- id: s3_hand_hour
+  kind: line
+  pivot:
+  - 87
+  - 20
+  enter:
+    type: fade
+    delay: 1.2
+    duration: 0.6
+  geometry:
+    type: LineString
+    coordinates:
+    - - 87
+      - 20
+    - - 87
+      - 15.2
+  style:
+    color: '#F2E9DC'
+    weight: 2.4
+  tween:
+  - property: rotate
+    from: -30
+    to: 120
+    at: 5
+    duration: 33
+    easing: ease-in-out
+- id: s3_hand_minute
+  kind: line
+  pivot:
+  - 87
+  - 20
+  enter:
+    type: fade
+    delay: 1.2
+    duration: 0.6
+  geometry:
+    type: LineString
+    coordinates:
+    - - 87
+      - 20
+    - - 87
+      - 13.2
+  style:
+    color: '#D9C3A5'
+    weight: 1.6
+  tween:
+  - property: rotate
+    from: 0
+    to: 1800
+    at: 5
+    duration: 33
+    easing: ease-in-out
+- id: s3_time
+  kind: text
+  emphasis: caption
+  label: 4:00 PM
+  pos:
+  - 87
+  - 34
+  style:
+    color: '#D9674A'
+  enter:
+    type: fade
+    delay: 38.5
+    duration: 1
+- id: s3_nodoor
+  kind: text
+  emphasis: body
+  label: Nothing signals the next step.
+  pos:
+  - 45
+  - 13
+  style:
+    color: '#D9C3A5'
+  enter:
+    type: fade
+    delay: 41
+    duration: 1.2
+- id: s4_sky
+  kind: polygon
+  enter:
+    type: fade
+    delay: 0
+    duration: 1.6
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 0
+        - 82
+      - - 0
+        - 46
+      - - 100
+        - 46
+      - - 100
+        - 82
+      - - 0
+        - 82
+  style:
+    color: '#2A2030'
+    fill_color: '#241B2B'
+    fill_opacity: 1
+    weight: 0
+- id: s4_ground
+  kind: line
+  geometry:
+    type: LineString
+    coordinates:
+    - - 0
+      - 82
+    - - 100
+      - 82
+  style:
+    color: '#2A3340'
+    weight: 2
+- id: s4_lamp_a
+  kind: line
+  draw:
+    at: 0.6
+    duration: 0.8
+  geometry:
+    type: LineString
+    coordinates:
+    - - 16
+      - 82
+    - - 16
+      - 58
+    - - 21
+      - 56
+  style:
+    color: '#4A5A6B'
+    weight: 1.6
+- id: s4_glow_a
+  kind: circle
+  radius: 2.4
+  enter:
+    type: shrink
+    delay: 1.4
+    duration: 0.8
+    easing: spring
+  geometry:
+    type: Point
+    coordinates:
+    - 21.4
+    - 55.6
+  style:
+    color: '#F0C56B'
+    fill_color: '#F0C56B'
+    fill_opacity: 0.35
+    weight: 1.2
+- id: s4_lamp_b
+  kind: line
+  draw:
+    at: 0.9
+    duration: 0.8
+  geometry:
+    type: LineString
+    coordinates:
+    - - 88
+      - 82
+    - - 88
+      - 58
+    - - 83
+      - 56
+  style:
+    color: '#4A5A6B'
+    weight: 1.6
+- id: s4_glow_b
+  kind: circle
+  radius: 2.4
+  enter:
+    type: shrink
+    delay: 1.7
+    duration: 0.8
+    easing: spring
+  geometry:
+    type: Point
+    coordinates:
+    - 82.6
+    - 55.6
+  style:
+    color: '#F0C56B'
+    fill_color: '#F0C56B'
+    fill_opacity: 0.35
+    weight: 1.2
+- id: s4_cabin
+  kind: polygon
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 57.8
+        - 73.65
+      - - 62.9
+        - 68.55
+      - - 74.8
+        - 68.55
+      - - 78.62
+        - 73.65
+      - - 57.8
+        - 73.65
+  style:
+    color: '#A8C6DA'
+    fill_color: '#0E1A24'
+    fill_opacity: 1
+    weight: 2
+- id: s4_pillar
+  kind: line
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: LineString
+    coordinates:
+    - - 68.17
+      - 73.65
+    - - 69.02000000000001
+      - 68.55
+  style:
+    color: '#A8C6DA'
+    weight: 1.6
+- id: s4_eli_driving
+  kind: actor
+  height: 13.5
+  facing: right
+  pose: drive
+  expression: happy
+  geometry:
+    type: Point
+    coordinates:
+    - 65.0
+    - 80.45
+  palette:
+    skin: '#C98A5E'
+    hair: '#241A14'
+    top: '#D9A05B'
+    legs: '#2E3F52'
+    shoe: '#161F28'
+  enter:
+    type: fade
+    delay: 11.15
+    duration: 0.89
+- id: s4_lower
+  kind: polygon
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 55.25
+        - 83.0
+      - - 55.25
+        - 79.6
+      - - 57.8
+        - 73.65
+      - - 78.62
+        - 73.65
+      - - 80.75
+        - 79.6
+      - - 80.75
+        - 83.0
+      - - 55.25
+        - 83.0
+  style:
+    color: '#A8C6DA'
+    fill_color: '#20313F'
+    fill_opacity: 1
+    weight: 2
+- id: s4_wheel_a
+  kind: circle
+  radius: 1.95
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: Point
+    coordinates:
+    - 60.77
+    - 83.0
+  style:
+    color: '#A8C6DA'
+    fill_color: '#131E27'
+    fill_opacity: 1
+    weight: 1.8
+- id: s4_wheel_b
+  kind: circle
+  radius: 1.95
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: Point
+    coordinates:
+    - 75.22999999999999
+    - 83.0
+  style:
+    color: '#A8C6DA'
+    fill_color: '#131E27'
+    fill_opacity: 1
+    weight: 1.8
+- id: s4_eli
+  kind: actor
+  height: 31
+  facing: right
+  pose: walk
+  expression: neutral
+  geometry:
+    type: Point
+    coordinates:
+    - 28
+    - 82
+  palette:
+    skin: '#C98A5E'
+    hair: '#241A14'
+    top: '#D9A05B'
+    legs: '#2E3F52'
+    shoe: '#161F28'
+  enter:
+    type: fade
+    delay: 2.83
+    duration: 1.06
+  poses:
+  - at: 0.0
+    pose: walk
+    facing: right
+    expression: happy
+  - at: 8.14
+    pose: reach
+  - at: 11.33
+    pose: drive
+  tween:
+  - property: pos
+    to:
+    - 52
+    - 82
+    at: 3.19
+    duration: 5.13
+    easing: linear
+  - property: pos
+    to:
+    - 55
+    - 82
+    at: 8.85
+    duration: 1.42
+  - property: opacity
+    to: 0
+    at: 10.97
+    duration: 0.53
+- id: s4_beat_a
+  kind: line
+  pivot:
+  - 72
+  - 66
+  enter:
+    type: rise
+    delay: 8
+    duration: 0.6
+  geometry:
+    type: LineString
+    coordinates:
+    - - 72
+      - 66
+    - - 72
+      - 61
+  style:
+    color: '#58C7F0'
+    weight: 2.6
+  tween:
+  - property: scale
+    from: 1
+    to: 1.6
+    at: 1.0
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.6
+    to: 1
+    at: 1.6
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.6
+    at: 2.2
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.6
+    to: 1
+    at: 2.8
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.6
+    at: 3.4
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.6
+    to: 1
+    at: 4.0
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.6
+    at: 4.6
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.6
+    to: 1
+    at: 5.2
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.6
+    at: 5.8
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.6
+    to: 1
+    at: 6.3999999999999995
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.6
+    at: 7.0
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.6
+    to: 1
+    at: 7.6
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.6
+    at: 8.2
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.6
+    to: 1
+    at: 8.8
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.6
+    at: 9.4
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.6
+    to: 1
+    at: 10.0
+    duration: 0.6
+    easing: ease-in-out
+- id: s4_beat_b
+  kind: line
+  pivot:
+  - 75.5
+  - 66
+  enter:
+    type: rise
+    delay: 8.2
+    duration: 0.6
+  geometry:
+    type: LineString
+    coordinates:
+    - - 75.5
+      - 66
+    - - 75.5
+      - 62.5
+  style:
+    color: '#8FD9F5'
+    weight: 2.6
+  tween:
+  - property: scale
+    from: 1
+    to: 1.75
+    at: 1.0
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.75
+    to: 1
+    at: 1.6
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.75
+    at: 2.2
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.75
+    to: 1
+    at: 2.8
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.75
+    at: 3.4
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.75
+    to: 1
+    at: 4.0
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.75
+    at: 4.6
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.75
+    to: 1
+    at: 5.2
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.75
+    at: 5.8
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.75
+    to: 1
+    at: 6.3999999999999995
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.75
+    at: 7.0
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.75
+    to: 1
+    at: 7.6
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.75
+    at: 8.2
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.75
+    to: 1
+    at: 8.8
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.75
+    at: 9.4
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.75
+    to: 1
+    at: 10.0
+    duration: 0.6
+    easing: ease-in-out
+- id: s4_beat_c
+  kind: line
+  pivot:
+  - 79
+  - 66
+  enter:
+    type: rise
+    delay: 8.4
+    duration: 0.6
+  geometry:
+    type: LineString
+    coordinates:
+    - - 79
+      - 66
+    - - 79
+      - 60
+  style:
+    color: '#58C7F0'
+    weight: 2.6
+  tween:
+  - property: scale
+    from: 1
+    to: 1.9000000000000001
+    at: 1.0
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.9000000000000001
+    to: 1
+    at: 1.6
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.9000000000000001
+    at: 2.2
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.9000000000000001
+    to: 1
+    at: 2.8
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.9000000000000001
+    at: 3.4
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.9000000000000001
+    to: 1
+    at: 4.0
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.9000000000000001
+    at: 4.6
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.9000000000000001
+    to: 1
+    at: 5.2
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.9000000000000001
+    at: 5.8
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.9000000000000001
+    to: 1
+    at: 6.3999999999999995
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.9000000000000001
+    at: 7.0
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.9000000000000001
+    to: 1
+    at: 7.6
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.9000000000000001
+    at: 8.2
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.9000000000000001
+    to: 1
+    at: 8.8
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1
+    to: 1.9000000000000001
+    at: 9.4
+    duration: 0.6
+    easing: ease-in-out
+  - property: scale
+    from: 1.9000000000000001
+    to: 1
+    at: 10.0
+    duration: 0.6
+    easing: ease-in-out
+- id: s4_dial
+  kind: circle
+  radius: 9
+  enter:
+    type: fade
+    delay: 0.6
+    duration: 0.8
+  geometry:
+    type: Point
+    coordinates:
+    - 87
+    - 20
+  style:
+    color: '#8FA8BC'
+    fill_color: '#101C25'
+    fill_opacity: 1
+    weight: 2
+- id: s4_hand_hour
+  kind: line
+  pivot:
+  - 87
+  - 20
+  enter:
+    type: fade
+    delay: 1
+    duration: 0.6
+  geometry:
+    type: LineString
+    coordinates:
+    - - 87
+      - 20
+    - - 85.65
+      - 24.1569
+  style:
+    color: '#F2E9DC'
+    weight: 2.4
+- id: s4_hand_minute
+  kind: line
+  pivot:
+  - 87
+  - 20
+  enter:
+    type: fade
+    delay: 1
+    duration: 0.6
+  geometry:
+    type: LineString
+    coordinates:
+    - - 87
+      - 20
+    - - 87
+      - 13.2
+  style:
+    color: '#D9C3A5'
+    weight: 1.6
+- id: s4_time
+  kind: text
+  emphasis: caption
+  label: 7:00 PM
+  pos:
+  - 87
+  - 34
+  style:
+    color: '#F0C56B'
+  enter:
+    type: rise
+    delay: 1.4
+    duration: 0.8
+- id: s4_line
+  kind: text
+  emphasis: title
+  label: Rest restored his energy.
+  pos:
+  - 43
+  - 10
+  style:
+    color: '#F2E9DC'
+  enter:
+    type: fade
+    delay: 17
+    duration: 1
+  exit:
+    type: fade
+    duration: 1.2
+- id: s4_line2
+  kind: text
+  emphasis: title
+  label: Structure could give it direction.
+  pos:
+  - 43
+  - 19
+  style:
+    color: '#F0C56B'
+  enter:
+    type: fade
+    delay: 25
+    duration: 1
+  exit:
+    type: fade
+    duration: 1.2
+- id: s5_sky
+  kind: polygon
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 0
+        - 84
+      - - 0
+        - 40
+      - - 100
+        - 40
+      - - 100
+        - 84
+      - - 0
+        - 84
+  style:
+    color: '#2A2030'
+    fill_color: '#241B2B'
+    fill_opacity: 1
+    weight: 0
+- id: s5_ground
+  kind: line
+  geometry:
+    type: LineString
+    coordinates:
+    - - 0
+      - 84
+    - - 100
+      - 84
+  style:
+    color: '#2A3340'
+    weight: 2
+- id: s5_cabin
+  kind: polygon
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 27.2
+        - 63.1
+      - - 38.6
+        - 51.7
+      - - 65.2
+        - 51.7
+      - - 73.75
+        - 63.1
+      - - 27.2
+        - 63.1
+  style:
+    color: '#A8C6DA'
+    fill_color: '#101C25'
+    fill_opacity: 1
+    weight: 2
+- id: s5_pillar
+  kind: line
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: LineString
+    coordinates:
+    - - 50.38
+      - 63.1
+    - - 52.28
+      - 51.7
+  style:
+    color: '#A8C6DA'
+    weight: 1.6
+- id: s5_eli
+  kind: actor
+  height: 29.5
+  facing: right
+  pose: drive
+  expression: neutral
+  geometry:
+    type: Point
+    coordinates:
+    - 36.0
+    - 78.3
+  palette:
+    skin: '#C98A5E'
+    hair: '#241A14'
+    top: '#D9A05B'
+    legs: '#2E3F52'
+    shoe: '#161F28'
+  enter:
+    type: fade
+    delay: 0.6
+    duration: 0.8
+  poses:
+  - at: 0
+    pose: drive
+    facing: right
+    expression: neutral
+  - at: 14
+    expression: happy
+- id: s5_rider_joker
+  kind: actor
+  height: 31.0
+  facing: left
+  pose: sit
+  expression: happy
+  geometry:
+    type: Point
+    coordinates:
+    - 57.0
+    - 78.3
+  palette:
+    skin: '#8D5A3B'
+    hair: '#12100E'
+    top: '#4E7F6E'
+    legs: '#1F2B36'
+    shoe: '#161F28'
+  enter:
+    type: fade
+    delay: 1
+    duration: 0.8
+  poses:
+  - at: 0
+    pose: sit
+    facing: left
+    expression: neutral
+  - at: 5.2
+    pose: lean
+    expression: happy
+  - at: 9.5
+    pose: sit
+- id: s5_rider_quiet
+  kind: actor
+  height: 28.5
+  facing: left
+  pose: sit
+  expression: neutral
+  geometry:
+    type: Point
+    coordinates:
+    - 66.5
+    - 78.3
+  palette:
+    skin: '#E0B088'
+    hair: '#3B2A1E'
+    top: '#8C5E8A'
+    legs: '#2A3340'
+    shoe: '#161F28'
+  enter:
+    type: fade
+    delay: 1.2
+    duration: 0.8
+  poses:
+  - at: 0
+    pose: sit
+    facing: left
+    expression: neutral
+  - at: 12.8
+    pose: turn
+    expression: happy
+- id: s5_lower
+  kind: polygon
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 21.5
+        - 84.0
+      - - 21.5
+        - 76.4
+      - - 27.2
+        - 63.1
+      - - 73.75
+        - 63.1
+      - - 78.5
+        - 76.4
+      - - 78.5
+        - 84.0
+      - - 21.5
+        - 84.0
+  style:
+    color: '#A8C6DA'
+    fill_color: '#20313F'
+    fill_opacity: 1
+    weight: 2
+- id: s5_wheel_a
+  kind: circle
+  radius: 4.37
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: Point
+    coordinates:
+    - 33.85
+    - 84.0
+  style:
+    color: '#A8C6DA'
+    fill_color: '#131E27'
+    fill_opacity: 1
+    weight: 1.8
+- id: s5_wheel_b
+  kind: circle
+  radius: 4.37
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 1
+  geometry:
+    type: Point
+    coordinates:
+    - 66.15
+    - 84.0
+  style:
+    color: '#A8C6DA'
+    fill_color: '#131E27'
+    fill_opacity: 1
+    weight: 1.8
+- id: s5_ride_count
+  kind: text
+  emphasis: caption
+  label: Ride 7
+  pos:
+  - 88
+  - 20
+  style:
+    color: '#9FB3C4'
+  enter:
+    type: fade
+    delay: 0.8
+    duration: 0.8
+- id: s5_thanks
+  kind: text
+  emphasis: title
+  label: “Thanks for the ride.”
+  pos:
+  - 50
+  - 22
+  style:
+    color: '#F2E9DC'
+  enter:
+    type: fade
+    delay: 15
+    duration: 1.1
+  exit:
+    type: fade
+    duration: 1.4
+- id: s6_floor
+  kind: line
+  geometry:
+    type: LineString
+    coordinates:
+    - - 0
+      - 82
+    - - 100
+      - 82
+  style:
+    color: '#24323F'
+    weight: 2
+- id: s6_wall
+  kind: line
+  geometry:
+    type: LineString
+    coordinates:
+    - - 12
+      - 82
+    - - 12
+      - 30
+    - - 88
+      - 30
+  style:
+    color: '#1E2C38'
+    weight: 1.5
+- id: s6_door
+  kind: polygon
+  enter:
+    type: fade
+    delay: 0
+    duration: 1
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 15
+        - 82
+      - - 15
+        - 58
+      - - 23
+        - 58
+      - - 23
+        - 82
+      - - 15
+        - 82
+  style:
+    color: '#2B3B49'
+    fill_color: '#141F29'
+    fill_opacity: 1
+    weight: 1.5
+- id: s6_hook
+  kind: line
+  draw:
+    at: 0.6
+    duration: 0.6
+  geometry:
+    type: LineString
+    coordinates:
+    - - 31
+      - 52
+    - - 31
+      - 55
+  style:
+    color: '#5E7183'
+    weight: 1.6
+- id: s6_keys
+  kind: polygon
+  enter:
+    type: fall
+    delay: 2.4
+    duration: 0.9
+    easing: bounce
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 29.6
+        - 55.2
+      - - 32.4
+        - 55.2
+      - - 32.4
+        - 60
+      - - 31
+        - 62
+      - - 29.6
+        - 60
+      - - 29.6
+        - 55.2
+  style:
+    color: '#F0C56B'
+    fill_color: '#C9A227'
+    fill_opacity: 1
+    weight: 1.3
+- id: s6_eli
+  kind: actor
+  height: 31
+  facing: left
+  pose: walk
+  expression: neutral
+  geometry:
+    type: Point
+    coordinates:
+    - 58
+    - 82
+  palette:
+    skin: '#C98A5E'
+    hair: '#241A14'
+    top: '#D9A05B'
+    legs: '#2E3F52'
+    shoe: '#161F28'
+  enter:
+    type: fade
+    delay: 0.2
+    duration: 0.8
+  poses:
+  - at: 0
+    pose: walk
+    facing: left
+  - at: 2
+    pose: reach
+  - at: 4
+    pose: stand
+    expression: thinking
+  - at: 20
+    pose: reach
+  - at: 23
+    pose: stand
+    facing: front
+    expression: happy
+  tween:
+  - property: pos
+    to:
+    - 35
+    - 82
+    at: 0.3
+    duration: 1.8
+    easing: ease-out
+- id: s6_shoes
+  kind: polygon
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 0.8
+  geometry:
+    type: Polygon
+    coordinates:
+    - - - 25
+        - 82
+      - - 25
+        - 80.4
+      - - 30
+        - 80.4
+      - - 31
+        - 82
+      - - 25
+        - 82
+  style:
+    color: '#D9C3A5'
+    fill_color: '#6E8CA4'
+    fill_opacity: 1
+    weight: 1.8
+  tween:
+  - property: pos
+    to:
+    - 31
+    - 81
+    at: 20
+    duration: 1.6
+    easing: ease-in-out
+- id: s6_dial
+  kind: circle
+  radius: 9
+  enter:
+    type: fade
+    delay: 0.4
+    duration: 0.8
+  geometry:
+    type: Point
+    coordinates:
+    - 87
+    - 20
+  style:
+    color: '#8FA8BC'
+    fill_color: '#101C25'
+    fill_opacity: 1
+    weight: 2
+- id: s6_hand_hour
+  kind: line
+  pivot:
+  - 87
+  - 20
+  enter:
+    type: fade
+    delay: 0.6
+    duration: 0.6
+  geometry:
+    type: LineString
+    coordinates:
+    - - 87
+      - 20
+    - - 84.3037
+      - 20.2512
+  style:
+    color: '#F2E9DC'
+    weight: 2.4
+- id: s6_hand_minute
+  kind: line
+  pivot:
+  - 87
+  - 20
+  enter:
+    type: fade
+    delay: 0.6
+    duration: 0.6
+  geometry:
+    type: LineString
+    coordinates:
+    - - 87
+      - 20
+    - - 84.7517
+      - 14.4987
+  style:
+    color: '#D9C3A5'
+    weight: 1.6
+- id: s6_time
+  kind: text
+  emphasis: caption
+  label: 8:54 PM
+  pos:
+  - 87
+  - 34
+  style:
+    color: '#9FB3C4'
+  enter:
+    type: fade
+    delay: 1
+    duration: 0.8
+- id: s6_close
+  kind: text
+  emphasis: title
+  label: Rest is not wasted time.
+  pos:
+  - 50
+  - 14
+  style:
+    color: '#F2E9DC'
+  enter:
+    type: rise
+    delay: 27
+    duration: 1.1
+- id: s6_close2
+  kind: text
+  emphasis: body
+  label: Freedom can have a rhythm of its own.
+  pos:
+  - 50
+  - 21
+  style:
+    color: '#F0C56B'
+  enter:
+    type: rise
+    delay: 32
+    duration: 1.1
+- id: s1_promise
+  kind: text
+  label: Tomorrow is mine.
+  pos:
+  - 50
+  - 8
+  emphasis: title
+  style:
+    color: '#F0C56B'
+  enter:
+    type: fade
+    delay: 16
+    duration: 0.8
+- id: s3_plan0
+  kind: text
+  label: Gym
+  pos:
+  - 27
+  - 36
+  emphasis: caption
+  style:
+    color: '#9FB3C4'
+  enter:
+    type: fade
+    delay: 5
+    duration: 0.8
+- id: s3_plan1
+  kind: text
+  label: Laundry
+  pos:
+  - 27
+  - 43
+  emphasis: caption
+  style:
+    color: '#9FB3C4'
+  enter:
+    type: fade
+    delay: 10
+    duration: 0.8
+- id: s3_plan2
+  kind: text
+  label: Shopping
+  pos:
+  - 27
+  - 50
+  emphasis: caption
+  style:
+    color: '#9FB3C4'
+  enter:
+    type: fade
+    delay: 15
+    duration: 0.8
+- id: s3_plan3
+  kind: text
+  label: Drive early
+  pos:
+  - 27
+  - 57
+  emphasis: caption
+  style:
+    color: '#9FB3C4'
+  enter:
+    type: fade
+    delay: 20
+    duration: 0.8
+- id: s3_plan_wait
+  kind: text
+  label: Still waiting.
+  pos:
+  - 27
+  - 66
+  emphasis: body
+  style:
+    color: '#F0C56B'
+  enter:
+    type: fade
+    delay: 39
+    duration: 0.8
 scenes:
-
-  - id: sc_01_four
-    sequence: 1
-    title: "Four o'clock"
-    transition: cut
-    timing: { mode: fixed, intended: 20 }
-    annotation_ids:
-      [s1_ground, s1_office, s1_windows, s1_doorway, s1_door, s1_eli,
-       s1_cabin, s1_pillar, s1_eli_driving, s1_lower, s1_wheel_a, s1_wheel_b,
-       s1_dial, s1_hand_hour, s1_hand_minute, s1_time]
-    content:
-      caption: "Four o'clock. The door closes behind him."
-      narration: >-
-        Every working day ended the same way. At four in the afternoon Eli
-        walked out of the building, the door closed behind him, and he got
-        into the car. He never thought about it. There was nothing to think
-        about.
-
-  - id: sc_02_again
-    sequence: 2
-    title: "Again"
-    transition: cut
-    timing: { mode: fixed, intended: 14 }
-    annotation_ids:
-      [s2_ground, s2_office, s2_doorway, s2_door, s2_eli,
-       s2_cabin, s2_pillar, s2_eli_driving, s2_lower, s2_wheel_a, s2_wheel_b,
-       s2_dial, s2_hand_hour, s2_hand_minute, s2_time, s2_again]
-    content:
-      caption: "And again. The shape of it did the deciding."
-      narration: >-
-        And again the next day. The same hour, the same door, the same seat.
-        He was tired by the end of it, but he was moving. The shape of the day
-        did the deciding for him.
-
-  - id: sc_03_dayoff
-    sequence: 3
-    title: "A day off"
-    transition: dissolve
-    timing: { mode: fixed, intended: 38 }
-    annotation_ids:
-      [s3_floor, s3_wall, s3_door, s3_shoes, s3_basket, s3_desk, s3_laptop,
-       s3_screenglow, s3_eli, s3_dial, s3_hand_hour, s3_hand_minute,
-       s3_time, s3_nodoor]
-    content:
-      caption: "A day off. The hands go round anyway."
-      narration: >-
-        Then a day off. He had plans for it. The gym, the laundry, the
-        shopping, and an early start driving. He did get real work done on
-        something that mattered to him. But with the afternoon wide open, he
-        noticed how easily he slipped into familiar habits. Some helped him
-        get moving. Others were easy to start and hard to stop. He wondered
-        which ones he was making room for. At four o'clock, nothing happened.
-        No door closed. No one was expecting him anywhere.
-
-  - id: sc_04_seven
-    sequence: 4
-    title: "Seven o'clock"
-    transition: dissolve
-    timing: { mode: fixed, intended: 26 }
-    annotation_ids:
-      [s4_sky, s4_ground, s4_lamp_a, s4_glow_a, s4_lamp_b, s4_glow_b,
-       s4_cabin, s4_pillar, s4_eli_driving, s4_lower, s4_wheel_a, s4_wheel_b,
-       s4_eli, s4_beat_a, s4_beat_b, s4_beat_c,
-       s4_dial, s4_hand_hour, s4_hand_minute, s4_time, s4_line, s4_line2]
-    content:
-      caption: "Three hours late, and wide awake."
-      narration: >-
-        He started at seven. Three hours later than usual. And he felt better
-        than he did on any ordinary evening — upright, quick, tapping along to
-        whatever was on. At four, he had a routine. At seven, he had energy.
-        He had never noticed how much he relied on that office door closing.
-
-  - id: sc_05_ride
-    sequence: 5
-    title: "The seventh ride"
-    transition: dissolve
-    timing: { mode: fixed, intended: 24 }
-    annotation_ids:
-      [s5_sky, s5_ground, s5_cabin, s5_pillar,
-       s5_eli, s5_rider_joker, s5_rider_quiet, s5_lower, s5_wheel_a, s5_wheel_b,
-       s5_ride_count, s5_thanks]
-    content:
-      caption: "The seventh ride."
-      narration: >-
-        By the seventh ride there were two of them in the back, and one of
-        them was leaning forward to tell a story. As the car stopped, the
-        other one turned towards him and said: thanks for getting us here.
-        Then the door closed, and the street was quiet again.
-
-  - id: sc_06_home
-    sequence: 6
-    title: "8:54 PM"
-    transition: dissolve
-    timing: { mode: fixed, intended: 26 }
-    annotation_ids:
-      [s6_floor, s6_wall, s6_door, s6_hook, s6_keys, s6_eli, s6_shoes,
-       s6_dial, s6_hand_hour, s6_hand_minute, s6_time, s6_close, s6_close2]
-    content:
-      caption: "8:54 PM."
-      narration: >-
-        At eight fifty-four he hung the keys beside the door. Then he stopped,
-        picked up the gym shoes that had sat there untouched all day, and put
-        them underneath the keys. One small decision about how the next free
-        day would start. Freedom gave him the time. The shoes by the door gave
-        it somewhere to go.
-
+- id: sc_01_four
+  sequence: 1
+  title: The promise
+  transition: cut
+  timing:
+    mode: fixed
+    intended: 36
+  annotation_ids:
+  - s1_ground
+  - s1_office
+  - s1_windows
+  - s1_doorway
+  - s1_door
+  - s1_eli
+  - s1_cabin
+  - s1_pillar
+  - s1_eli_driving
+  - s1_lower
+  - s1_wheel_a
+  - s1_wheel_b
+  - s1_dial
+  - s1_hand_hour
+  - s1_hand_minute
+  - s1_time
+  - s1_promise
+  content:
+    caption: An ordinary working day.
+    narration: Eli had been looking forward to a day off. Every afternoon, he left work tired, climbed into his
+      car, and began his evening driving passengers. By the time he got home, there was hardly anything left of
+      him. He imagined what he could do with a whole day to himself. No alarm. No office. No one telling him when
+      to begin. Surely, with all that time, he would get more done.
+- id: sc_02_again
+  sequence: 2
+  title: The invisible starting signal
+  transition: cut
+  timing:
+    mode: fixed
+    intended: 32
+  annotation_ids:
+  - s2_ground
+  - s2_office
+  - s2_doorway
+  - s2_door
+  - s2_eli
+  - s2_cabin
+  - s2_pillar
+  - s2_eli_driving
+  - s2_lower
+  - s2_wheel_a
+  - s2_wheel_b
+  - s2_dial
+  - s2_hand_hour
+  - s2_hand_minute
+  - s2_time
+  - s2_again
+  content:
+    caption: The routine he wanted to escape.
+    narration: 'The next afternoon, he repeated the same journey. He did not need to negotiate with himself about
+      when to leave. Work ended, the door closed, and the next part of his day began. He disliked how tired he felt,
+      but there was one thing his working day gave him without his noticing: a clear moment to start. Tomorrow,
+      that moment would be gone.'
+- id: sc_03_dayoff
+  sequence: 3
+  title: A day with no edges
+  transition: dissolve
+  timing:
+    mode: fixed
+    intended: 59
+  annotation_ids:
+  - s3_floor
+  - s3_wall
+  - s3_door
+  - s3_shoes
+  - s3_basket
+  - s3_desk
+  - s3_laptop
+  - s3_screenglow
+  - s3_eli
+  - s3_dial
+  - s3_hand_hour
+  - s3_hand_minute
+  - s3_time
+  - s3_nodoor
+  - s3_plan0
+  - s3_plan1
+  - s3_plan2
+  - s3_plan3
+  - s3_plan_wait
+  content:
+    caption: Having time is not the same as using it.
+    narration: The morning of his day off felt wonderful. Eli could finally work on his own projects. He had also
+      planned to exercise, wash his clothes, shop, and start driving early. He opened his laptop. One task became
+      another. A few familiar distractions filled the gaps. Some of the work was genuinely worthwhile, which made
+      it even harder to decide when to stop. Eleven became noon. Noon became three. At four, the hour he usually
+      climbed into his car, he was still sitting at his desk. Nothing had prevented him from leaving. But nothing
+      had told him that it was time to leave, either. For the first time, he noticed the difference between a day
+      that was free and a day that had direction.
+- id: sc_04_seven
+  sequence: 4
+  title: The unexpected advantage
+  transition: dissolve
+  timing:
+    mode: fixed
+    intended: 46
+  annotation_ids:
+  - s4_sky
+  - s4_ground
+  - s4_lamp_a
+  - s4_glow_a
+  - s4_lamp_b
+  - s4_glow_b
+  - s4_cabin
+  - s4_pillar
+  - s4_eli_driving
+  - s4_lower
+  - s4_wheel_a
+  - s4_wheel_b
+  - s4_eli
+  - s4_beat_a
+  - s4_beat_b
+  - s4_beat_c
+  - s4_dial
+  - s4_hand_hour
+  - s4_hand_minute
+  - s4_time
+  - s4_line
+  - s4_line2
+  content:
+    caption: Three hours later. A different kind of energy.
+    narration: 'At seven that evening, Eli finally left the apartment. He expected to regret the late start. Instead,
+      something surprised him. He was not dragging himself toward the car. He walked with energy. He felt rested
+      enough to enjoy the music and look forward to meeting people. The same work that had felt like an obligation
+      yesterday felt different tonight. The day off had not been a failure. It had given him something his ordinary
+      routine rarely did: room to recover. But recovery alone had not given his afternoon a direction. He needed
+      both.'
+- id: sc_05_ride
+  sequence: 5
+  title: The seventh ride
+  transition: dissolve
+  timing:
+    mode: fixed
+    intended: 44
+  annotation_ids:
+  - s5_sky
+  - s5_ground
+  - s5_cabin
+  - s5_pillar
+  - s5_eli
+  - s5_rider_joker
+  - s5_rider_quiet
+  - s5_lower
+  - s5_wheel_a
+  - s5_wheel_b
+  - s5_ride_count
+  - s5_thanks
+  content:
+    caption: The evening becomes more than a target.
+    narration: By the seventh ride, two passengers were sharing the back seat. One leaned forward, telling a story.
+      The other was quieter. Eli listened. He laughed. At the destination, the quieter passenger turned toward him
+      and thanked him for the ride. It was an ordinary exchange, but Eli noticed something about himself. He had
+      enough energy left to be present. He was not simply counting trips until he could go home. The evening reminded
+      him that the value of rest could not always be measured by how many tasks he completed.
+- id: sc_06_home
+  sequence: 6
+  title: A routine of his own
+  transition: dissolve
+  timing:
+    mode: fixed
+    intended: 60
+  annotation_ids:
+  - s6_floor
+  - s6_wall
+  - s6_door
+  - s6_hook
+  - s6_keys
+  - s6_eli
+  - s6_shoes
+  - s6_dial
+  - s6_hand_hour
+  - s6_hand_minute
+  - s6_time
+  - s6_close
+  - s6_close2
+  content:
+    caption: Freedom, with a place to begin.
+    narration: At eight fifty-four, Eli came home and hung his keys beside the door. His gym shoes were still where
+      he had left them that morning. He looked at them for a moment. He did not want to turn every free day into
+      another working day. And he did not want to spend his freedom waiting for the motivation to begin. So he made
+      one small decision. On his next day off, he would give himself a starting time, leave room for rest, and decide
+      what mattered before the day began. He moved the shoes beside the keys. He had spent so long looking forward
+      to a day that belonged to him. Now he was learning how to give that day a shape of his own.
 attribution:
-  - "OpenVerb Motion"
+- OpenVerb Motion
