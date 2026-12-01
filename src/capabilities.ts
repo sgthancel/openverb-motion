@@ -27,6 +27,7 @@
  * direction without a test going red.
  */
 
+import { EXPRESSIONS, POSES } from "./actor"
 import { EASINGS, TWEENABLE } from "./tween"
 
 export interface Capability {
@@ -48,6 +49,7 @@ export const KIND_CAPABILITIES: Capability[] = [
   yes("marker"),
   yes("circle"),
   yes("chart"),
+  yes("actor"),
   not(
     "image",
     "This renderer does not draw an image annotation. Attach the picture through the document's `media` registry with `media_ids` on a scene, which is drawn."
@@ -89,6 +91,15 @@ export const STYLE_CAPABILITIES: Capability[] = [
   yes("weight"),
 ]
 
+/** Poses a figure can be arranged into. */
+export const POSE_CAPABILITIES: Capability[] = POSES.map((name) => yes(name))
+
+/** Faces a figure can wear. */
+export const EXPRESSION_CAPABILITIES: Capability[] = EXPRESSIONS.map((name) => yes(name))
+
+/** Which way a figure can be turned. */
+export const FACING_CAPABILITIES: Capability[] = [yes("front"), yes("left"), yes("right")]
+
 export interface Registry {
   /** The renderer version this registry describes. */
   version: string
@@ -97,6 +108,9 @@ export interface Registry {
   entrances: Capability[]
   easings: Capability[]
   style: Capability[]
+  poses: Capability[]
+  expressions: Capability[]
+  facings: Capability[]
 }
 
 /**
@@ -106,12 +120,15 @@ export interface Registry {
  * what varies between hosts is how much of it each one can draw.
  */
 export const CAPABILITIES: Registry = {
-  version: "0.5.0",
+  version: "0.6.0",
   kinds: KIND_CAPABILITIES,
   tween: TWEEN_CAPABILITIES,
   entrances: ENTRANCE_CAPABILITIES,
   easings: EASING_CAPABILITIES,
   style: STYLE_CAPABILITIES,
+  poses: POSE_CAPABILITIES,
+  expressions: EXPRESSION_CAPABILITIES,
+  facings: FACING_CAPABILITIES,
 }
 
 const lookup = (list: Capability[], name: unknown): Capability | undefined =>

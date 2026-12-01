@@ -56,6 +56,8 @@ export * from "./draw-annotations"
 export * from "./draw-flow"
 export * from "./draw-vehicle"
 export * from "./draw-chart"
+export * from "./actor"
+export * from "./draw-actor"
 export * from "./chrome"
 
 // ─── Frames and video ─────────────────────────────────────────────────────

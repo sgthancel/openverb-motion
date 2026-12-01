@@ -24,6 +24,9 @@ import { FONT_ROLES, PRESETS, firstFamily } from "./theme"
 import type { GeoStoryDocument } from "@openverb/geostory"
 
 import {
+  EXPRESSION_CAPABILITIES,
+  FACING_CAPABILITIES,
+  POSE_CAPABILITIES,
   EASING_CAPABILITIES,
   ENTRANCE_CAPABILITIES,
   KIND_CAPABILITIES,
@@ -404,6 +407,67 @@ export function lintGeoStory(doc: GeoStoryDocument): Finding[] {
           }
         })
       }
+    }
+
+    // ── actors ──────────────────────────────────────────────────────────────
+    // A misspelled pose silently stands still, and a misspelled facing
+    // silently faces the camera - both of which look like the renderer is
+    // ignoring the document, because it is.
+    if (kind === "actor") {
+      const POSES_ = namesOf(POSE_CAPABILITIES)
+      const EXPR_ = namesOf(EXPRESSION_CAPABILITIES)
+      const FACES_ = namesOf(FACING_CAPABILITIES)
+
+      const checkActorFields = (block: Anno, where: string) => {
+        if (block.pose !== undefined && !POSES_.includes(String(block.pose))) {
+          add("unknown-pose", "warn", where,
+            `pose "${block.pose}" is not one this renderer draws, so the figure stands instead. Available: ${POSES_.join(", ")}.`)
+        }
+        if (block.facing !== undefined && !FACES_.includes(String(block.facing))) {
+          add("unknown-facing", "warn", where,
+            `facing "${block.facing}" is not understood, so the figure faces the viewer. Available: ${FACES_.join(", ")}.`)
+        }
+        if (block.expression !== undefined && !EXPR_.includes(String(block.expression))) {
+          add("unknown-expression", "warn", where,
+            `expression "${block.expression}" is not one this renderer draws, so the face stays neutral. Available: ${EXPR_.join(", ")}.`)
+        }
+      }
+
+      checkActorFields(a, id)
+
+      if (geometryType(a) !== "Point") {
+        add("actor-needs-a-point", "error", id,
+          `An actor stands at a point and this is ${geometryType(a) || "untyped"}, so nothing is drawn. Use \`pos\` or a Point geometry.`)
+      }
+      if (a.height !== undefined && !(Number(a.height) > 0)) {
+        add("actor-height", "warn", id,
+          "A height of zero or less draws nothing. It is a percentage of the frame's shorter side.")
+      }
+
+      const poses = a.poses
+      if (poses !== undefined) {
+        if (!Array.isArray(poses)) {
+          add("poses-not-a-list", "error", id,
+            "`poses` is a list of moments, each with `at` and whatever changes. A single object here is ignored entirely.")
+        } else {
+          poses.forEach((raw, index) => {
+            const where = `${id} poses[${index}]`
+            if (!raw || typeof raw !== "object") {
+              add("pose-step-malformed", "error", where, "A pose step has to be an object with an `at`.")
+              return
+            }
+            const step = raw as Anno
+            checkActorFields(step, where)
+            if (step.pose === undefined && step.facing === undefined && step.expression === undefined) {
+              add("pose-step-changes-nothing", "warn", where,
+                "This step changes neither pose, facing nor expression, so it does nothing.")
+            }
+          })
+        }
+      }
+    } else if (a.poses !== undefined) {
+      add("poses-on-a-non-actor", "warn", id,
+        `\`poses\` is only read on \`kind: actor\` and this is ${kind || "untyped"}, so it does nothing.`)
     }
 
     // `animate` claims a line for the flow pass, which never reads `draw`.

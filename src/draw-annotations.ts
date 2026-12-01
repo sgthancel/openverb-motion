@@ -32,6 +32,7 @@ import {
 import { entranceAt, revealText } from "./entrance"
 import { DEFAULT_THEME, fontFor, type Theme } from "./theme"
 import { chartOf, drawChart } from "./draw-chart"
+import { actorOf, drawActor } from "./draw-actor"
 import { drawOf, drawnAt, tweenedAt, type Tweened } from "./tween"
 
 /**
@@ -786,7 +787,27 @@ export function drawAnnotations(
     context.lineCap = "round"
     context.lineJoin = "round"
 
-    if (annotation.kind === "circle" && geometry.type === "Point") {
+    if (String(annotation.kind) === "actor") {
+      const resolved = actorOf(annotation, now, window_.start)
+      const standing =
+        geometry.type === "Point" && Array.isArray(geometry.coordinates)
+          ? pointOf(geometry.coordinates as [number, number], tweened)
+          : undefined
+      const placed = resolved
+        ? drawActor(context, annotation, resolved, place, frame, scale, standing)
+        : null
+      if (placed) {
+        // The label hangs above the head rather than beside the feet, which
+        // is where the anchor is - a name belongs with a face.
+        anchor = { x: placed.x, y: placed.y - placed.pixels }
+        edge = placed.pixels * 0.12
+        fallback = {
+          x: placed.x,
+          y: placed.y - placed.pixels - 12 * scale,
+          align: "center",
+        }
+      }
+    } else if (annotation.kind === "circle" && geometry.type === "Point") {
       const [lng, lat] = pointOf(geometry.coordinates as [number, number], tweened)
       const centre = place(lng, lat)
       /**
@@ -1011,7 +1032,16 @@ export function drawAnnotationLabels(
     let edge = 0
     let fallback: { x: number; y: number; align: CanvasTextAlign } | null = null
 
-    if (geometry.type === "Point") {
+    if (String(annotation.kind) === "actor" && geometry.type === "Point") {
+      const [lng, lat] = pointOf(geometry.coordinates as [number, number], tweened)
+      const feet = place(lng, lat)
+      const height =
+        (Number((annotation as { height?: unknown }).height) || 30) / 100
+      const pixels = height * Math.min(frame.width, frame.height)
+      anchor = { x: feet.x, y: feet.y - pixels }
+      edge = pixels * 0.12
+      fallback = { x: feet.x, y: feet.y - pixels - 14 * scale, align: "center" }
+    } else if (geometry.type === "Point") {
       const [lng, lat] = pointOf(geometry.coordinates as [number, number], tweened)
       const at = place(lng, lat)
       anchor = at

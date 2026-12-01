@@ -5,6 +5,60 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-11-30
+
+People, and a film made of them.
+
+The phase-1 roadmap is paused here in favour of an actual production: *The Day
+the Routine Disappeared*, a 2 minute 28 second narrated film rendered end to
+end through this renderer. A film is a better acceptance test than another
+phase report, because it fails in ways a unit test cannot — a figure that
+stands on a car roof, a label that arrives before the line it names, an export
+that quietly drops its last six seconds.
+
+### Added
+
+- **`kind: "actor"`** — a person, computed rather than drawn. Eight poses
+  (`stand`, `slump`, `walk`, `sit`, `drive`, `reach`, `lean`, `turn`), four
+  expressions, three facings, a palette, and a `poses` timeline whose steps
+  carry forward what they do not change — so an author can turn a figure
+  without restating its pose.
+
+  **The proportions are the character.** Every measurement is a fraction of
+  height, and a pose moves joints without ever changing a limb's length. That
+  is asserted, not hoped for: all eight poses are checked to have identical
+  limb lengths to the last decimal, because a man whose arms are shorter when
+  he sits is a different man.
+
+  No image assets, no sprites, no per-pose illustrations. `actor.ts` is pure —
+  a pose goes in and shapes come out in the figure's own space — and
+  `draw-actor.ts` places those through the **same injected `place(x, y)`**
+  every other annotation uses. There is no second implementation for the
+  player to drift from.
+- **`pivot` on any annotation**, already used by `rotate`/`scale`, now also
+  read for actors.
+- **Lint rules** for the new vocabulary: `unknown-pose`, `unknown-facing`,
+  `unknown-expression`, `actor-needs-a-point`, `actor-height`,
+  `poses-not-a-list`, `pose-step-malformed`, `pose-step-changes-nothing`,
+  `poses-on-a-non-actor`. A misspelled pose silently stands still, which looks
+  like the renderer ignoring the document — because it is.
+- **An offline render pipeline**, in `scripts/`: `render-film.mjs` draws each
+  frame through `renderFrame` into an SVG stand-in for a canvas,
+  `rasterise_frames.py` turns those into PNGs in parallel,
+  `narrate-film.mjs` speaks each scene's narration and reports any scene too
+  short to hold its own line, and `encode-film.mjs` mixes the tracks at their
+  scenes' start times and encodes. 3,552 frames render in 9.5 seconds and
+  rasterise in 53.
+
+### Fixed
+
+- **Actors ignored their `pos` tween.** `drawActor` read the raw geometry, so a
+  document that said Eli had walked to the car left him standing in the office
+  doorway for a whole scene. The tweened position is passed in now.
+- **The export dropped the end of the film.** `-shortest` trimmed the video to
+  the last spoken word, losing the final six seconds — the whole ending. The
+  mixed audio is padded with silence so the picture is the shorter stream.
+
 ## [0.5.0] - 2026-11-29
 
 Elements can change after they arrive. Until now an entrance was the only
