@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.2] - 2026-12-12
+
+### Fixed
+
+- **0.7.1 shipped a README linking to a file it did not ship.** `files`
+  listed `dist/` and `src/` only, so `docs/AUTHORING.md` existed on GitHub
+  and nowhere else: anyone installing the package and following the link
+  from the README found nothing. The reference is in the tarball now.
+
+### Added
+
+- `npm run check:packed` - asks `npm pack` what the tarball actually
+  contains and fails if a path the README promises is missing, or if an
+  internal paper is in there that should have stayed in the repo. A promise
+  in a README is part of what gets published, and nothing was checking it.
+  Proven both ways: drop the reference from `files` and the check fails
+  naming it.
+
 ## [0.7.1] - 2026-12-12
 
 Documentation, and the reason it was missing.

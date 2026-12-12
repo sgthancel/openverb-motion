@@ -12,7 +12,7 @@
 
 # Writing a .ov story
 
-For **@openverb/motion 0.7.1**. This is the authoring reference: what
+For **@openverb/motion 0.7.2**. This is the authoring reference: what
 you may put in a document and what this renderer will draw. The
 [README](../README.md) is the other half — how to install the package and
 call it.
