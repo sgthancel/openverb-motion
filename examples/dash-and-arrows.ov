@@ -1,0 +1,110 @@
+name: dash-and-arrows
+version: 1.0.0
+profile: geostory
+description: Feature fixture - dashed lines and arrowheads, static and while drawing
+
+settings: { default_space: canvas, default_duration: 12 }
+theme: { preset: midnight, scale: { display: 3.2, title: 2.1, body: 1.4, caption: 1.05 } }
+basemaps: []
+audio: []
+layers: []
+places: []
+media: []
+
+annotations:
+  - id: d_head
+    kind: text
+    emphasis: title
+    label: "Dashes and arrowheads"
+    pos: [50, 12]
+    style: { color: "#EEF4F8" }
+
+  - id: d_solid
+    kind: line
+    smooth: false
+    geometry: { type: LineString, coordinates: [[12, 28], [88, 28]] }
+    style: { color: "#8FA6B8", weight: 2 }
+  - id: d_solid_t
+    kind: text
+    emphasis: caption
+    label: "solid"
+    pos: [50, 24]
+    style: { color: "#51677A" }
+
+  - id: d_dash
+    kind: line
+    smooth: false
+    geometry: { type: LineString, coordinates: [[12, 40], [88, 40]] }
+    style: { color: "#58C7F0", weight: 2, dash: [10, 7] }
+  - id: d_dash_t
+    kind: text
+    emphasis: caption
+    label: "dash: [10, 7]"
+    pos: [50, 36]
+    style: { color: "#51677A" }
+
+  - id: d_fine
+    kind: line
+    smooth: false
+    geometry: { type: LineString, coordinates: [[12, 52], [88, 52]] }
+    style: { color: "#4FA882", weight: 1.6, dash: [2, 4] }
+  - id: d_fine_t
+    kind: text
+    emphasis: caption
+    label: "dash: [2, 4]"
+    pos: [50, 48]
+    style: { color: "#51677A" }
+
+  - id: d_arrow_end
+    kind: line
+    smooth: false
+    arrow: end
+    geometry: { type: LineString, coordinates: [[12, 64], [88, 64]] }
+    style: { color: "#F0A830", weight: 2.4 }
+  - id: d_arrow_end_t
+    kind: text
+    emphasis: caption
+    label: "arrow: end"
+    pos: [50, 60]
+    style: { color: "#51677A" }
+
+  - id: d_arrow_both
+    kind: line
+    smooth: false
+    arrow: both
+    geometry: { type: LineString, coordinates: [[12, 76], [88, 76]] }
+    style: { color: "#D9674A", weight: 2.4, dash: [12, 8] }
+  - id: d_arrow_both_t
+    kind: text
+    emphasis: caption
+    label: "arrow: both, dashed"
+    pos: [50, 72]
+    style: { color: "#51677A" }
+
+  # The head rides the drawn tip rather than waiting at the destination.
+  - id: d_drawing
+    kind: line
+    smooth: false
+    arrow: end
+    draw: { at: 1, duration: 6, easing: ease-in-out }
+    geometry: { type: LineString, coordinates: [[12, 88], [88, 88]] }
+    style: { color: "#C8A2E8", weight: 2.4 }
+  - id: d_drawing_t
+    kind: text
+    emphasis: caption
+    label: "arrow on a line still drawing"
+    pos: [50, 84]
+    style: { color: "#51677A" }
+
+scenes:
+  - id: sc01
+    sequence: 1
+    title: "Lines"
+    transition: cut
+    timing: { mode: fixed, intended: 12 }
+    annotation_ids:
+      [d_head, d_solid, d_solid_t, d_dash, d_dash_t, d_fine, d_fine_t,
+       d_arrow_end, d_arrow_end_t, d_arrow_both, d_arrow_both_t,
+       d_drawing, d_drawing_t]
+    content:
+      caption: "Dash is a style; the arrowhead rides the drawn tip."

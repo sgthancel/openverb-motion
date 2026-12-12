@@ -69,6 +69,96 @@ function tracePath(
   context.lineTo(tip.x, tip.y)
 }
 
+/**
+ * The dash an element asks for, in canvas pixels.
+ *
+ * Written in the same units as `weight` - a notional pixel at 1080p - and
+ * scaled here, so a dashed line looks the same at 720p and at 4K rather
+ * than turning solid on a big frame and into dots on a small one.
+ *
+ * A survey plan distinguishes an easement from a boundary by dash alone,
+ * and until now the format could say neither.
+ */
+function dashOf(annotation: GeoStoryAnnotation, scale: number): number[] {
+  const style = (annotation as { style?: { dash?: unknown } }).style
+  const asked = style?.dash
+  if (!Array.isArray(asked)) return []
+  const pattern = asked
+    .map((n) => Number(n))
+    .filter((n) => Number.isFinite(n) && n >= 0)
+    .map((n) => n * scale)
+  // An all-zero pattern draws nothing at all in some engines and a solid
+  // line in others. Neither is what the author meant, so it is no dash.
+  return pattern.length && pattern.some((n) => n > 0) ? pattern : []
+}
+
+/** Where an arrowhead goes: on the end, the start, or both. */
+type ArrowEnds = { start: boolean; end: boolean }
+
+function arrowOf(annotation: GeoStoryAnnotation): ArrowEnds | null {
+  const asked = (annotation as { arrow?: unknown }).arrow
+  if (asked === true || asked === "end") return { start: false, end: true }
+  if (asked === "start") return { start: true, end: false }
+  if (asked === "both") return { start: true, end: true }
+  return null
+}
+
+/**
+ * A filled arrowhead at one end of a path.
+ *
+ * `fraction` is how much of the line has been drawn, so a head on a line
+ * that is still drawing rides the tip rather than waiting at a destination
+ * the line has not reached. That is the whole point of putting an arrow on
+ * a `draw`: it should look like it is going somewhere.
+ *
+ * Sized from the stroke weight, because an arrowhead that does not grow
+ * with its line stops looking like part of it.
+ */
+function drawArrowhead(
+  context: CanvasRenderingContext2D,
+  points: Point[],
+  fraction: number,
+  atStart: boolean,
+  color: string,
+  weight: number,
+  scale: number,
+  clearDash: boolean
+): void {
+  const lengths = measure(points)
+  const total = lengths[lengths.length - 1]
+  if (!(total > 0)) return
+
+  const along = atStart ? 0 : total * Math.max(0, Math.min(1, fraction))
+  const tip = pointAt(points, lengths, along)
+  // A point just behind the tip gives the direction. Behind means towards
+  // the start for an end arrow and towards the end for a start arrow, so
+  // both heads point outwards.
+  const back = Math.min(total, Math.max(0.5, weight * scale * 2))
+  const from = pointAt(points, lengths, atStart ? Math.min(total, back) : Math.max(0, along - back))
+  const dx = atStart ? from.x - tip.x : tip.x - from.x
+  const dy = atStart ? from.y - tip.y : tip.y - from.y
+  const hypot = Math.hypot(dx, dy)
+  if (!(hypot > 0)) return
+
+  const ux = dx / hypot
+  const uy = dy / hypot
+  const len = Math.max(5, weight * 3.2) * scale
+  const half = Math.max(3, weight * 1.7) * scale
+  const baseX = tip.x - ux * len
+  const baseY = tip.y - uy * len
+
+  context.beginPath()
+  context.moveTo(tip.x, tip.y)
+  context.lineTo(baseX - uy * half, baseY + ux * half)
+  context.lineTo(baseX + uy * half, baseY - ux * half)
+  context.closePath()
+  // Solid, whatever the line's dash: a dashed arrowhead is a smear. Only
+  // worth saying when a dash is actually set.
+  if (clearDash) context.setLineDash([])
+  context.fillStyle = color
+  context.fill()
+}
+
 /** Style, with the format's optional fields resolved. */
 interface Paint {
   color: string
@@ -1015,6 +1105,21 @@ export function drawAnnotations(
           context.globalAlpha = alpha
         }
 
+        // The dash goes on both the casing and the colour. Casing the gaps
+        // of a dashed line in solid dark would draw the line back in, in a
+        // slightly wider dark - which is a solid line with a dashed
+        // highlight, not a dashed line.
+        //
+        // Only touched when there is one. Setting an empty dash on every
+        // line would draw every existing film exactly as before and still
+        // change what each one *records*, which is the tripwire that proves
+        // the upgrade additive - and it is not worth spending to say
+        // nothing. The dash needs no reset either: every annotation draws
+        // inside a save/restore pair, and both this canvas and a real one
+        // carry the dash list in that saved state.
+        const dash = dashOf(annotation, scale)
+        if (dash.length) context.setLineDash(dash)
+
         // Dark casing then colour, matching the animated lines so static and
         // animated annotations read as one family.
         context.strokeStyle = "#06121c"
@@ -1026,6 +1131,22 @@ export function drawAnnotations(
         context.strokeStyle = paint.color
         context.lineWidth = paint.weight * scale
         context.stroke()
+
+        // Heads last, so they sit over the stroke rather than under it, and
+        // only on an open path - an arrowhead on a closed polygon points at
+        // nothing.
+        const arrow = closed ? null : arrowOf(annotation)
+        if (arrow) {
+          const solid = dash.length > 0
+          if (arrow.end) {
+            drawArrowhead(context, points, drawn, false, paint.color, paint.weight, scale, solid)
+          }
+          // A start head waits for the line to arrive somewhere. Drawing it
+          // at once would plant an arrow in empty space.
+          if (arrow.start && drawn >= 1) {
+            drawArrowhead(context, points, drawn, true, paint.color, paint.weight, scale, solid)
+          }
+        }
 
         const middle = points[Math.floor(points.length / 2)]
         anchor = middle

@@ -252,7 +252,7 @@ function paintedWith(annotation: unknown): string {
     moveTo: note("moveTo"), lineTo: note("lineTo"), arc: note("arc"),
     rect: note("rect"), ellipse: note("ellipse"),
     translate: note("translate"), rotate: note("rotate"), scale: note("scale"),
-    setLineDash() {}, clip() {}, drawImage: note("drawImage"),
+    setLineDash: note("setLineDash"), clip() {}, drawImage: note("drawImage"),
     createLinearGradient: () => ({ addColorStop() {} }),
     fill() {
       seen.push(`fill ${String(context.fillStyle)} ${context.globalAlpha}`)
@@ -413,6 +413,88 @@ for (const entry of TWEEN_CAPABILITIES) {
     ok("a correct `draw` + `tween` document produces no complaints")
   }
 }
+
+/* ── dash and arrowheads ─────────────────────────────────────────────── */
+
+/**
+ * The line vocabulary, proven against the canvas rather than asserted.
+ *
+ * Both were registered `drawn: true` the moment they were written, and
+ * nothing was checking either one: this file read kinds, tweens and easings
+ * only, so `style.dash` and `arrow` would have claimed to work whether or
+ * not they did. The recorder also ignored `setLineDash` outright, which
+ * would have hidden a dash even from a check that thought to look.
+ */
+const plainLine = {
+  // "a" because that is the id SCENES puts on screen; any other id is in no
+  // scene window and is not drawn at all, which would make every comparison
+  // below trivially equal and every check below trivially pass.
+  id: "a",
+  kind: "line",
+  space: "canvas",
+  smooth: false,
+  geometry: { type: "LineString", coordinates: [[10, 50], [90, 50]] },
+  style: { color: "#4FC3F7", weight: 2 },
+}
+
+{
+  const dashed = { ...plainLine, style: { ...plainLine.style, dash: [8, 6] } }
+  const before = paintedWith(plainLine)
+  const after = paintedWith(dashed)
+  const entry = CAPABILITIES.style.find((c: { name: string }) => c.name === "dash")
+
+  if (!entry) {
+    fail("the registry has no `dash` entry, so nothing says whether it draws")
+  } else if (entry.drawn && before === after) {
+    fail("registry says style `dash` is drawn, and dashing a line changed nothing")
+  } else if (!entry.drawn && before !== after) {
+    fail("registry says style `dash` is NOT drawn, and dashing a line changed the drawing")
+  } else if (entry.drawn && !after.includes("setLineDash")) {
+    fail("a dashed line changed the drawing but never set a dash, so something else moved")
+  } else {
+    ok("style `dash` reaches the canvas as a dash")
+  }
+
+  // A pattern of zeroes is not a dash, and must not be mistaken for one.
+  if (paintedWith({ ...plainLine, style: { ...plainLine.style, dash: [0, 0] } }) !== before) {
+    fail("a dash of all zeroes changed the drawing; it should be treated as no dash")
+  } else {
+    ok("a dash of all zeroes is treated as no dash")
+  }
+}
+
+for (const entry of CAPABILITIES.arrow as Array<{ name: string; drawn: boolean }>) {
+  const headed = { ...plainLine, arrow: entry.name }
+  const before = paintedWith(plainLine)
+  const after = paintedWith(headed)
+
+  if (entry.drawn && before === after) {
+    fail(`registry says arrow "${entry.name}" is drawn, and asking for it changed nothing`)
+  } else if (!entry.drawn && before !== after) {
+    fail(`registry says arrow "${entry.name}" is NOT drawn, and asking for it changed the drawing`)
+  } else {
+    ok(`arrow "${entry.name}" puts a head on the line`)
+  }
+}
+
+{
+  // A closed shape has no end to point from, so it declines the head rather
+  // than planting one at the seam where the ring happens to start.
+  const ring = {
+    id: "a",
+    kind: "polygon",
+    space: "canvas",
+    smooth: false,
+    geometry: { type: "Polygon", coordinates: [[[20, 20], [80, 20], [80, 70], [20, 20]]] },
+    style: { color: "#4FC3F7", weight: 2 },
+  }
+  if (paintedWith(ring) !== paintedWith({ ...ring, arrow: "end" })) {
+    fail("an arrow on a closed polygon changed the drawing; a ring has no end to point from")
+  } else {
+    ok("a closed polygon declines an arrowhead")
+  }
+}
+
 
 console.log(
   `\nregistry v${CAPABILITIES.version}: ` +

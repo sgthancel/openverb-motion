@@ -132,8 +132,9 @@ that fades in reads as a slide.
 
 ### 4. `flow` — something travelling along a path
 
-Direction, speed, particles, glow. This is how you get an arrow moving
-through a line rather than an arrowhead sitting at the end of one.
+Direction, speed, particles, glow — something travelling *along* the line.
+For a head that sits at the end of it, see `arrow` below; the two are
+different claims and a diagram often wants both.
 
 ### Easings
 
@@ -147,10 +148,44 @@ four.
 
 ## Style
 
-`color` · `fill_color` · `fill_opacity` · `weight`
+`color` · `fill_color` · `fill_opacity` · `weight` · `dash`
 
-*4 style properties this renderer draws.*
+*5 style properties this renderer draws.*
 
+
+`dash` takes a pattern, in the same notional pixels as `weight`, scaled
+with the frame: `dash: [10, 7]` is ten on, seven off. A survey plan tells
+an easement from a boundary by dash alone, and so does a plan of a thing
+that does not exist yet — proposed, demolished, hidden.
+
+```yaml
+- id: easement
+  kind: line
+  style: { color: "#58C7F0", weight: 2, dash: [10, 7] }
+```
+
+## Arrowheads
+
+`start` · `end` · `both`
+
+*3 arrow placements this renderer draws.*
+
+
+`arrow` is not style: it changes what is on the end of the path. It goes
+on the annotation, beside `kind`.
+
+```yaml
+- id: flows_into
+  kind: line
+  arrow: end                       # or start, or both
+  draw: { at: 0.5, duration: 2 }
+```
+
+Two things worth knowing. On a line with `draw`, the head rides the drawn
+tip rather than waiting at the destination, so the line looks like it is
+going somewhere; a `start` head waits for the line to arrive, because an
+arrow planted in empty space points at nothing. And a closed polygon
+declines a head altogether — a ring has no end to point from.
 
 ## Actors
 

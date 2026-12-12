@@ -94,6 +94,93 @@ function paintOf(style, alpha) {
   }
 }
 
+/**
+ * Cut an M/L path into the lit pieces of a dash pattern.
+ *
+ * MuPDF, which rasterises these frames, ignores `stroke-dasharray`
+ * completely - a plain three-line SVG with a dash on it comes out solid. The
+ * browser honours it, so a dashed line looked right on screen and arrived
+ * solid in every rendered download, which is the copy people keep.
+ *
+ * So the dash is cut into real geometry here and the attribute is left off.
+ * Every rasteriser can draw line segments.
+ *
+ * Only `M` and `L` are handled, which is every line and polygon the renderer
+ * strokes. A path carrying a curve returns null and keeps the attribute: a
+ * wrong dash beats a dropped curve.
+ */
+function dashedSubpaths(commands, pattern) {
+  const subpaths = []
+  let current = null
+  for (const command of commands) {
+    const bits = command.trim().split(/[\s,]+/)
+    const head = bits[0]
+    if (head === "M") {
+      current = [[Number(bits[1]), Number(bits[2])]]
+      subpaths.push(current)
+    } else if (head === "L") {
+      if (!current) return null
+      current.push([Number(bits[1]), Number(bits[2])])
+    } else if (head === "Z" || head === "z") {
+      if (current && current.length > 1) current.push([...current[0]])
+      current = null
+    } else {
+      return null // an arc or a curve: not ours to cut
+    }
+  }
+
+  // A pattern that sums to nothing would spin here forever.
+  const cycle = pattern.reduce((a, b) => a + b, 0)
+  if (!(cycle > 0)) return null
+
+  const out = []
+  for (const points of subpaths) {
+    if (points.length < 2) continue
+    let index = 0 // which entry of the pattern we are inside
+    let left = pattern[0] // how much of that entry remains
+    let lit = true // even entries are drawn, odd ones are gaps
+    let open = null
+
+    for (let i = 1; i < points.length; i++) {
+      let [x0, y0] = points[i - 1]
+      const [x1, y1] = points[i]
+      let span = Math.hypot(x1 - x0, y1 - y0)
+      if (!(span > 0)) continue
+      const ux = (x1 - x0) / span
+      const uy = (y1 - y0) / span
+
+      while (span > 1e-9) {
+        const step = Math.min(span, left)
+        const nx = x0 + ux * step
+        const ny = y0 + uy * step
+        if (lit) {
+          if (!open) open = [`M ${r3(x0)} ${r3(y0)}`]
+          open.push(`L ${r3(nx)} ${r3(ny)}`)
+        }
+        x0 = nx
+        y0 = ny
+        span -= step
+        left -= step
+        if (left <= 1e-9) {
+          if (lit && open) {
+            out.push(open.join(" "))
+            open = null
+          }
+          // Step to the next entry, skipping any zero-length ones so a
+          // pattern like [6, 0, 4] cannot stall.
+          do {
+            index = (index + 1) % pattern.length
+            left = pattern[index]
+            lit = !lit
+          } while (left <= 1e-9)
+        }
+      }
+    }
+    if (open) out.push(open.join(" "))
+  }
+  return out.join(" ")
+}
+
 class SvgContext {
   constructor(width, height) {
     this.width = width
@@ -285,9 +372,17 @@ class SvgContext {
 
   _paint(kind) {
     if (!this._path.length) return
-    const d = this._path.join(" ")
     const alpha = Math.max(0, Math.min(1, this.globalAlpha))
     if (alpha <= 0.001) return
+
+    // A dash becomes geometry on the way out, because the rasteriser behind
+    // these frames ignores stroke-dasharray. `cut` is null when the path
+    // holds a curve this cannot split, and "" when the pattern happens to
+    // leave nothing lit - which is a path with nothing to draw, not a path
+    // to draw whole.
+    const cut = kind === "stroke" && this._dash ? dashedSubpaths(this._path, this._dash) : null
+    if (cut === "") return
+    const d = cut ?? this._path.join(" ")
 
     const paint = paintOf(kind === "fill" ? this.fillStyle : this.strokeStyle, alpha)
     const colour = paint.colour
@@ -303,7 +398,11 @@ class SvgContext {
         `stroke-linecap="${this.lineCap === "butt" ? "butt" : this.lineCap}"`,
         `stroke-linejoin="${this.lineJoin}"`
       )
-      if (this._dash) bits.push(`stroke-dasharray="${this._dash.map(r3).join(",")}"`)
+      // Only when the dash could not be cut: the attribute is a fallback
+      // for a curve, not the mechanism.
+      if (this._dash && cut === null) {
+        bits.push(`stroke-dasharray="${this._dash.map(r3).join(",")}"`)
+      }
     }
     this.parts.push(`<path ${bits.join(" ")}${this._transform()}/>`)
   }

@@ -89,7 +89,17 @@ export const STYLE_CAPABILITIES: Capability[] = [
   yes("fill_color"),
   yes("fill_opacity"),
   yes("weight"),
+  yes("dash"),
 ]
+
+/**
+ * Where a line may carry an arrowhead.
+ *
+ * Separate from `style` because it is not paint: it changes what is on the
+ * end of the path. A closed polygon declines all of them - an arrowhead on
+ * a shape that returns to its start points at nothing.
+ */
+export const ARROW_CAPABILITIES: Capability[] = [yes("start"), yes("end"), yes("both")]
 
 /** Poses a figure can be arranged into. */
 export const POSE_CAPABILITIES: Capability[] = POSES.map((name) => yes(name))
@@ -108,6 +118,7 @@ export interface Registry {
   entrances: Capability[]
   easings: Capability[]
   style: Capability[]
+  arrow: Capability[]
   poses: Capability[]
   expressions: Capability[]
   facings: Capability[]
@@ -143,6 +154,7 @@ export const CAPABILITIES: Registry = {
   entrances: ENTRANCE_CAPABILITIES,
   easings: EASING_CAPABILITIES,
   style: STYLE_CAPABILITIES,
+  arrow: ARROW_CAPABILITIES,
   poses: POSE_CAPABILITIES,
   expressions: EXPRESSION_CAPABILITIES,
   facings: FACING_CAPABILITIES,
