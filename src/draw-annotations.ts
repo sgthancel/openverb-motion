@@ -133,6 +133,99 @@ function paintOf(annotation: GeoStoryAnnotation, tweened: Tweened = {}): Paint {
 }
 
 /**
+ * The coordinates a line or polygon is made of, as one flat list.
+ *
+ * Polygons are read ring by ring, holes included: a shape moves whole or it
+ * tears.
+ */
+function ringsOf(geometry: {
+  type?: string
+  coordinates?: unknown
+}): [number, number][][] {
+  if (geometry.type === "Polygon") {
+    return (geometry.coordinates as [number, number][][] | undefined) ?? []
+  }
+  if (geometry.type === "LineString") {
+    return [(geometry.coordinates as [number, number][] | undefined) ?? []]
+  }
+  if (geometry.type === "MultiLineString") {
+    return (geometry.coordinates as [number, number][][] | undefined) ?? []
+  }
+  return []
+}
+
+/** The mean of a shape's coordinates, in the document's own units. */
+function middleOf(geometry: {
+  type?: string
+  coordinates?: unknown
+}): [number, number] | null {
+  let x = 0
+  let y = 0
+  let n = 0
+  for (const ring of ringsOf(geometry)) {
+    // A closed ring repeats its first point as its last. Counting that
+    // vertex twice drags the mean towards whichever corner the author
+    // happened to start at, so the same box written from a different corner
+    // would move to a different place.
+    const closed =
+      ring.length > 1 &&
+      Array.isArray(ring[0]) &&
+      Array.isArray(ring[ring.length - 1]) &&
+      Number(ring[0][0]) === Number(ring[ring.length - 1][0]) &&
+      Number(ring[0][1]) === Number(ring[ring.length - 1][1])
+    const upTo = closed ? ring.length - 1 : ring.length
+    for (let i = 0; i < upTo; i++) {
+      const point = ring[i]
+      if (!Array.isArray(point) || point.length < 2) continue
+      x += Number(point[0])
+      y += Number(point[1])
+      n++
+    }
+  }
+  return n ? [x / n, y / n] : null
+}
+
+/**
+ * A shape where a `pos` tween has put it.
+ *
+ * A point tween REPLACES the coordinate; a shape has no one coordinate to
+ * replace, so the same `pos` is read as where its middle should be and every
+ * coordinate shifts by the difference. That keeps one meaning for `pos`
+ * across both - "where this element is" - and keeps the shape rigid, which
+ * is what a box sliding out of an application has to do.
+ *
+ * Untweened elements are returned untouched, not copied: this runs for every
+ * annotation of every frame.
+ */
+function placedGeometry(
+  geometry: { type?: string; coordinates?: unknown },
+  tweened: Tweened
+): { type?: string; coordinates?: unknown } {
+  const moved = tweened.pos
+  if (!Array.isArray(moved) || moved.length !== 2) return geometry
+  if (geometry.type === "Point") return geometry
+
+  const middle = middleOf(geometry)
+  if (!middle) return geometry
+
+  const dx = Number(moved[0]) - middle[0]
+  const dy = Number(moved[1]) - middle[1]
+  if (!dx && !dy) return geometry
+
+  const shift = (ring: [number, number][]) =>
+    ring.map((point) =>
+      Array.isArray(point) && point.length >= 2
+        ? ([Number(point[0]) + dx, Number(point[1]) + dy] as [number, number])
+        : point
+    )
+
+  if (geometry.type === "Polygon" || geometry.type === "MultiLineString") {
+    return { ...geometry, coordinates: ringsOf(geometry).map(shift) }
+  }
+  return { ...geometry, coordinates: shift(ringsOf(geometry)[0] ?? []) }
+}
+
+/**
  * Where an element is this frame, in its own space's units.
  *
  * A `pos` tween moves a point. Degrees for a geographic element, percentages
@@ -173,6 +266,16 @@ function baseOf(annotation: GeoStoryAnnotation, paint: Paint): Tweened {
   if (geometry.type === "Point" && Array.isArray(geometry.coordinates)) {
     const [x, y] = geometry.coordinates as [number, number]
     base.pos = [Number(x), Number(y)]
+  } else {
+    // A line or a polygon has no single coordinate, so its base position is
+    // the mean of the one it does have. Without this `base.pos` was
+    // undefined for every shape, the evaluator correctly refused to move
+    // from nothing, and a `pos` tween on a box did nothing at all - silently,
+    // while the same tween on the box's label worked. Measured in the
+    // document's own units, like every other base here, so the delta it
+    // produces is in those units too.
+    const middle = middleOf(geometry)
+    if (middle) base.pos = middle
   }
 
   // Metres on the ground, or a percentage of the frame. The base is the
@@ -763,7 +866,7 @@ export function drawAnnotations(
     if (alpha <= 0.001) {
       continue
     }
-    const geometry = coordsOf(annotation)
+    const geometry = placedGeometry(coordsOf(annotation), tweened)
     const leader = leaderOf(annotation)
 
     // Where the leader starts, and where the label goes without one.
@@ -1025,7 +1128,7 @@ export function drawAnnotationLabels(
     if (alpha <= 0.001) {
       continue
     }
-    const geometry = coordsOf(annotation)
+    const geometry = placedGeometry(coordsOf(annotation), tweened)
     const leader = leaderOf(annotation)
 
     let anchor: Point | null = null

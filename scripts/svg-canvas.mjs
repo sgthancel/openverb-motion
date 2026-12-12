@@ -406,8 +406,31 @@ class SvgContext {
     }
   }
 
-  drawImage() {
-    // No raster media in this film. A document with media would need this.
+  /**
+   * A picture, embedded rather than re-encoded.
+   *
+   * The renderer hands over an Image whose `src` is already a data URI, so
+   * the honest thing is to put that same URI into the SVG and let the
+   * rasteriser decode it once. Decoding here and re-encoding would cost a
+   * generation of quality for nothing.
+   *
+   * Only the five-argument form, because that is the only one the renderer
+   * calls. A source-rectangle call would silently draw the whole picture if
+   * it were quietly accepted, so it is refused instead.
+   */
+  drawImage(image, dx, dy, dw, dh) {
+    if (arguments.length !== 5) {
+      throw Error("svg-canvas: drawImage takes (image, x, y, width, height)")
+    }
+    const href = image?.src ?? ""
+    if (!href.startsWith("data:")) return
+    const alpha = Math.max(0, Math.min(1, this.globalAlpha))
+    if (alpha <= 0.001 || !(dw > 0) || !(dh > 0)) return
+    this.parts.push(
+      `<image href="${href}" x="${r3(dx)}" y="${r3(dy)}" ` +
+        `width="${r3(dw)}" height="${r3(dh)}" ` +
+        `preserveAspectRatio="none" opacity="${r3(alpha)}"${this._transform()}/>`
+    )
   }
 
   toSvg(background) {

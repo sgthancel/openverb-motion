@@ -5,6 +5,42 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-12-12
+
+The first release to carry any of the animation work. npm's latest is 0.4.0,
+so everything in 0.5.0, 0.6.0 and 0.6.1 reaches consumers for the first time
+here: tweens, stroke-on `draw`, exits, easings, groups, actors, and the
+capability registry.
+
+### Verified before release
+
+Every one of the 20 existing films was rendered under 0.4.0 and under this
+build and compared call for call. **All 20 are identical.** The only two
+documents that draw differently are the two that use the new vocabulary. The
+upgrade is additive: no existing story changes, and none of them has to be
+touched.
+
+### Added
+
+- **A `pos` tween moves a line or a polygon**, not only a point. `base.pos`
+  was only ever set for Point geometry, so the evaluator — correctly refusing
+  to move from a value it did not have — skipped the track entirely. A box
+  with a `pos` tween sat still while its label slid away, silently. A shape's
+  base position is now the mean of its coordinates, and the whole shape
+  shifts by the difference, so it stays rigid and `pos` keeps one meaning
+  across every kind: where the element is.
+
+  A closed ring repeats its first coordinate as its last; that vertex is no
+  longer counted twice, which would otherwise drag the mean towards whichever
+  corner the author happened to start drawing from.
+
+### Changed
+
+- `the-day-the-routine-disappeared` draws differently, in one place: the pair
+  of shoes in scene 6 has always carried a `pos` tween and has never moved.
+  It moves now. This is the only pre-existing annotation in any of the 24
+  tracked documents affected by the change above.
+
 ## [0.6.1] - 2026-11-30
 
 Four faults found by watching the film rather than reading the code.

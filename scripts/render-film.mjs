@@ -20,12 +20,16 @@ import { createRequire } from "node:module"
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { svgCanvas } from "./svg-canvas.mjs"
+import { installImage } from "./node-image.mjs"
 
 const require_ = createRequire(import.meta.url)
 const { renderFrame } = require_("../dist/raster.js")
 const { totalDuration } = require_("../dist/timeline.js")
 const { themeOf } = require_("../dist/theme.js")
 const yaml = require_("js-yaml")
+
+/* The renderer's media path makes `new Image()`; Node has none. */
+installImage()
 
 const argv = process.argv.slice(2)
 const flag = (name, fallback) => {
