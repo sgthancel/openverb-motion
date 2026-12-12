@@ -5,6 +5,40 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.1] - 2026-12-12
+
+Documentation, and the reason it was missing.
+
+0.7.0 shipped tweens, `draw`, exits, easings, groups and actors, and the
+only documentation in the package was an integration guide that never
+mentions any of them. An author with no reference writes what the examples
+happen to show, and every example in the wild predates the vocabulary - so
+a story written today comes out using nothing newer than 0.4.0: text that
+fades in, and nothing else. That is not the author being unimaginative. It
+is the only thing the available evidence suggested.
+
+### Added
+
+- **`docs/AUTHORING.md`** - what to put in a document, as opposed to how to
+  call the library. Every kind, tween property, easing, entrance, pose,
+  expression and facing, the four separate ways to make something move, and
+  the traps: draw order is the `annotations` array rather than
+  `annotation_ids`; `tween.at` is seconds after the element appears, not
+  film time; media draws on top of annotations; type is frame-proportional
+  so rendering larger does not make it bigger.
+
+  **Generated from the capability registry**, because a hand-written copy of
+  what the renderer can do is a copy that goes stale - which is the exact
+  failure being fixed here. `npm run check:docs` fails if the file and the
+  registry disagree.
+
+### Fixed
+
+- The capability registry reported `version: "0.6.1"` while the package was
+  0.7.0, and shipped that way. It reads package.json now. The one file whose
+  whole purpose is refusing to drift from the renderer had drifted from its
+  own version number.
+
 ## [0.7.0] - 2026-12-12
 
 The first release to carry any of the animation work. npm's latest is 0.4.0,

@@ -1,6 +1,6 @@
 {
   "name": "@openverb/motion",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Renders OpenVerb .ov documents to frames and video \u2014 the drawing half of the GeoStory format",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -30,12 +30,14 @@
     "check:actor": "node --experimental-strip-types scripts/check-actor.mts",
     "check:capabilities": "node --experimental-strip-types scripts/check-capabilities.mts",
     "check:films": "node --experimental-strip-types scripts/check-film-regression.mts",
-    "check": "npm run build && npm run check:labels && npm run check:tween && npm run check:tween-applied && npm run check:draw && npm run check:focus && npm run check:entrance && npm run check:groups && npm run check:actor && npm run check:capabilities && npm run check:films",
+    "check": "npm run build && npm run check:labels && npm run check:tween && npm run check:tween-applied && npm run check:draw && npm run check:focus && npm run check:entrance && npm run check:groups && npm run check:actor && npm run check:capabilities && npm run check:docs && npm run check:films",
     "prepublishOnly": "npm run build",
     "prepare": "npm run build",
     "film:frames": "node scripts/render-film.mjs",
     "film:voice": "node scripts/narrate-film.mjs",
-    "film:encode": "node scripts/encode-film.mjs"
+    "film:encode": "node scripts/encode-film.mjs",
+    "docs:authoring": "node --experimental-strip-types scripts/build-authoring-reference.mts",
+    "check:docs": "node --experimental-strip-types scripts/build-authoring-reference.mts --check"
   },
   "dependencies": {
     "@openverb/geostory": "^0.3.0"

@@ -119,8 +119,25 @@ export interface Registry {
  * `version` is the renderer's, not the format's: a document is portable, and
  * what varies between hosts is how much of it each one can draw.
  */
+/**
+ * Read from package.json rather than written here.
+ *
+ * It said 0.6.1 while the package said 0.7.0, and shipped that way: the one
+ * file whose entire purpose is refusing to drift from the renderer had
+ * drifted from its own version number. A hand-kept copy of a fact that is
+ * already recorded somewhere is a copy that will be wrong eventually.
+ */
+const VERSION: string = (() => {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    return String(require("../package.json").version)
+  } catch {
+    return "unknown"
+  }
+})()
+
 export const CAPABILITIES: Registry = {
-  version: "0.6.1",
+  version: VERSION,
   kinds: KIND_CAPABILITIES,
   tween: TWEEN_CAPABILITIES,
   entrances: ENTRANCE_CAPABILITIES,
