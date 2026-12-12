@@ -311,6 +311,31 @@ if (!sources.length) {
   fail(`no .ov documents in ${FIXTURES} or ${FILMS}, so this proves nothing`)
 }
 
+/**
+ * Two documents cannot share a `name`.
+ *
+ * Results are keyed by the document's own name, and the directories are
+ * walked in order, so a second document with the same name silently
+ * overwrites the first. That is not theoretical: a film was briefly kept in
+ * both directories, the stale copy was scanned last and won, and a real
+ * change to the live one recorded as no change at all. A tripwire that can
+ * be stepped over without a sound is worse than none, so this refuses to
+ * run instead.
+ */
+const byName = new Map<string, string>()
+for (const { dir, file } of sources) {
+  const named = (yaml.load(readFileSync(join(dir, file), "utf8")) as { name?: string })?.name
+  if (!named) continue
+  const seen = byName.get(named)
+  if (seen) {
+    fail(
+      `two documents are both named "${named}" - ${seen} and ${join(dir, file)}. ` +
+        `One would silently overwrite the other's result. Rename one, or keep only one.`
+    )
+  }
+  byName.set(named, join(dir, file))
+}
+
 const prior: Record<string, { hash: string; calls: number }> = existsSync(SNAPSHOT)
   ? JSON.parse(readFileSync(SNAPSHOT, "utf8"))
   : {}
