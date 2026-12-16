@@ -1,0 +1,52 @@
+# Re-render demo.svg whenever demo.ov changes.
+#
+# The point of the exercise: the animation in the README is generated from a
+# text file in the repo, so a reviewer sees what changed in the diff of
+# demo.ov rather than being handed a new recording and told to trust it.
+#
+# Why the exporter is vendored into tools/ rather than run from node_modules:
+# @openverb/motion ships `dist/` and `src/`, not `scripts/`, so the exporter
+# is not in the npm tarball. The compiled renderer IS, so the script is
+# carried here and pointed at the installed dist with MOTION_DIST. That keeps
+# one renderer - the published one - doing the drawing.
+name: render .ov
+
+on:
+  push:
+    paths: ["**/*.ov"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install the renderer
+        run: npm install @openverb/motion js-yaml
+
+      - name: Render the animation
+        env:
+          MOTION_DIST: ../node_modules/@openverb/motion/dist
+        run: |
+          node tools/export-svg-animation.mjs demo.ov demo.svg \
+            --fps 8 --to 10 --width 800
+
+      - name: Commit it back if a frame actually changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- demo.svg; then
+            echo "demo.svg is already current"
+            exit 0
+          fi
+          git add demo.svg
+          git commit -m "Re-render demo.svg from demo.ov"
+          git push

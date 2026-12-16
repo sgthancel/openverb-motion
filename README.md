@@ -62,6 +62,23 @@ the same primitives, pointed at a frame instead of at the ground. A line is a
 line whether it is a river or a signal from a satellite. That is why this
 package depends on the format package rather than forking it.
 
+## Writing a story
+
+This README is about calling the library. **[docs/AUTHORING.md](docs/AUTHORING.md)
+is about writing the document** — every kind, tween property, easing,
+entrance, pose and expression this renderer draws, and the four separate
+ways to make something move.
+
+Read it before writing a `.ov` by hand or having an agent write one. The
+example documents in the wild predate most of the animation vocabulary, so
+pattern-matching on them produces a story that stands still: text that fades
+in, and nothing else. `tween`, `draw`, `flow`, exits and actors are all
+there, and none of them appear in a document copied from a 0.4.0-era
+example.
+
+That reference is **generated from the capability registry**, so it cannot
+drift from what the renderer actually does. `npm run check` fails if it has.
+
 ## Install
 
 ```bash

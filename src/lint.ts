@@ -23,6 +23,18 @@ import { sceneWindows } from "./timeline"
 import { FONT_ROLES, PRESETS, firstFamily } from "./theme"
 import type { GeoStoryDocument } from "@openverb/geostory"
 
+import {
+  EXPRESSION_CAPABILITIES,
+  FACING_CAPABILITIES,
+  POSE_CAPABILITIES,
+  EASING_CAPABILITIES,
+  ENTRANCE_CAPABILITIES,
+  KIND_CAPABILITIES,
+  TWEEN_CAPABILITIES,
+  namesOf,
+  shortfall,
+} from "./capabilities"
+
 export type Severity = "error" | "warn"
 
 export interface Finding {
@@ -34,10 +46,16 @@ export interface Finding {
 }
 
 /** Annotation kinds the renderer draws. Anything else is silently skipped. */
-const KINDS = ["text", "line", "polygon", "marker", "circle", "chart", "image"]
+const KINDS = namesOf(KIND_CAPABILITIES)
 
 /** Entrances `entranceAt` understands. Anything else falls back to a fade. */
-const ENTER_TYPES = ["fade", "rise", "fall", "left", "right", "typewriter"]
+const ENTER_TYPES = namesOf(ENTRANCE_CAPABILITIES)
+
+/** Easing curves this renderer has. */
+const EASINGS = namesOf(EASING_CAPABILITIES)
+
+/** Properties a tween may name, drawn or not. */
+const TWEEN_NAMES = namesOf(TWEEN_CAPABILITIES)
 
 /** Emphasis names the default theme scale carries. */
 const EMPHASIS = ["display", "title", "body", "caption"]
@@ -106,6 +124,68 @@ export function lintGeoStory(doc: GeoStoryDocument): Finding[] {
     seen.add(id)
   }
 
+  // ── groups ────────────────────────────────────────────────────────────────
+  // A group distributes a tween across its members about a shared pivot. The
+  // failure modes are quiet ones: a member that does not exist is skipped, and
+  // a group with no tween distributes nothing, so neither draws anything wrong
+  // - it simply does not happen.
+  const groups = (doc as Anno).groups
+  if (groups !== undefined) {
+    if (!Array.isArray(groups)) {
+      add("groups-not-a-list", "error", "(document)",
+        "`groups` is a list. A single object here is ignored entirely.")
+    } else {
+      const spaceOfId = new Map<string, string>()
+      for (const a of annotations) {
+        const id = String(a?.id ?? "")
+        if (id) spaceOfId.set(id, String(a.space ?? defaultSpace))
+      }
+
+      groups.forEach((raw, index) => {
+        const where = `group[${index}]`
+        if (!raw || typeof raw !== "object") {
+          add("group-malformed", "error", where, "A group has to be an object with `members` and a `tween`.")
+          return
+        }
+        const group = raw as Anno
+        const members = Array.isArray(group.members) ? group.members.map(String) : []
+        const named = String(group.id ?? where)
+
+        if (!Array.isArray(group.members)) {
+          add("group-no-members", "error", named,
+            "`members` is a list of annotation ids. Without it the group moves nothing.")
+        } else if (!members.length) {
+          add("group-no-members", "warn", named, "This group lists no members, so it moves nothing.")
+        }
+
+        if (group.tween === undefined) {
+          add("group-no-tween", "warn", named,
+            "This group has no `tween`, so there is nothing to distribute to its members and it has no effect.")
+        } else if (!Array.isArray(group.tween)) {
+          add("tween-not-a-list", "error", named,
+            "A group's `tween` is a list of property tracks. A single object here is ignored entirely.")
+        }
+
+        const spaces = new Set<string>()
+        for (const id of members) {
+          if (!seen.has(id)) {
+            add("group-member-missing", "error", named,
+              `"${id}" is a member of this group and is not an annotation, so it is skipped and the group's shared pivot is computed without it.`)
+          } else {
+            spaces.add(spaceOfId.get(id) ?? defaultSpace)
+          }
+        }
+
+        // Degrees and percentages-of-frame cannot be averaged together, so a
+        // pivot computed across both is somewhere neither of them is.
+        if (spaces.size > 1 && group.pivot === undefined) {
+          add("group-mixed-spaces", "error", named,
+            `This group's members are addressed in more than one space (${[...spaces].sort().join(" and ")}), so the shared pivot averages degrees with percentages and lands nowhere. Declare \`pivot\` explicitly, or keep a group to one space.`)
+        }
+      })
+    }
+  }
+
   // ── references and lifetimes ──────────────────────────────────────────────
   const referencedIn = new Map<string, number[]>()
   windows.forEach((w, index) => {
@@ -114,6 +194,60 @@ export function lintGeoStory(doc: GeoStoryDocument): Finding[] {
 
     if (!ids.length) {
       add("empty-scene", "warn", sceneId, "This scene references no annotations, so nothing is drawn in it.")
+    }
+
+    // ── focus ───────────────────────────────────────────────────────────────
+    // Focus dims everything in the scene it did not name, so an id that is
+    // not in the scene dims the whole scene and emphasises nothing.
+    const focus = (w.scene as Anno).focus
+    if (focus !== undefined) {
+      if (!Array.isArray(focus)) {
+        add("focus-not-a-list", "error", sceneId,
+          "`focus` is a list of moments, each with `at` and `emphasize`. A single object here is ignored entirely.")
+      } else {
+        const span = w.end - w.start
+        focus.forEach((raw, index) => {
+          const where = `${sceneId} focus[${index}]`
+          if (!raw || typeof raw !== "object") {
+            add("focus-malformed", "error", where, "A focus step has to be an object with `at` and `emphasize`.")
+            return
+          }
+          const step = raw as Anno
+          const named = Array.isArray(step.emphasize) ? step.emphasize.map(String) : []
+
+          if (step.emphasize === undefined) {
+            add("focus-emphasizes-nothing", "warn", where,
+              "This step names no `emphasize`, so it hands the floor back to everything and dims nobody. That is how a focus is cleared, so this is only a warning.")
+          } else if (!Array.isArray(step.emphasize)) {
+            add("focus-emphasize-not-a-list", "error", where,
+              "`emphasize` is a list of annotation ids. A bare id here is read as no ids and the step dims nothing.")
+          }
+
+          for (const id of named) {
+            if (!ids.map(String).includes(id)) {
+              add("focus-outside-scene", "error", where,
+                `"${id}" is emphasised here and is not in this scene's annotation_ids, so it cannot be lit - and everything that IS in the scene is dimmed instead.`)
+            }
+          }
+
+          if (step.dim !== undefined) {
+            const dim = Number(step.dim)
+            if (!Number.isFinite(dim) || dim < 0 || dim > 1) {
+              add("focus-dim-out-of-range", "warn", where,
+                `dim ${step.dim} is outside 0 to 1, so the default is used instead.`)
+            } else if (dim === 1) {
+              add("focus-dims-nothing", "warn", where,
+                "dim 1 leaves the rest of the scene at full strength, so this step changes nothing visible.")
+            }
+          }
+
+          const at = Number(step.at) || 0
+          if (at >= span) {
+            add("focus-after-the-scene", "warn", where,
+              `This step begins ${at}s into a scene that lasts ${Math.round(span * 100) / 100}s, so it never takes effect.`)
+          }
+        })
+      }
     }
 
     for (const raw of ids) {
@@ -181,6 +315,12 @@ export function lintGeoStory(doc: GeoStoryDocument): Finding[] {
     const kind = String(a.kind ?? "")
     if (kind && !KINDS.includes(kind)) {
       add("unknown-kind", "warn", id, `kind "${kind}" is not one the renderer draws, so this is skipped silently.`)
+    } else if (kind) {
+      const missing = shortfall(KIND_CAPABILITIES, kind)
+      if (missing) {
+        add("kind-not-drawn", "error", id,
+          `kind "${kind}" is part of the format but this renderer does not draw it, so this element is silently absent. ${missing}`)
+      }
     }
 
     // `at` is WHEN, in seconds. A position written there blanks the element.
@@ -209,6 +349,135 @@ export function lintGeoStory(doc: GeoStoryDocument): Finding[] {
     if (enterType !== undefined && !ENTER_TYPES.includes(String(enterType))) {
       add("unknown-enter-type", "warn", id,
         `enter.type "${enterType}" is not understood, so it falls back to a fade.`)
+    }
+
+    for (const [field, step] of [
+      ["enter", a.enter],
+      ["exit", a.exit],
+      ["draw", a.draw],
+    ] as Array<[string, Anno | undefined]>) {
+      const easing = step && typeof step === "object" ? step.easing : undefined
+      if (easing !== undefined && !EASINGS.includes(String(easing))) {
+        add("unknown-easing", "warn", id,
+          `${field}.easing "${easing}" is not a curve this renderer has, so it falls back. Available: ${EASINGS.join(", ")}.`)
+      }
+    }
+
+    // ── tweens ──────────────────────────────────────────────────────────────
+    // A tween is the one place an author can name a property, so it is the
+    // one place a typo silently animates nothing.
+    const tween = a.tween
+    if (tween !== undefined) {
+      if (!Array.isArray(tween)) {
+        add("tween-not-a-list", "error", id,
+          "`tween` is a list of property tracks. A single object here is ignored entirely.")
+      } else {
+        tween.forEach((raw, index) => {
+          const where = `${id} tween[${index}]`
+          if (!raw || typeof raw !== "object") {
+            add("tween-malformed", "error", where, "A tween track has to be an object with a `property` and a `to`.")
+            return
+          }
+          const track = raw as Anno
+          const property = track.property
+
+          if (property === undefined) {
+            add("tween-no-property", "error", where, "This track names no `property`, so it is dropped.")
+          } else if (!TWEEN_NAMES.includes(String(property))) {
+            add("unknown-tween-property", "warn", where,
+              `property "${property}" is not one the renderer animates, so this track does nothing. Available: ${TWEEN_NAMES.join(", ")}.`)
+          } else {
+            const missing = shortfall(TWEEN_CAPABILITIES, property)
+            if (missing) {
+              add("tween-not-drawn", "warn", where,
+                `property "${property}" is understood but this renderer does not apply it yet, so this track does nothing. ${missing}`)
+            }
+          }
+
+          if (track.to === undefined) {
+            add("tween-no-target", "error", where, "This track has no `to`, so there is nothing to move towards and it is dropped.")
+          }
+          if (track.easing !== undefined && !EASINGS.includes(String(track.easing))) {
+            add("unknown-easing", "warn", where,
+              `easing "${track.easing}" is not a curve this renderer has, so it falls back. Available: ${EASINGS.join(", ")}.`)
+          }
+          if (track.duration !== undefined && !(Number(track.duration) > 0)) {
+            add("tween-zero-duration", "warn", where,
+              "A duration of zero or less is replaced by the default rather than snapping instantly.")
+          }
+        })
+      }
+    }
+
+    // ── actors ──────────────────────────────────────────────────────────────
+    // A misspelled pose silently stands still, and a misspelled facing
+    // silently faces the camera - both of which look like the renderer is
+    // ignoring the document, because it is.
+    if (kind === "actor") {
+      const POSES_ = namesOf(POSE_CAPABILITIES)
+      const EXPR_ = namesOf(EXPRESSION_CAPABILITIES)
+      const FACES_ = namesOf(FACING_CAPABILITIES)
+
+      const checkActorFields = (block: Anno, where: string) => {
+        if (block.pose !== undefined && !POSES_.includes(String(block.pose))) {
+          add("unknown-pose", "warn", where,
+            `pose "${block.pose}" is not one this renderer draws, so the figure stands instead. Available: ${POSES_.join(", ")}.`)
+        }
+        if (block.facing !== undefined && !FACES_.includes(String(block.facing))) {
+          add("unknown-facing", "warn", where,
+            `facing "${block.facing}" is not understood, so the figure faces the viewer. Available: ${FACES_.join(", ")}.`)
+        }
+        if (block.expression !== undefined && !EXPR_.includes(String(block.expression))) {
+          add("unknown-expression", "warn", where,
+            `expression "${block.expression}" is not one this renderer draws, so the face stays neutral. Available: ${EXPR_.join(", ")}.`)
+        }
+      }
+
+      checkActorFields(a, id)
+
+      if (geometryType(a) !== "Point") {
+        add("actor-needs-a-point", "error", id,
+          `An actor stands at a point and this is ${geometryType(a) || "untyped"}, so nothing is drawn. Use \`pos\` or a Point geometry.`)
+      }
+      if (a.height !== undefined && !(Number(a.height) > 0)) {
+        add("actor-height", "warn", id,
+          "A height of zero or less draws nothing. It is a percentage of the frame's shorter side.")
+      }
+
+      const poses = a.poses
+      if (poses !== undefined) {
+        if (!Array.isArray(poses)) {
+          add("poses-not-a-list", "error", id,
+            "`poses` is a list of moments, each with `at` and whatever changes. A single object here is ignored entirely.")
+        } else {
+          poses.forEach((raw, index) => {
+            const where = `${id} poses[${index}]`
+            if (!raw || typeof raw !== "object") {
+              add("pose-step-malformed", "error", where, "A pose step has to be an object with an `at`.")
+              return
+            }
+            const step = raw as Anno
+            checkActorFields(step, where)
+            if (step.pose === undefined && step.facing === undefined && step.expression === undefined) {
+              add("pose-step-changes-nothing", "warn", where,
+                "This step changes neither pose, facing nor expression, so it does nothing.")
+            }
+          })
+        }
+      }
+    } else if (a.poses !== undefined) {
+      add("poses-on-a-non-actor", "warn", id,
+        `\`poses\` is only read on \`kind: actor\` and this is ${kind || "untyped"}, so it does nothing.`)
+    }
+
+    // `animate` claims a line for the flow pass, which never reads `draw`.
+    if (a.draw !== undefined && a.animate) {
+      add("draw-with-animate", "warn", id,
+        "`animate` sends this line to the flow renderer, which ignores `draw`. Use one or the other: `draw` for a plain stroke-on, `animate` for particles travelling it.")
+    }
+    if (a.draw !== undefined && !["line", "polygon"].includes(kind)) {
+      add("draw-needs-a-path", "warn", id,
+        `\`draw\` strokes a path on and ${kind || "this kind"} has none, so it does nothing.`)
     }
 
     if (a.emphasis !== undefined && !EMPHASIS.includes(String(a.emphasis))) {

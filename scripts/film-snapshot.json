@@ -1,0 +1,98 @@
+{
+  "the-day-the-routine-disappeared": {
+    "hash": "b970f0c4ad646642",
+    "calls": 3699
+  },
+  "tween-and-draw": {
+    "hash": "95c2a9cccb68041e",
+    "calls": 863
+  },
+  "finding-north-paper": {
+    "hash": "cf680a9a68f1dd49",
+    "calls": 1876
+  },
+  "finding-north": {
+    "hash": "9709c64e24084ca1",
+    "calls": 1876
+  },
+  "lines-of-latitude-paper": {
+    "hash": "e851c9e2b96b96d3",
+    "calls": 3763
+  },
+  "lines-of-latitude": {
+    "hash": "7ae1df37e7aeee05",
+    "calls": 3763
+  },
+  "lines-of-longitude-paper": {
+    "hash": "aa78c5668d2048c5",
+    "calls": 7876
+  },
+  "lines-of-longitude": {
+    "hash": "fefd333d1f3cb4d7",
+    "calls": 7876
+  },
+  "openverb-canvas": {
+    "hash": "ef1aaad576c6ef45",
+    "calls": 938
+  },
+  "openverb-paper": {
+    "hash": "00d1726490c17b08",
+    "calls": 946
+  },
+  "openverb-policy-gate": {
+    "hash": "56db1c9856362235",
+    "calls": 2841
+  },
+  "openverb-stdlib-paper": {
+    "hash": "4a412620408978d0",
+    "calls": 3481
+  },
+  "openverb-stdlib": {
+    "hash": "b0a0336d39b1767b",
+    "calls": 3481
+  },
+  "openverb-the-standard": {
+    "hash": "fded7b9e343a24b3",
+    "calls": 1387
+  },
+  "the-age-of-vulnerability": {
+    "hash": "e255f215ac825c0d",
+    "calls": 3574
+  },
+  "the-blue-dot-paper": {
+    "hash": "4d6a6e3795009117",
+    "calls": 12690
+  },
+  "the-blue-dot": {
+    "hash": "664f615eef020ff2",
+    "calls": 12690
+  },
+  "the-execution-layer-paper": {
+    "hash": "96438f5c45c359d2",
+    "calls": 2045
+  },
+  "the-execution-layer": {
+    "hash": "585beddeee165974",
+    "calls": 2045
+  },
+  "the-flight-that-never-reached-eleuthera": {
+    "hash": "60421f22c207660f",
+    "calls": 2998
+  },
+  "the-invisible-architecture": {
+    "hash": "4e5762b637e31bfd",
+    "calls": 1146
+  },
+  "the-preview-that-left-home-motion": {
+    "hash": "e4158681922ce972",
+    "calls": 1348
+  },
+  "the-preview-that-left-home": {
+    "hash": "adf3a232508341b0",
+    "calls": 583
+  },
+  "the-year-knowledge-got-cheap": {
+    "hash": "8f8816e269d557f9",
+    "calls": 147
+  }
+}

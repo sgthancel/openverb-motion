@@ -12,6 +12,7 @@
  * check without a canvas in the way.
  */
 import type { GeoStoryAnnotation, GeoStoryFlow } from "@openverb/geostory"
+import { easingFor } from "./tween"
 
 export interface FlowDefaults {
   direction: "forward" | "reverse" | "both"
@@ -152,9 +153,8 @@ export function pointAt(
   }
 }
 
-function easeInOut(t: number): number {
-  return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2
-}
+/** The shared curve, not a third copy of it. Formula unchanged. */
+const easeInOut = easingFor("ease-in-out")
 
 export interface FlowFrame {
   /** How far along the path the line has been drawn, 0 to 1. */
@@ -214,6 +214,97 @@ export function flowAt(
  * whichever scenes reference it - which is the usual case, and the reason an
  * animated line needs no timing of its own.
  */
+/* -- Focus ------------------------------------------------------------- */
+
+/**
+ * One moment where a scene narrows attention.
+ *
+ * THE PROBLEM. One scene of `the-execution-layer` holds 124 text elements.
+ * Every one of them is at full strength from the moment it arrives, because
+ * there has never been a way to say "these two, and quieten the rest". That
+ * is the most common move in explainer film and the format could not express
+ * it, so the films say it by not saying it: elements accumulate and the
+ * viewer is left to find the new one.
+ *
+ * It belongs to the SCENE rather than the element. "Emphasise the gap" is a
+ * statement about this moment of the film, not a property of the gap - and
+ * the same element is the subject in one scene and background in the next,
+ * which it cannot be if the emphasis is written on the element.
+ */
+export interface FocusStep {
+  /** Seconds after the scene starts, like `enter.delay` and `tween.at`. */
+  at: number
+  /** Ids held at full strength. Everything else in the scene is dimmed. */
+  emphasize: string[]
+  /** What the rest drops to, 0 to 1. */
+  dim: number
+}
+
+/** What the rest of a scene drops to when a focus step names no dim. */
+const DEFAULT_DIM = 0.25
+
+/** The focus steps a scene declares, in time order and normalised. */
+export function focusStepsOf(scene: unknown): FocusStep[] {
+  const raw = (scene as { focus?: unknown } | null)?.focus
+  if (!Array.isArray(raw)) return []
+
+  const steps: FocusStep[] = []
+  for (const entry of raw) {
+    if (!entry || typeof entry !== "object") continue
+    const block = entry as { at?: unknown; emphasize?: unknown; dim?: unknown }
+    const dim = Number(block.dim)
+    steps.push({
+      at: Math.max(0, Number(block.at) || 0),
+      emphasize: Array.isArray(block.emphasize) ? block.emphasize.map(String) : [],
+      dim: Number.isFinite(dim) && dim >= 0 && dim <= 1 ? dim : DEFAULT_DIM,
+    })
+  }
+  return steps.sort((a, b) => a.at - b.at)
+}
+
+/**
+ * How loud this annotation is at `now`: 1 untouched, less when something else
+ * has the floor.
+ *
+ * A step takes effect at its `at` and holds until the next one, so a scene
+ * reads as a sequence of attentions rather than a set of windows. `dim: 1`
+ * or an empty `emphasize` hands the floor back to everything.
+ *
+ * Only the scene actually on screen can dim: an annotation whose window
+ * spans several scenes - which is how the films build an accumulating
+ * diagram - is dimmed by whichever scene is showing it now, not by all of
+ * them at once.
+ */
+export function focusAt(
+  annotation: { id?: string },
+  scenes: {
+    id: string
+    start: number
+    end: number
+    annotationIds: string[]
+    focus?: FocusStep[]
+  }[],
+  now: number
+): number {
+  const id = String(annotation.id ?? "")
+  if (!id) return 1
+
+  const showing = scenes.find(
+    (scene) =>
+      now >= scene.start && now < scene.end && scene.annotationIds.includes(id)
+  )
+  if (!showing?.focus?.length) return 1
+
+  const elapsed = now - showing.start
+  let active: FocusStep | null = null
+  for (const step of showing.focus) {
+    if (step.at <= elapsed) active = step
+  }
+  if (!active || !active.emphasize.length) return 1
+
+  return active.emphasize.includes(id) ? 1 : active.dim
+}
+
 export function annotationWindow(
   annotation: GeoStoryAnnotation,
   scenes: { id: string; start: number; end: number; annotationIds: string[] }[]
