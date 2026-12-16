@@ -20,6 +20,17 @@ node scripts/export-svg-animation.mjs examples/tween-and-draw.ov docs/demo.svg \
   --fps 8 --to 10 --width 800
 ```
 
+The committed file was drawn by the phase-1 renderer. `main` is still 0.4.0
+and draws 128 of the 176 distinct elements this clip needs, so running the
+command here produces a thinner animation than the one above until phase 1
+lands.
+
+There is no audio, and there cannot be: an SVG referenced by `<img>` runs in
+the browser's secure static mode, where media never plays. That costs less
+than it sounds — a `<video>` in a README cannot autoplay with sound either,
+so a reader scrolling past gets silence from both. The difference is this one
+is already playing.
+
 
 ## What this is
 
