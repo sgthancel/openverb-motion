@@ -6,6 +6,21 @@ Renders OpenVerb `.ov` documents to frames and video.
 
 > **The format says what happens. This draws it.**
 
+![An .ov playing in this README](docs/demo.svg)
+
+That is not a GIF, a video, or a screen recording. It is an SVG generated
+from [`examples/tween-and-draw.ov`](examples/tween-and-draw.ov) — a text file
+in this repository — and it plays here because GitHub serves SVG without
+modifying it. No script, nothing fetched.
+
+Rendered with:
+
+```
+node scripts/export-svg-animation.mjs examples/tween-and-draw.ov docs/demo.svg \
+  --fps 8 --to 10 --width 800
+```
+
+
 ## What this is
 
 [`@openverb/geostory`](https://www.npmjs.com/package/@openverb/geostory) owns
