@@ -4,11 +4,9 @@
 # text file in the repo, so a reviewer sees what changed in the diff of
 # demo.ov rather than being handed a new recording and told to trust it.
 #
-# Why the exporter is vendored into tools/ rather than run from node_modules:
-# @openverb/motion ships `dist/` and `src/`, not `scripts/`, so the exporter
-# is not in the npm tarball. The compiled renderer IS, so the script is
-# carried here and pointed at the installed dist with MOTION_DIST. That keeps
-# one renderer - the published one - doing the drawing.
+# The version is pinned on purpose. This job commits what it renders, so a
+# new release of the renderer must not quietly change the committed file -
+# that should be a deliberate bump, visible in this file's own diff.
 name: render .ov
 
 on:
@@ -29,14 +27,9 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install the renderer
-        run: npm install @openverb/motion js-yaml
-
       - name: Render the animation
-        env:
-          MOTION_DIST: ../node_modules/@openverb/motion/dist
         run: |
-          node tools/export-svg-animation.mjs demo.ov demo.svg \
+          npx --yes @openverb/motion@0.8.0 render demo.ov demo.svg \
             --fps 8 --to 10 --width 800
 
       - name: Commit it back if a frame actually changed

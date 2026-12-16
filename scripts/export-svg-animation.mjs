@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 /**
  * One .ov -> one animated SVG that plays in a GitHub README.
  *
@@ -27,7 +28,7 @@
  * before relying on this for a particular typeface.
  *
  * usage:
- *   node scripts/export-svg-animation.mjs <doc.ov> <out.svg>
+ *   npx @openverb/motion render <doc.ov> <out.svg>
  *        [--fps 8] [--from 0] [--to 12] [--width 960] [--precision 1] [--no-chrome]
  */
 import { createRequire } from "node:module"
@@ -60,6 +61,9 @@ const yaml = require_("js-yaml")
 installImage()
 
 const argv = process.argv.slice(2)
+// `render` is optional: it reads better in a one-line install command, and
+// leaves room for a second output target later without breaking this one.
+if (argv[0] === "render") argv.shift()
 const flag = (n, d) => {
   const i = argv.indexOf(`--${n}`)
   return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : d
@@ -70,7 +74,10 @@ const source = argv[0]
 const out = argv[1]
 if (!source || !out) {
   console.error(
-    "usage: export-svg-animation.mjs <document.ov> <out.svg> [--fps 8] [--from 0] [--to 12] [--width 960]"
+    "usage: openverb-motion render <document.ov> <out.svg>\n" +
+      "       [--fps 8] [--from 0] [--to 12] [--width 960] [--height h]\n" +
+      "       [--precision 1] [--no-chrome]\n\n" +
+      "Writes one animated SVG that plays in a GitHub README."
   )
   process.exit(2)
 }

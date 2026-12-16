@@ -1,6 +1,6 @@
 {
   "name": "@openverb/motion",
-  "version": "0.7.2",
+  "version": "0.8.0",
   "description": "Renders OpenVerb .ov documents to frames and video \u2014 the drawing half of the GeoStory format",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -15,7 +15,10 @@
   "files": [
     "dist/",
     "src/",
-    "docs/AUTHORING.md"
+    "docs/AUTHORING.md",
+    "scripts/export-svg-animation.mjs",
+    "scripts/svg-canvas.mjs",
+    "scripts/node-image.mjs"
   ],
   "sideEffects": false,
   "scripts": {
@@ -42,7 +45,8 @@
     "check:packed": "node --experimental-strip-types scripts/check-packed.mts"
   },
   "dependencies": {
-    "@openverb/geostory": "^0.3.0"
+    "@openverb/geostory": "^0.3.0",
+    "js-yaml": "^4.1.0"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",
@@ -75,5 +79,8 @@
     "mediabunny": {
       "optional": true
     }
+  },
+  "bin": {
+    "openverb-motion": "scripts/export-svg-animation.mjs"
   }
 }

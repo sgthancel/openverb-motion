@@ -15,8 +15,8 @@ modifying it. No script, nothing fetched.
 
 Rendered with:
 
-```
-node scripts/export-svg-animation.mjs examples/tween-and-draw.ov docs/demo.svg \
+```bash
+npx @openverb/motion render examples/tween-and-draw.ov docs/demo.svg \
   --fps 5 --width 800
 ```
 
@@ -27,9 +27,9 @@ dropping a frame per second saves about 20% — the bytes are in how much
 different stuff there is to draw, not in coordinate precision. Ten seconds of
 it came to 377 KB.
 
-The committed file was drawn by the phase-1 renderer. `main` is still 0.4.0
-and does not draw every verb this document uses, so running the command here
-produces a thinner animation than the one above until phase 1 lands.
+It plays on npm too. npmjs.com rewrites a relative README image to the
+repository's raw URL and serves it unproxied, so the same file animates on
+the package page without a second copy to keep in step.
 
 There is no audio, and there cannot be: an SVG referenced by `<img>` runs in
 the browser's secure static mode, where media never plays. That costs less
@@ -37,6 +37,36 @@ than it sounds — a `<video>` in a README cannot autoplay with sound either,
 so a reader scrolling past gets silence from both. The difference is this one
 is already playing.
 
+
+## Put one in your own README
+
+Three steps, no build service and nothing to host.
+
+```bash
+npx @openverb/motion render story.ov docs/demo.svg --fps 5 --width 800
+```
+
+Commit `docs/demo.svg`, then reference it with a relative path:
+
+```markdown
+![a story](docs/demo.svg)
+```
+
+That is the whole thing. GitHub serves the SVG unmodified, so it plays in the
+README; npm resolves the relative path against your repository and it plays
+there too. Because the source is a text file, a pull request that edits the
+story shows up as a diff rather than as a new binary.
+
+Worth knowing before you commit one:
+
+- **It is a flipbook.** Size grows with how much the drawing changes, not
+  with how long it runs. Render a short clip first with `--to 10` and look at
+  what it weighs.
+- **`--fps` is the main dial.** 5 is comfortable for diagrams. Resolution
+  matters less than you would think, because the bytes are in distinct
+  elements rather than coordinate precision.
+- **Fonts are the reader's.** Under GitHub's content policy no webfont can
+  load, so the text renders in whatever sans-serif the reader has.
 
 ## What this is
 

@@ -14,7 +14,18 @@
 import { execFileSync } from "node:child_process"
 
 /** Paths the README links to, which therefore have to be in the tarball. */
-const PROMISED = ["docs/AUTHORING.md", "README.md", "LICENSE", "dist/index.js"]
+const PROMISED = [
+  "docs/AUTHORING.md",
+  "README.md",
+  "LICENSE",
+  "dist/index.js",
+  // The CLI, and the two modules it imports. These were left out of the
+  // tarball once already, which broke `npx @openverb/motion render` and the
+  // example workflow with it. Nothing caught it, so now this does.
+  "scripts/export-svg-animation.mjs",
+  "scripts/svg-canvas.mjs",
+  "scripts/node-image.mjs",
+]
 
 /** Internal papers that should stay in the repo. */
 const WITHHELD = ["docs/motion-expansion-audit.md"]

@@ -14,11 +14,15 @@ changed in the animation. That is the part a screen recording cannot do.
 `.github/workflows/render-ov.yml` runs on any push that touches a `.ov` file,
 re-renders `demo.svg`, and commits it back if a frame actually changed.
 
-The exporter is vendored into `tools/` rather than called out of
-`node_modules`. `@openverb/motion` ships `dist/` and `src/` but not
-`scripts/`, so the exporter is not in the npm tarball - the compiled renderer
-is. The script is carried here and pointed at the installed `dist` with
-`MOTION_DIST`, so the published renderer still does every bit of the drawing.
+It calls the published renderer directly:
+
+```bash
+npx @openverb/motion render demo.ov demo.svg --fps 8 --to 10 --width 800
+```
+
+The version is pinned in the workflow. A job that commits what it renders
+should not change what it commits because a dependency moved; bumping it
+should be a visible edit to that file.
 
 **The animation below is already rendered.** Nothing needs to run for it to
 play; the workflow only matters once you edit `demo.ov`.
