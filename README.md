@@ -17,13 +17,19 @@ Rendered with:
 
 ```
 node scripts/export-svg-animation.mjs examples/tween-and-draw.ov docs/demo.svg \
-  --fps 8 --to 10 --width 800
+  --fps 5 --width 800
 ```
 
+All twelve scenes, 90 seconds, 2.7 MB. That size is the honest cost of the
+approach: a flipbook grows with how much the drawing changes, and this clip
+holds 3,709 distinct elements across its scenes. Halving the canvas and
+dropping a frame per second saves about 20% — the bytes are in how much
+different stuff there is to draw, not in coordinate precision. Ten seconds of
+it came to 377 KB.
+
 The committed file was drawn by the phase-1 renderer. `main` is still 0.4.0
-and draws 128 of the 176 distinct elements this clip needs, so running the
-command here produces a thinner animation than the one above until phase 1
-lands.
+and does not draw every verb this document uses, so running the command here
+produces a thinner animation than the one above until phase 1 lands.
 
 There is no audio, and there cannot be: an SVG referenced by `<img>` runs in
 the browser's secure static mode, where media never plays. That costs less
