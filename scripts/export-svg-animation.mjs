@@ -37,9 +37,24 @@ import { svgCanvas } from "./svg-canvas.mjs"
 import { installImage } from "./node-image.mjs"
 
 const require_ = createRequire(import.meta.url)
-const { renderFrame } = require_("../dist/raster.js")
-const { totalDuration } = require_("../dist/timeline.js")
-const { themeOf } = require_("../dist/theme.js")
+
+/**
+ * Where the compiled renderer lives.
+ *
+ * Defaults to this repo's own `dist`. Point MOTION_DIST at an installed copy
+ * - `@openverb/motion/dist` - and this script runs anywhere the package is a
+ * dependency, which is how the GitHub Action uses it. The npm tarball ships
+ * `dist/` and `src/` but NOT `scripts/`, so a workflow has to bring this file
+ * with it and borrow the renderer from node_modules.
+ *
+ * Same convention as check-film-regression.mts, deliberately.
+ */
+const DIST = process.env.MOTION_DIST ?? "../dist"
+const load = (file) => require_(`${DIST}/${file}`)
+
+const { renderFrame } = load("raster.js")
+const { totalDuration } = load("timeline.js")
+const { themeOf } = load("theme.js")
 const yaml = require_("js-yaml")
 
 installImage()
