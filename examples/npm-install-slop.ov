@@ -1,0 +1,4820 @@
+name: npm-install-slop
+version: 1.0.0
+profile: geostory
+description: 'The Slop Economy, episode one: an editorial visual essay on AI-assisted npm package publishing.'
+story:
+  title: npm install slop
+  author: Roman Hancel
+  tags:
+    - open-source
+    - npm
+    - AI
+    - software
+    - OpenBlog
+settings:
+  default_space: canvas
+  default_duration: 30
+  default_transition: dissolve
+  loop: false
+theme:
+  preset: midnight
+  page: '#0B111B'
+  title: '#F5F7FA'
+  dek: '#A9B7CA'
+  caption: '#E7EDF5'
+  slab: rgba(8, 13, 22, 0.88)
+  slabInk: '#E7EDF5'
+  note: '#72839B'
+  counter: rgba(231, 237, 245, 0.06)
+  label: '#B8C5D8'
+basemaps: []
+audio: []
+media: []
+layers: []
+places: []
+annotations:
+  - id: s01_01
+    kind: text
+    label: THE SLOP ECONOMY  /  EPISODE 01
+    emphasis: caption
+    pos:
+      - 50
+      - 13
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 0
+      duration: 0.8
+  - id: s01_02
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 12
+            - 28
+          - - 88
+            - 28
+          - - 88
+            - 66
+          - - 12
+            - 66
+          - - 12
+            - 28
+    style:
+      color: '#34475D'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 0.5
+      duration: 0.8
+  - id: s01_03
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 12
+            - 28
+          - - 88
+            - 28
+          - - 88
+            - 36
+          - - 12
+            - 36
+          - - 12
+            - 28
+    style:
+      color: '#34475D'
+      fill_color: '#172638'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 0.6
+      duration: 0.8
+  - id: s01_04
+    kind: circle
+    radius: 1
+    geometry:
+      type: Point
+      coordinates:
+        - 16
+        - 32
+    style:
+      color: '#F16D75'
+      fill_color: '#F16D75'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 0.7
+      duration: 0.8
+  - id: s01_05
+    kind: circle
+    radius: 1
+    geometry:
+      type: Point
+      coordinates:
+        - 19.5
+        - 32
+    style:
+      color: '#F5C76B'
+      fill_color: '#F5C76B'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 0.7
+      duration: 0.8
+  - id: s01_06
+    kind: circle
+    radius: 1
+    geometry:
+      type: Point
+      coordinates:
+        - 23
+        - 32
+    style:
+      color: '#53D9A3'
+      fill_color: '#53D9A3'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 0.7
+      duration: 0.8
+  - id: s01_07
+    kind: text
+    label: terminal
+    emphasis: caption
+    pos:
+      - 50
+      - 32
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 0.8
+      duration: 0.8
+  - id: s01_08
+    kind: text
+    label: $ npm install slop
+    emphasis: title
+    pos:
+      - 50
+      - 47
+    style:
+      color: '#53D9A3'
+    enter:
+      type: typewriter
+      delay: 3.14
+      duration: 0.8
+  - id: s01_09
+    kind: text
+    label: A thought experiment, not an install instruction.
+    emphasis: caption
+    pos:
+      - 50
+      - 59
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 13.86
+      duration: 0.8
+  - id: s01_10
+    kind: text
+    label: The rise of AI-generated software packages
+    emphasis: body
+    pos:
+      - 50
+      - 75
+    style:
+      color: '#F5F7FA'
+    enter:
+      type: rise
+      delay: 20.29
+      duration: 0.8
+  - id: s02_01
+    kind: text
+    label: 01  /  THE SHIFT
+    emphasis: caption
+    pos:
+      - 50
+      - 9
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 0
+      duration: 0.8
+  - id: s02_02
+    kind: text
+    label: From using software to making it
+    emphasis: title
+    pos:
+      - 50
+      - 18
+    style:
+      color: '#F5F7FA'
+    enter:
+      type: rise
+      delay: 0.35
+      duration: 0.8
+  - id: s02_03
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 8
+          - 25
+        - - 92
+          - 25
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 0.6
+      duration: 1.1
+      easing: ease-out
+  - id: s02_04
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 7
+            - 35
+          - - 24
+            - 35
+          - - 24
+            - 49
+          - - 7
+            - 49
+          - - 7
+            - 35
+    style:
+      color: '#A9B7CA'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 1
+      duration: 0.8
+  - id: s02_05
+    kind: text
+    label: Idea
+    emphasis: caption
+    pos:
+      - 15.5
+      - 42
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 1.3
+      duration: 0.8
+  - id: s02_06
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 24
+          - 42
+        - - 30
+          - 42
+    style:
+      color: '#A9B7CA'
+      weight: 1.5
+    draw:
+      at: 2.21
+      duration: 1.1
+      easing: ease-out
+    arrow: end
+  - id: s02_07
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 30
+            - 35
+          - - 47
+            - 35
+          - - 47
+            - 49
+          - - 30
+            - 49
+          - - 30
+            - 35
+    style:
+      color: '#77AAFF'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 3.42
+      duration: 0.8
+  - id: s02_08
+    kind: text
+    label: Write code
+    emphasis: caption
+    pos:
+      - 38.5
+      - 42
+    style:
+      color: '#77AAFF'
+    enter:
+      type: rise
+      delay: 3.72
+      duration: 0.8
+  - id: s02_09
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 47
+          - 42
+        - - 53
+          - 42
+    style:
+      color: '#77AAFF'
+      weight: 1.5
+    draw:
+      at: 4.63
+      duration: 1.1
+      easing: ease-out
+    arrow: end
+  - id: s02_10
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 53
+            - 35
+          - - 70
+            - 35
+          - - 70
+            - 49
+          - - 53
+            - 49
+          - - 53
+            - 35
+    style:
+      color: '#F5C76B'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 5.84
+      duration: 0.8
+  - id: s02_11
+    kind: text
+    label: Test & debug
+    emphasis: caption
+    pos:
+      - 61.5
+      - 42
+    style:
+      color: '#F5C76B'
+    enter:
+      type: rise
+      delay: 6.15
+      duration: 0.8
+  - id: s02_12
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 70
+          - 42
+        - - 76
+          - 42
+    style:
+      color: '#F5C76B'
+      weight: 1.5
+    draw:
+      at: 7.05
+      duration: 1.1
+      easing: ease-out
+    arrow: end
+  - id: s02_13
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 76
+            - 35
+          - - 93
+            - 35
+          - - 93
+            - 49
+          - - 76
+            - 49
+          - - 76
+            - 35
+    style:
+      color: '#53D9A3'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 8.26
+      duration: 0.8
+  - id: s02_14
+    kind: text
+    label: Publish
+    emphasis: caption
+    pos:
+      - 84.5
+      - 42
+    style:
+      color: '#53D9A3'
+    enter:
+      type: rise
+      delay: 8.57
+      duration: 0.8
+  - id: s02_15
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 20
+            - 55
+          - - 80
+            - 55
+          - - 80
+            - 65
+          - - 20
+            - 65
+          - - 20
+            - 55
+    style:
+      color: '#53D9A3'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 11.9
+      duration: 0.8
+  - id: s02_16
+    kind: text
+    label: AI assistance across the workflow
+    emphasis: body
+    pos:
+      - 50
+      - 60
+    style:
+      color: '#53D9A3'
+    enter:
+      type: rise
+      delay: 12.5
+      duration: 0.8
+  - id: s02_17
+    kind: text
+    label: Less friction does not mean no responsibility.
+    emphasis: body
+    pos:
+      - 50
+      - 75
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 22.79
+      duration: 0.8
+  - id: s03_01
+    kind: text
+    label: 02  /  PARTICIPATION
+    emphasis: caption
+    pos:
+      - 50
+      - 9
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 0
+      duration: 0.8
+  - id: s03_02
+    kind: text
+    label: Not every builder publishes packages
+    emphasis: title
+    pos:
+      - 50
+      - 18
+    style:
+      color: '#F5F7FA'
+    enter:
+      type: rise
+      delay: 0.35
+      duration: 0.8
+  - id: s03_03
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 8
+          - 25
+        - - 92
+          - 25
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 0.6
+      duration: 1.1
+      easing: ease-out
+  - id: s03_04
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 12
+            - 30
+          - - 88
+            - 30
+          - - 88
+            - 38
+          - - 12
+            - 38
+          - - 12
+            - 30
+    style:
+      color: '#77AAFF'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 1
+      duration: 0.8
+  - id: s03_05
+    kind: text
+    label: AI-assisted builders
+    emphasis: caption
+    pos:
+      - 50
+      - 34
+    style:
+      color: '#77AAFF'
+    enter:
+      type: rise
+      delay: 1.53
+      duration: 0.8
+  - id: s03_06
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 19.5
+            - 40
+          - - 80.5
+            - 40
+          - - 80.5
+            - 48
+          - - 19.5
+            - 48
+          - - 19.5
+            - 40
+    style:
+      color: '#77AAFF'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 6.33
+      duration: 0.8
+  - id: s03_07
+    kind: text
+    label: Websites and apps
+    emphasis: caption
+    pos:
+      - 50
+      - 44
+    style:
+      color: '#77AAFF'
+    enter:
+      type: rise
+      delay: 6.86
+      duration: 0.8
+  - id: s03_08
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 29
+            - 50
+          - - 71
+            - 50
+          - - 71
+            - 58
+          - - 29
+            - 58
+          - - 29
+            - 50
+    style:
+      color: '#F5C76B'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 11.65
+      duration: 0.8
+  - id: s03_09
+    kind: text
+    label: Reusable libraries
+    emphasis: caption
+    pos:
+      - 50
+      - 54
+    style:
+      color: '#F5C76B'
+    enter:
+      type: rise
+      delay: 12.19
+      duration: 0.8
+  - id: s03_10
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 33
+            - 60
+          - - 67
+            - 60
+          - - 67
+            - 68
+          - - 33
+            - 68
+          - - 33
+            - 60
+    style:
+      color: '#53D9A3'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 16.98
+      duration: 0.8
+  - id: s03_11
+    kind: text
+    label: Frameworks & standards
+    emphasis: caption
+    pos:
+      - 50
+      - 64
+    style:
+      color: '#53D9A3'
+    enter:
+      type: rise
+      delay: 17.51
+      duration: 0.8
+  - id: s03_12
+    kind: text
+    label: Illustrative funnel — not measured population shares.
+    emphasis: body
+    pos:
+      - 50
+      - 75
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 25.86
+      duration: 0.8
+  - id: s04_01
+    kind: text
+    label: 03  /  THE FOUNDER PERSPECTIVE
+    emphasis: caption
+    pos:
+      - 50
+      - 9
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 0
+      duration: 0.8
+  - id: s04_02
+    kind: text
+    label: Why I began publishing packages
+    emphasis: title
+    pos:
+      - 50
+      - 18
+    style:
+      color: '#F5F7FA'
+    enter:
+      type: rise
+      delay: 0.35
+      duration: 0.8
+  - id: s04_03
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 8
+          - 25
+        - - 92
+          - 25
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 0.6
+      duration: 1.1
+      easing: ease-out
+  - id: s04_04
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 35
+            - 30
+          - - 65
+            - 30
+          - - 65
+            - 41
+          - - 35
+            - 41
+          - - 35
+            - 30
+    style:
+      color: '#53D9A3'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 1
+      duration: 0.8
+  - id: s04_05
+    kind: text
+    label: OpenVerb
+    emphasis: caption
+    pos:
+      - 50
+      - 35.5
+    style:
+      color: '#53D9A3'
+    enter:
+      type: rise
+      delay: 1.36
+      duration: 0.8
+  - id: s04_06
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 50
+          - 41
+        - - 50
+          - 46
+        - - 17
+          - 46
+        - - 17
+          - 51
+    style:
+      color: '#77AAFF'
+      weight: 1.5
+    draw:
+      at: 3.92
+      duration: 1.1
+      easing: ease-out
+    arrow: end
+  - id: s04_07
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 7
+            - 51
+          - - 27
+            - 51
+          - - 27
+            - 63
+          - - 7
+            - 63
+          - - 7
+            - 51
+    style:
+      color: '#77AAFF'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 5.38
+      duration: 0.8
+  - id: s04_08
+    kind: text
+    label: Runtime
+    emphasis: caption
+    pos:
+      - 17
+      - 57
+    style:
+      color: '#77AAFF'
+    enter:
+      type: rise
+      delay: 5.74
+      duration: 0.8
+  - id: s04_09
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 50
+          - 41
+        - - 50
+          - 46
+        - - 39
+          - 46
+        - - 39
+          - 51
+    style:
+      color: '#77AAFF'
+      weight: 1.5
+    draw:
+      at: 6.11
+      duration: 1.1
+      easing: ease-out
+    arrow: end
+  - id: s04_10
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 29
+            - 51
+          - - 49
+            - 51
+          - - 49
+            - 63
+          - - 29
+            - 63
+          - - 29
+            - 51
+    style:
+      color: '#77AAFF'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 7.57
+      duration: 0.8
+  - id: s04_11
+    kind: text
+    label: SDK / CLI
+    emphasis: caption
+    pos:
+      - 39
+      - 57
+    style:
+      color: '#77AAFF'
+    enter:
+      type: rise
+      delay: 7.93
+      duration: 0.8
+  - id: s04_12
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 50
+          - 41
+        - - 50
+          - 46
+        - - 61
+          - 46
+        - - 61
+          - 51
+    style:
+      color: '#F5C76B'
+      weight: 1.5
+    draw:
+      at: 8.3
+      duration: 1.1
+      easing: ease-out
+    arrow: end
+  - id: s04_13
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 51
+            - 51
+          - - 71
+            - 51
+          - - 71
+            - 63
+          - - 51
+            - 63
+          - - 51
+            - 51
+    style:
+      color: '#F5C76B'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 9.76
+      duration: 0.8
+  - id: s04_14
+    kind: text
+    label: Policy
+    emphasis: caption
+    pos:
+      - 61
+      - 57
+    style:
+      color: '#F5C76B'
+    enter:
+      type: rise
+      delay: 10.12
+      duration: 0.8
+  - id: s04_15
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 50
+          - 41
+        - - 50
+          - 46
+        - - 83
+          - 46
+        - - 83
+          - 51
+    style:
+      color: '#53D9A3'
+      weight: 1.5
+    draw:
+      at: 10.49
+      duration: 1.1
+      easing: ease-out
+    arrow: end
+  - id: s04_16
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 73
+            - 51
+          - - 93
+            - 51
+          - - 93
+            - 63
+          - - 73
+            - 63
+          - - 73
+            - 51
+    style:
+      color: '#53D9A3'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 11.95
+      duration: 0.8
+  - id: s04_17
+    kind: text
+    label: Motion / GIS
+    emphasis: caption
+    pos:
+      - 83
+      - 57
+    style:
+      color: '#53D9A3'
+    enter:
+      type: rise
+      delay: 12.31
+      duration: 0.8
+  - id: s04_18
+    kind: text
+    label: An architectural need, not a package quota.
+    emphasis: body
+    pos:
+      - 50
+      - 75
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 24.35
+      duration: 0.8
+  - id: s05_01
+    kind: text
+    label: 04  /  TWO INDUSTRIES
+    emphasis: caption
+    pos:
+      - 50
+      - 9
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 0
+      duration: 0.8
+  - id: s05_02
+    kind: text
+    label: AI music and AI software
+    emphasis: title
+    pos:
+      - 50
+      - 18
+    style:
+      color: '#F5F7FA'
+    enter:
+      type: rise
+      delay: 0.35
+      duration: 0.8
+  - id: s05_03
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 8
+          - 25
+        - - 92
+          - 25
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 0.6
+      duration: 1.1
+      easing: ease-out
+  - id: s05_04
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 7
+            - 29
+          - - 48
+            - 29
+          - - 48
+            - 69
+          - - 7
+            - 69
+          - - 7
+            - 29
+    style:
+      color: '#34475D'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 1
+      duration: 0.8
+  - id: s05_05
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 52
+            - 29
+          - - 93
+            - 29
+          - - 93
+            - 69
+          - - 52
+            - 69
+          - - 52
+            - 29
+    style:
+      color: '#34475D'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 1
+      duration: 0.8
+  - id: s05_06
+    kind: text
+    label: AI MUSIC
+    emphasis: body
+    pos:
+      - 27.5
+      - 34
+    style:
+      color: '#F5C76B'
+    enter:
+      type: rise
+      delay: 2.21
+      duration: 0.8
+  - id: s05_07
+    kind: text
+    label: AI SOFTWARE
+    emphasis: body
+    pos:
+      - 72.5
+      - 34
+    style:
+      color: '#77AAFF'
+    enter:
+      type: rise
+      delay: 2.21
+      duration: 0.8
+  - id: s05_08
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 12
+          - 46
+        - - 12
+          - 48
+    style:
+      color: '#F5C76B'
+      weight: 2.2
+    draw:
+      at: 4.02
+      duration: 1.1
+      easing: ease-out
+  - id: s05_09
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 14.2
+          - 41.04167594773766
+        - - 14.2
+          - 52.95832405226234
+    style:
+      color: '#F5C76B'
+      weight: 2.2
+    draw:
+      at: 4.21
+      duration: 1.1
+      easing: ease-out
+  - id: s05_10
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 16.4
+          - 44.722294489865845
+        - - 16.4
+          - 49.277705510134155
+    style:
+      color: '#F5C76B'
+      weight: 2.2
+    draw:
+      at: 4.39
+      duration: 1.1
+      easing: ease-out
+  - id: s05_11
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 18.6
+          - 41.370926588361336
+        - - 18.6
+          - 52.629073411638664
+    style:
+      color: '#F5C76B'
+      weight: 2.2
+    draw:
+      at: 4.57
+      duration: 1.1
+      easing: ease-out
+  - id: s05_12
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 20.8
+          - 43.52943324430696
+        - - 20.8
+          - 50.47056675569304
+    style:
+      color: '#F5C76B'
+      weight: 2.2
+    draw:
+      at: 4.75
+      duration: 1.1
+      easing: ease-out
+  - id: s05_13
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 23
+          - 42.00756443688255
+        - - 23
+          - 51.99243556311745
+    style:
+      color: '#F5C76B'
+      weight: 2.2
+    draw:
+      at: 4.93
+      duration: 1.1
+      easing: ease-out
+  - id: s05_14
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 25.200000000000003
+          - 42.50062656203229
+        - - 25.200000000000003
+          - 51.49937343796771
+    style:
+      color: '#F5C76B'
+      weight: 2.2
+    draw:
+      at: 5.11
+      duration: 1.1
+      easing: ease-out
+  - id: s05_15
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 27.400000000000002
+          - 42.90931443881483
+        - - 27.400000000000002
+          - 51.09068556118517
+    style:
+      color: '#F5C76B'
+      weight: 2.2
+    draw:
+      at: 5.29
+      duration: 1.1
+      easing: ease-out
+  - id: s05_16
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 29.6
+          - 41.70419092571752
+        - - 29.6
+          - 52.29580907428248
+    style:
+      color: '#F5C76B'
+      weight: 2.2
+    draw:
+      at: 5.48
+      duration: 1.1
+      easing: ease-out
+  - id: s05_17
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 31.8
+          - 44.01629713434693
+        - - 31.8
+          - 49.98370286565307
+    style:
+      color: '#F5C76B'
+      weight: 2.2
+    draw:
+      at: 5.66
+      duration: 1.1
+      easing: ease-out
+  - id: s05_18
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 34
+          - 41.19301254060222
+        - - 34
+          - 52.80698745939778
+    style:
+      color: '#F5C76B'
+      weight: 2.2
+    draw:
+      at: 5.84
+      duration: 1.1
+      easing: ease-out
+  - id: s05_19
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 36.2
+          - 45.25500487092901
+        - - 36.2
+          - 48.74499512907099
+    style:
+      color: '#F5C76B'
+      weight: 2.2
+    draw:
+      at: 6.02
+      duration: 1.1
+      easing: ease-out
+  - id: s05_20
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 38.400000000000006
+          - 41.00103549928665
+        - - 38.400000000000006
+          - 52.99896450071335
+    style:
+      color: '#F5C76B'
+      weight: 2.2
+    draw:
+      at: 6.2
+      duration: 1.1
+      easing: ease-out
+  - id: s05_21
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 40.6
+          - 45.45681702287962
+        - - 40.6
+          - 48.54318297712038
+    style:
+      color: '#F5C76B'
+      weight: 2.2
+    draw:
+      at: 6.38
+      duration: 1.1
+      easing: ease-out
+  - id: s05_22
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 42.800000000000004
+          - 41.141007771280684
+        - - 42.800000000000004
+          - 52.858992228719316
+    style:
+      color: '#F5C76B'
+      weight: 2.2
+    draw:
+      at: 6.56
+      duration: 1.1
+      easing: ease-out
+  - id: s05_23
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 53
+            - 39
+          - - 71
+            - 39
+          - - 71
+            - 47
+          - - 53
+            - 47
+          - - 53
+            - 39
+    style:
+      color: '#77AAFF'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 4.02
+      duration: 0.8
+  - id: s05_24
+    kind: text
+    label: Source
+    emphasis: caption
+    pos:
+      - 62
+      - 43
+    style:
+      color: '#77AAFF'
+    enter:
+      type: rise
+      delay: 4.4
+      duration: 0.8
+  - id: s05_25
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 74
+            - 39
+          - - 92
+            - 39
+          - - 92
+            - 47
+          - - 74
+            - 47
+          - - 74
+            - 39
+    style:
+      color: '#77AAFF'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 7.05
+      duration: 0.8
+  - id: s05_26
+    kind: text
+    label: Tests
+    emphasis: caption
+    pos:
+      - 83
+      - 43
+    style:
+      color: '#77AAFF'
+    enter:
+      type: rise
+      delay: 7.43
+      duration: 0.8
+  - id: s05_27
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 63.5
+            - 51
+          - - 81.5
+            - 51
+          - - 81.5
+            - 59
+          - - 63.5
+            - 59
+          - - 63.5
+            - 51
+    style:
+      color: '#77AAFF'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 10.07
+      duration: 0.8
+  - id: s05_28
+    kind: text
+    label: Package
+    emphasis: caption
+    pos:
+      - 72.5
+      - 55
+    style:
+      color: '#77AAFF'
+    enter:
+      type: rise
+      delay: 10.45
+      duration: 0.8
+  - id: s05_29
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 62
+          - 47
+        - - 62
+          - 50
+        - - 72.5
+          - 50
+        - - 72.5
+          - 51
+    style:
+      color: '#77AAFF'
+      weight: 1.5
+    draw:
+      at: 8.56
+      duration: 1.1
+      easing: ease-out
+    arrow: end
+  - id: s05_30
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 83
+          - 47
+        - - 83
+          - 50
+        - - 72.5
+          - 50
+    style:
+      color: '#77AAFF'
+      weight: 1.5
+    draw:
+      at: 10.07
+      duration: 1.1
+      easing: ease-out
+    arrow: end
+  - id: s05_31
+    kind: text
+    label: Listener experience
+    emphasis: caption
+    pos:
+      - 27.5
+      - 62
+    style:
+      color: '#F5C76B'
+    enter:
+      type: rise
+      delay: 14.61
+      duration: 0.8
+  - id: s05_32
+    kind: text
+    label: Downstream behavior
+    emphasis: caption
+    pos:
+      - 72.5
+      - 62
+    style:
+      color: '#77AAFF'
+    enter:
+      type: rise
+      delay: 14.61
+      duration: 0.8
+  - id: s05_33
+    kind: text
+    label: Abundance is shared. Consequences differ.
+    emphasis: body
+    pos:
+      - 50
+      - 75
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 25.19
+      duration: 0.8
+  - id: s06_01
+    kind: text
+    label: 05  /  ABUNDANCE
+    emphasis: caption
+    pos:
+      - 50
+      - 9
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 0
+      duration: 0.8
+  - id: s06_02
+    kind: text
+    label: What might flood the registry?
+    emphasis: title
+    pos:
+      - 50
+      - 18
+    style:
+      color: '#F5F7FA'
+    enter:
+      type: rise
+      delay: 0.35
+      duration: 0.8
+  - id: s06_03
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 8
+          - 25
+        - - 92
+          - 25
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 0.6
+      duration: 1.1
+      easing: ease-out
+  - id: s06_04
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 10
+            - 31
+          - - 16.4
+            - 31
+          - - 16.4
+            - 40
+          - - 10
+            - 40
+          - - 10
+            - 31
+    style:
+      color: '#53D9A3'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 1
+      duration: 0.8
+  - id: s06_05
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 11.3
+          - 34
+        - - 15.1
+          - 34
+    style:
+      color: '#53D9A3'
+      weight: 1.5
+    draw:
+      at: 1.38
+      duration: 1.1
+      easing: ease-out
+  - id: s06_06
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 11.3
+          - 36.5
+        - - 14
+          - 36.5
+    style:
+      color: '#53D9A3'
+      weight: 1.5
+    draw:
+      at: 1.63
+      duration: 1.1
+      easing: ease-out
+  - id: s06_07
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 18.1
+            - 31
+          - - 24.5
+            - 31
+          - - 24.5
+            - 40
+          - - 18.1
+            - 40
+          - - 18.1
+            - 31
+    style:
+      color: '#34475D'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 1.38
+      duration: 0.8
+  - id: s06_08
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 19.400000000000002
+          - 34
+        - - 23.200000000000003
+          - 34
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 1.75
+      duration: 1.1
+      easing: ease-out
+  - id: s06_09
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 19.400000000000002
+          - 36.5
+        - - 22.1
+          - 36.5
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 2.01
+      duration: 1.1
+      easing: ease-out
+  - id: s06_10
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 26.2
+            - 31
+          - - 32.6
+            - 31
+          - - 32.6
+            - 40
+          - - 26.2
+            - 40
+          - - 26.2
+            - 31
+    style:
+      color: '#F5C76B'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 1.75
+      duration: 0.8
+  - id: s06_11
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 27.5
+          - 34
+        - - 31.299999999999997
+          - 34
+    style:
+      color: '#F5C76B'
+      weight: 1.5
+    draw:
+      at: 2.13
+      duration: 1.1
+      easing: ease-out
+  - id: s06_12
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 27.5
+          - 36.5
+        - - 30.2
+          - 36.5
+    style:
+      color: '#F5C76B'
+      weight: 1.5
+    draw:
+      at: 2.38
+      duration: 1.1
+      easing: ease-out
+  - id: s06_13
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 34.3
+            - 31
+          - - 40.699999999999996
+            - 31
+          - - 40.699999999999996
+            - 40
+          - - 34.3
+            - 40
+          - - 34.3
+            - 31
+    style:
+      color: '#34475D'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 2.13
+      duration: 0.8
+  - id: s06_14
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 35.599999999999994
+          - 34
+        - - 39.4
+          - 34
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 2.51
+      duration: 1.1
+      easing: ease-out
+  - id: s06_15
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 35.599999999999994
+          - 36.5
+        - - 38.3
+          - 36.5
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 2.76
+      duration: 1.1
+      easing: ease-out
+  - id: s06_16
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 42.4
+            - 31
+          - - 48.8
+            - 31
+          - - 48.8
+            - 40
+          - - 42.4
+            - 40
+          - - 42.4
+            - 31
+    style:
+      color: '#F16D75'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 2.51
+      duration: 0.8
+  - id: s06_17
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 43.699999999999996
+          - 34
+        - - 47.5
+          - 34
+    style:
+      color: '#F16D75'
+      weight: 1.5
+    draw:
+      at: 2.89
+      duration: 1.1
+      easing: ease-out
+  - id: s06_18
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 43.699999999999996
+          - 36.5
+        - - 46.4
+          - 36.5
+    style:
+      color: '#F16D75'
+      weight: 1.5
+    draw:
+      at: 3.14
+      duration: 1.1
+      easing: ease-out
+  - id: s06_19
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 50.5
+            - 31
+          - - 56.9
+            - 31
+          - - 56.9
+            - 40
+          - - 50.5
+            - 40
+          - - 50.5
+            - 31
+    style:
+      color: '#53D9A3'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 2.89
+      duration: 0.8
+  - id: s06_20
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 51.8
+          - 34
+        - - 55.6
+          - 34
+    style:
+      color: '#53D9A3'
+      weight: 1.5
+    draw:
+      at: 3.26
+      duration: 1.1
+      easing: ease-out
+  - id: s06_21
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 51.8
+          - 36.5
+        - - 54.5
+          - 36.5
+    style:
+      color: '#53D9A3'
+      weight: 1.5
+    draw:
+      at: 3.51
+      duration: 1.1
+      easing: ease-out
+  - id: s06_22
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 58.599999999999994
+            - 31
+          - - 65
+            - 31
+          - - 65
+            - 40
+          - - 58.599999999999994
+            - 40
+          - - 58.599999999999994
+            - 31
+    style:
+      color: '#34475D'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 3.26
+      duration: 0.8
+  - id: s06_23
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 59.89999999999999
+          - 34
+        - - 63.699999999999996
+          - 34
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 3.64
+      duration: 1.1
+      easing: ease-out
+  - id: s06_24
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 59.89999999999999
+          - 36.5
+        - - 62.599999999999994
+          - 36.5
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 3.89
+      duration: 1.1
+      easing: ease-out
+  - id: s06_25
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 66.69999999999999
+            - 31
+          - - 73.1
+            - 31
+          - - 73.1
+            - 40
+          - - 66.69999999999999
+            - 40
+          - - 66.69999999999999
+            - 31
+    style:
+      color: '#F5C76B'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 3.64
+      duration: 0.8
+  - id: s06_26
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 67.99999999999999
+          - 34
+        - - 71.79999999999998
+          - 34
+    style:
+      color: '#F5C76B'
+      weight: 1.5
+    draw:
+      at: 4.02
+      duration: 1.1
+      easing: ease-out
+  - id: s06_27
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 67.99999999999999
+          - 36.5
+        - - 70.69999999999999
+          - 36.5
+    style:
+      color: '#F5C76B'
+      weight: 1.5
+    draw:
+      at: 4.27
+      duration: 1.1
+      easing: ease-out
+  - id: s06_28
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 74.8
+            - 31
+          - - 81.2
+            - 31
+          - - 81.2
+            - 40
+          - - 74.8
+            - 40
+          - - 74.8
+            - 31
+    style:
+      color: '#34475D'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 4.02
+      duration: 0.8
+  - id: s06_29
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 76.1
+          - 34
+        - - 79.89999999999999
+          - 34
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 4.4
+      duration: 1.1
+      easing: ease-out
+  - id: s06_30
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 76.1
+          - 36.5
+        - - 78.8
+          - 36.5
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 4.65
+      duration: 1.1
+      easing: ease-out
+  - id: s06_31
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 82.89999999999999
+            - 31
+          - - 89.3
+            - 31
+          - - 89.3
+            - 40
+          - - 82.89999999999999
+            - 40
+          - - 82.89999999999999
+            - 31
+    style:
+      color: '#F16D75'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 4.4
+      duration: 0.8
+  - id: s06_32
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 84.19999999999999
+          - 34
+        - - 87.99999999999999
+          - 34
+    style:
+      color: '#F16D75'
+      weight: 1.5
+    draw:
+      at: 4.77
+      duration: 1.1
+      easing: ease-out
+  - id: s06_33
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 84.19999999999999
+          - 36.5
+        - - 86.89999999999999
+          - 36.5
+    style:
+      color: '#F16D75'
+      weight: 1.5
+    draw:
+      at: 5.02
+      duration: 1.1
+      easing: ease-out
+  - id: s06_34
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 10
+            - 44
+          - - 16.4
+            - 44
+          - - 16.4
+            - 53
+          - - 10
+            - 53
+          - - 10
+            - 44
+    style:
+      color: '#53D9A3'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 4.77
+      duration: 0.8
+  - id: s06_35
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 11.3
+          - 47
+        - - 15.1
+          - 47
+    style:
+      color: '#53D9A3'
+      weight: 1.5
+    draw:
+      at: 5.15
+      duration: 1.1
+      easing: ease-out
+  - id: s06_36
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 11.3
+          - 49.5
+        - - 14
+          - 49.5
+    style:
+      color: '#53D9A3'
+      weight: 1.5
+    draw:
+      at: 5.4
+      duration: 1.1
+      easing: ease-out
+  - id: s06_37
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 18.1
+            - 44
+          - - 24.5
+            - 44
+          - - 24.5
+            - 53
+          - - 18.1
+            - 53
+          - - 18.1
+            - 44
+    style:
+      color: '#34475D'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 5.15
+      duration: 0.8
+  - id: s06_38
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 19.400000000000002
+          - 47
+        - - 23.200000000000003
+          - 47
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 5.53
+      duration: 1.1
+      easing: ease-out
+  - id: s06_39
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 19.400000000000002
+          - 49.5
+        - - 22.1
+          - 49.5
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 5.78
+      duration: 1.1
+      easing: ease-out
+  - id: s06_40
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 26.2
+            - 44
+          - - 32.6
+            - 44
+          - - 32.6
+            - 53
+          - - 26.2
+            - 53
+          - - 26.2
+            - 44
+    style:
+      color: '#F5C76B'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 5.53
+      duration: 0.8
+  - id: s06_41
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 27.5
+          - 47
+        - - 31.299999999999997
+          - 47
+    style:
+      color: '#F5C76B'
+      weight: 1.5
+    draw:
+      at: 5.9
+      duration: 1.1
+      easing: ease-out
+  - id: s06_42
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 27.5
+          - 49.5
+        - - 30.2
+          - 49.5
+    style:
+      color: '#F5C76B'
+      weight: 1.5
+    draw:
+      at: 6.16
+      duration: 1.1
+      easing: ease-out
+  - id: s06_43
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 34.3
+            - 44
+          - - 40.699999999999996
+            - 44
+          - - 40.699999999999996
+            - 53
+          - - 34.3
+            - 53
+          - - 34.3
+            - 44
+    style:
+      color: '#34475D'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 5.9
+      duration: 0.8
+  - id: s06_44
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 35.599999999999994
+          - 47
+        - - 39.4
+          - 47
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 6.28
+      duration: 1.1
+      easing: ease-out
+  - id: s06_45
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 35.599999999999994
+          - 49.5
+        - - 38.3
+          - 49.5
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 6.53
+      duration: 1.1
+      easing: ease-out
+  - id: s06_46
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 42.4
+            - 44
+          - - 48.8
+            - 44
+          - - 48.8
+            - 53
+          - - 42.4
+            - 53
+          - - 42.4
+            - 44
+    style:
+      color: '#F16D75'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 6.28
+      duration: 0.8
+  - id: s06_47
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 43.699999999999996
+          - 47
+        - - 47.5
+          - 47
+    style:
+      color: '#F16D75'
+      weight: 1.5
+    draw:
+      at: 6.66
+      duration: 1.1
+      easing: ease-out
+  - id: s06_48
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 43.699999999999996
+          - 49.5
+        - - 46.4
+          - 49.5
+    style:
+      color: '#F16D75'
+      weight: 1.5
+    draw:
+      at: 6.91
+      duration: 1.1
+      easing: ease-out
+  - id: s06_49
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 50.5
+            - 44
+          - - 56.9
+            - 44
+          - - 56.9
+            - 53
+          - - 50.5
+            - 53
+          - - 50.5
+            - 44
+    style:
+      color: '#53D9A3'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 6.66
+      duration: 0.8
+  - id: s06_50
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 51.8
+          - 47
+        - - 55.6
+          - 47
+    style:
+      color: '#53D9A3'
+      weight: 1.5
+    draw:
+      at: 7.04
+      duration: 1.1
+      easing: ease-out
+  - id: s06_51
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 51.8
+          - 49.5
+        - - 54.5
+          - 49.5
+    style:
+      color: '#53D9A3'
+      weight: 1.5
+    draw:
+      at: 7.29
+      duration: 1.1
+      easing: ease-out
+  - id: s06_52
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 58.599999999999994
+            - 44
+          - - 65
+            - 44
+          - - 65
+            - 53
+          - - 58.599999999999994
+            - 53
+          - - 58.599999999999994
+            - 44
+    style:
+      color: '#34475D'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 7.04
+      duration: 0.8
+  - id: s06_53
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 59.89999999999999
+          - 47
+        - - 63.699999999999996
+          - 47
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 7.41
+      duration: 1.1
+      easing: ease-out
+  - id: s06_54
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 59.89999999999999
+          - 49.5
+        - - 62.599999999999994
+          - 49.5
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 7.66
+      duration: 1.1
+      easing: ease-out
+  - id: s06_55
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 66.69999999999999
+            - 44
+          - - 73.1
+            - 44
+          - - 73.1
+            - 53
+          - - 66.69999999999999
+            - 53
+          - - 66.69999999999999
+            - 44
+    style:
+      color: '#F5C76B'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 7.41
+      duration: 0.8
+  - id: s06_56
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 67.99999999999999
+          - 47
+        - - 71.79999999999998
+          - 47
+    style:
+      color: '#F5C76B'
+      weight: 1.5
+    draw:
+      at: 7.79
+      duration: 1.1
+      easing: ease-out
+  - id: s06_57
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 67.99999999999999
+          - 49.5
+        - - 70.69999999999999
+          - 49.5
+    style:
+      color: '#F5C76B'
+      weight: 1.5
+    draw:
+      at: 8.04
+      duration: 1.1
+      easing: ease-out
+  - id: s06_58
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 74.8
+            - 44
+          - - 81.2
+            - 44
+          - - 81.2
+            - 53
+          - - 74.8
+            - 53
+          - - 74.8
+            - 44
+    style:
+      color: '#34475D'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 7.79
+      duration: 0.8
+  - id: s06_59
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 76.1
+          - 47
+        - - 79.89999999999999
+          - 47
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 8.17
+      duration: 1.1
+      easing: ease-out
+  - id: s06_60
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 76.1
+          - 49.5
+        - - 78.8
+          - 49.5
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 8.42
+      duration: 1.1
+      easing: ease-out
+  - id: s06_61
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 82.89999999999999
+            - 44
+          - - 89.3
+            - 44
+          - - 89.3
+            - 53
+          - - 82.89999999999999
+            - 53
+          - - 82.89999999999999
+            - 44
+    style:
+      color: '#F16D75'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 8.17
+      duration: 0.8
+  - id: s06_62
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 84.19999999999999
+          - 47
+        - - 87.99999999999999
+          - 47
+    style:
+      color: '#F16D75'
+      weight: 1.5
+    draw:
+      at: 8.54
+      duration: 1.1
+      easing: ease-out
+  - id: s06_63
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 84.19999999999999
+          - 49.5
+        - - 86.89999999999999
+          - 49.5
+    style:
+      color: '#F16D75'
+      weight: 1.5
+    draw:
+      at: 8.8
+      duration: 1.1
+      easing: ease-out
+  - id: s06_64
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 9
+            - 59
+          - - 35
+            - 59
+          - - 35
+            - 68
+          - - 9
+            - 68
+          - - 9
+            - 59
+    style:
+      color: '#53D9A3'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 12.32
+      duration: 0.8
+  - id: s06_65
+    kind: text
+    label: Useful tools
+    emphasis: caption
+    pos:
+      - 22
+      - 63.5
+    style:
+      color: '#53D9A3'
+    enter:
+      type: rise
+      delay: 12.63
+      duration: 0.8
+  - id: s06_66
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 37
+            - 59
+          - - 63
+            - 59
+          - - 63
+            - 68
+          - - 37
+            - 68
+          - - 37
+            - 59
+    style:
+      color: '#F5C76B'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 14.83
+      duration: 0.8
+  - id: s06_67
+    kind: text
+    label: Duplicated ideas
+    emphasis: caption
+    pos:
+      - 50
+      - 63.5
+    style:
+      color: '#F5C76B'
+    enter:
+      type: rise
+      delay: 15.15
+      duration: 0.8
+  - id: s06_68
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 65
+            - 59
+          - - 91
+            - 59
+          - - 91
+            - 68
+          - - 65
+            - 68
+          - - 65
+            - 59
+    style:
+      color: '#F16D75'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 17.35
+      duration: 0.8
+  - id: s06_69
+    kind: text
+    label: Unreliable code
+    emphasis: caption
+    pos:
+      - 78
+      - 63.5
+    style:
+      color: '#F16D75'
+    enter:
+      type: rise
+      delay: 17.66
+      duration: 0.8
+  - id: s06_70
+    kind: text
+    label: Conceptual examples, not a sample of npm.
+    emphasis: body
+    pos:
+      - 50
+      - 75
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 23.63
+      duration: 0.8
+  - id: s07_01
+    kind: text
+    label: 06  /  THE DEPENDENCY EFFECT
+    emphasis: caption
+    pos:
+      - 50
+      - 9
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 0
+      duration: 0.8
+  - id: s07_02
+    kind: text
+    label: Software slop can be inherited
+    emphasis: title
+    pos:
+      - 50
+      - 18
+    style:
+      color: '#F5F7FA'
+    enter:
+      type: rise
+      delay: 0.35
+      duration: 0.8
+  - id: s07_03
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 8
+          - 25
+        - - 92
+          - 25
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 0.6
+      duration: 1.1
+      easing: ease-out
+  - id: s07_04
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 36
+            - 30
+          - - 64
+            - 30
+          - - 64
+            - 40
+          - - 36
+            - 40
+          - - 36
+            - 30
+    style:
+      color: '#F16D75'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 1
+      duration: 0.8
+  - id: s07_05
+    kind: text
+    label: Upstream package
+    emphasis: caption
+    pos:
+      - 50
+      - 35
+    style:
+      color: '#F16D75'
+    enter:
+      type: rise
+      delay: 1.25
+      duration: 0.8
+  - id: s07_06
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 50
+          - 40
+        - - 50
+          - 45
+        - - 18
+          - 45
+        - - 18
+          - 51
+    style:
+      color: '#34475D'
+      weight: 2
+    draw:
+      at: 3
+      duration: 1.1
+      easing: ease-out
+    arrow: end
+    tween:
+      - property: color
+        to: '#F16D75'
+        at: 10
+        duration: 1.4
+        easing: ease-in-out
+  - id: s07_07
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 7
+            - 51
+          - - 29
+            - 51
+          - - 29
+            - 60
+          - - 7
+            - 60
+          - - 7
+            - 51
+    style:
+      color: '#51677A'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 5
+      duration: 0.8
+    tween:
+      - property: color
+        to: '#F16D75'
+        at: 10
+        duration: 1.4
+        easing: ease-in-out
+  - id: s07_08
+    kind: text
+    label: Dependency 1
+    emphasis: caption
+    pos:
+      - 18
+      - 55.5
+    style:
+      color: '#51677A'
+    enter:
+      type: rise
+      delay: 5.25
+      duration: 0.8
+  - id: s07_09
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 18
+          - 60
+        - - 18
+          - 65
+    style:
+      color: '#34475D'
+      weight: 2
+    draw:
+      at: 9
+      duration: 1.1
+      easing: ease-out
+    arrow: end
+    tween:
+      - property: color
+        to: '#F16D75'
+        at: 10.5
+        duration: 1.4
+        easing: ease-in-out
+  - id: s07_10
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 7
+            - 65
+          - - 29
+            - 65
+          - - 29
+            - 72
+          - - 7
+            - 72
+          - - 7
+            - 65
+    style:
+      color: '#51677A'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 10
+      duration: 0.8
+    tween:
+      - property: color
+        to: '#F16D75'
+        at: 11.5
+        duration: 1.4
+        easing: ease-in-out
+  - id: s07_11
+    kind: text
+    label: Application
+    emphasis: caption
+    pos:
+      - 18
+      - 68.5
+    style:
+      color: '#51677A'
+    enter:
+      type: rise
+      delay: 10.25
+      duration: 0.8
+  - id: s07_12
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 50
+          - 40
+        - - 50
+          - 45
+        - - 50
+          - 45
+        - - 50
+          - 51
+    style:
+      color: '#34475D'
+      weight: 2
+    draw:
+      at: 3.55
+      duration: 1.1
+      easing: ease-out
+    arrow: end
+    tween:
+      - property: color
+        to: '#F16D75'
+        at: 10.45
+        duration: 1.4
+        easing: ease-in-out
+  - id: s07_13
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 39
+            - 51
+          - - 61
+            - 51
+          - - 61
+            - 60
+          - - 39
+            - 60
+          - - 39
+            - 51
+    style:
+      color: '#51677A'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 5.65
+      duration: 0.8
+    tween:
+      - property: color
+        to: '#F16D75'
+        at: 10.35
+        duration: 1.4
+        easing: ease-in-out
+  - id: s07_14
+    kind: text
+    label: Dependency 2
+    emphasis: caption
+    pos:
+      - 50
+      - 55.5
+    style:
+      color: '#51677A'
+    enter:
+      type: rise
+      delay: 5.9
+      duration: 0.8
+  - id: s07_15
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 50
+          - 60
+        - - 50
+          - 65
+    style:
+      color: '#34475D'
+      weight: 2
+    draw:
+      at: 9.5
+      duration: 1.1
+      easing: ease-out
+    arrow: end
+    tween:
+      - property: color
+        to: '#F16D75'
+        at: 11
+        duration: 1.4
+        easing: ease-in-out
+  - id: s07_16
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 39
+            - 65
+          - - 61
+            - 65
+          - - 61
+            - 72
+          - - 39
+            - 72
+          - - 39
+            - 65
+    style:
+      color: '#51677A'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 10.5
+      duration: 0.8
+    tween:
+      - property: color
+        to: '#F16D75'
+        at: 12
+        duration: 1.4
+        easing: ease-in-out
+  - id: s07_17
+    kind: text
+    label: Application
+    emphasis: caption
+    pos:
+      - 50
+      - 68.5
+    style:
+      color: '#51677A'
+    enter:
+      type: rise
+      delay: 10.75
+      duration: 0.8
+  - id: s07_18
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 50
+          - 40
+        - - 50
+          - 45
+        - - 82
+          - 45
+        - - 82
+          - 51
+    style:
+      color: '#34475D'
+      weight: 2
+    draw:
+      at: 4.1
+      duration: 1.1
+      easing: ease-out
+    arrow: end
+    tween:
+      - property: color
+        to: '#F16D75'
+        at: 10.9
+        duration: 1.4
+        easing: ease-in-out
+  - id: s07_19
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 71
+            - 51
+          - - 93
+            - 51
+          - - 93
+            - 60
+          - - 71
+            - 60
+          - - 71
+            - 51
+    style:
+      color: '#51677A'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 6.3
+      duration: 0.8
+    tween:
+      - property: color
+        to: '#F16D75'
+        at: 10.7
+        duration: 1.4
+        easing: ease-in-out
+  - id: s07_20
+    kind: text
+    label: Dependency 3
+    emphasis: caption
+    pos:
+      - 82
+      - 55.5
+    style:
+      color: '#51677A'
+    enter:
+      type: rise
+      delay: 6.55
+      duration: 0.8
+  - id: s07_21
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 82
+          - 60
+        - - 82
+          - 65
+    style:
+      color: '#34475D'
+      weight: 2
+    draw:
+      at: 10
+      duration: 1.1
+      easing: ease-out
+    arrow: end
+    tween:
+      - property: color
+        to: '#F16D75'
+        at: 11.5
+        duration: 1.4
+        easing: ease-in-out
+  - id: s07_22
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 71
+            - 65
+          - - 93
+            - 65
+          - - 93
+            - 72
+          - - 71
+            - 72
+          - - 71
+            - 65
+    style:
+      color: '#51677A'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 11
+      duration: 0.8
+    tween:
+      - property: color
+        to: '#F16D75'
+        at: 12.5
+        duration: 1.4
+        easing: ease-in-out
+  - id: s07_23
+    kind: text
+    label: Application
+    emphasis: caption
+    pos:
+      - 82
+      - 68.5
+    style:
+      color: '#51677A'
+    enter:
+      type: rise
+      delay: 11.25
+      duration: 0.8
+  - id: s08_01
+    kind: text
+    label: 07  /  QUALITY
+    emphasis: caption
+    pos:
+      - 50
+      - 9
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 0
+      duration: 0.8
+  - id: s08_02
+    kind: text
+    label: AI-generated is not a quality verdict
+    emphasis: title
+    pos:
+      - 50
+      - 18
+    style:
+      color: '#F5F7FA'
+    enter:
+      type: rise
+      delay: 0.35
+      duration: 0.8
+  - id: s08_03
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 8
+          - 25
+        - - 92
+          - 25
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 0.6
+      duration: 1.1
+      easing: ease-out
+  - id: s08_04
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 19
+            - 31
+          - - 81
+            - 31
+          - - 81
+            - 39
+          - - 19
+            - 39
+          - - 19
+            - 31
+    style:
+      color: '#34475D'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 1
+      duration: 0.8
+  - id: s08_05
+    kind: circle
+    radius: 1.7
+    geometry:
+      type: Point
+      coordinates:
+        - 24
+        - 35
+    style:
+      color: '#53D9A3'
+      fill_color: '#53D9A3'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 1.58
+      duration: 0.8
+  - id: s08_06
+    kind: text
+    label: Clear purpose
+    emphasis: body
+    pos:
+      - 51
+      - 35
+    style:
+      color: '#F5F7FA'
+    enter:
+      type: rise
+      delay: 1.86
+      duration: 0.8
+  - id: s08_07
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 19
+            - 41
+          - - 81
+            - 41
+          - - 81
+            - 49
+          - - 19
+            - 49
+          - - 19
+            - 41
+    style:
+      color: '#34475D'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 5.32
+      duration: 0.8
+  - id: s08_08
+    kind: circle
+    radius: 1.7
+    geometry:
+      type: Point
+      coordinates:
+        - 24
+        - 45
+    style:
+      color: '#53D9A3'
+      fill_color: '#53D9A3'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 5.9
+      duration: 0.8
+  - id: s08_09
+    kind: text
+    label: Working tests
+    emphasis: body
+    pos:
+      - 51
+      - 45
+    style:
+      color: '#F5F7FA'
+    enter:
+      type: rise
+      delay: 6.19
+      duration: 0.8
+  - id: s08_10
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 19
+            - 51
+          - - 81
+            - 51
+          - - 81
+            - 59
+          - - 19
+            - 59
+          - - 19
+            - 51
+    style:
+      color: '#34475D'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 9.64
+      duration: 0.8
+  - id: s08_11
+    kind: circle
+    radius: 1.7
+    geometry:
+      type: Point
+      coordinates:
+        - 24
+        - 55
+    style:
+      color: '#53D9A3'
+      fill_color: '#53D9A3'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 10.22
+      duration: 0.8
+  - id: s08_12
+    kind: text
+    label: Honest docs
+    emphasis: body
+    pos:
+      - 51
+      - 55
+    style:
+      color: '#F5F7FA'
+    enter:
+      type: rise
+      delay: 10.51
+      duration: 0.8
+  - id: s08_13
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 19
+            - 61
+          - - 81
+            - 61
+          - - 81
+            - 69
+          - - 19
+            - 69
+          - - 19
+            - 61
+    style:
+      color: '#34475D'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 13.96
+      duration: 0.8
+  - id: s08_14
+    kind: circle
+    radius: 1.7
+    geometry:
+      type: Point
+      coordinates:
+        - 24
+        - 65
+    style:
+      color: '#53D9A3'
+      fill_color: '#53D9A3'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 14.54
+      duration: 0.8
+  - id: s08_15
+    kind: text
+    label: Maintenance
+    emphasis: body
+    pos:
+      - 51
+      - 65
+    style:
+      color: '#F5F7FA'
+    enter:
+      type: rise
+      delay: 14.83
+      duration: 0.8
+  - id: s08_16
+    kind: text
+    label: Judge the work, not the identity of its author.
+    emphasis: body
+    pos:
+      - 50
+      - 75
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 22.61
+      duration: 0.8
+  - id: s09_01
+    kind: text
+    label: 08  /  THE RESEARCH QUESTION
+    emphasis: caption
+    pos:
+      - 50
+      - 9
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 0
+      duration: 0.8
+  - id: s09_02
+    kind: text
+    label: What would the evidence look like?
+    emphasis: title
+    pos:
+      - 50
+      - 18
+    style:
+      color: '#F5F7FA'
+    enter:
+      type: rise
+      delay: 0.35
+      duration: 0.8
+  - id: s09_03
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 8
+          - 25
+        - - 92
+          - 25
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 0.6
+      duration: 1.1
+      easing: ease-out
+  - id: s09_04
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 8
+            - 31
+          - - 47
+            - 31
+          - - 47
+            - 44
+          - - 8
+            - 44
+          - - 8
+            - 31
+    style:
+      color: '#77AAFF'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 1
+      duration: 0.8
+  - id: s09_05
+    kind: text
+    label: New packages
+    emphasis: body
+    pos:
+      - 27.5
+      - 37.5
+    style:
+      color: '#77AAFF'
+    enter:
+      type: rise
+      delay: 1.98
+      duration: 0.8
+  - id: s09_06
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 53
+            - 31
+          - - 92
+            - 31
+          - - 92
+            - 44
+          - - 53
+            - 44
+          - - 53
+            - 31
+    style:
+      color: '#77AAFF'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 4.94
+      duration: 0.8
+  - id: s09_07
+    kind: text
+    label: New publishers
+    emphasis: body
+    pos:
+      - 72.5
+      - 37.5
+    style:
+      color: '#77AAFF'
+    enter:
+      type: rise
+      delay: 5.92
+      duration: 0.8
+  - id: s09_08
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 8
+            - 48
+          - - 47
+            - 48
+          - - 47
+            - 61
+          - - 8
+            - 61
+          - - 8
+            - 48
+    style:
+      color: '#F5C76B'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 8.87
+      duration: 0.8
+  - id: s09_09
+    kind: text
+    label: Maintenance
+    emphasis: body
+    pos:
+      - 27.5
+      - 54.5
+    style:
+      color: '#F5C76B'
+    enter:
+      type: rise
+      delay: 9.86
+      duration: 0.8
+  - id: s09_10
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 53
+            - 48
+          - - 92
+            - 48
+          - - 92
+            - 61
+          - - 53
+            - 61
+          - - 53
+            - 48
+    style:
+      color: '#F5C76B'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 12.81
+      duration: 0.8
+  - id: s09_11
+    kind: text
+    label: Usage & security
+    emphasis: body
+    pos:
+      - 72.5
+      - 54.5
+    style:
+      color: '#F5C76B'
+    enter:
+      type: rise
+      delay: 13.79
+      duration: 0.8
+  - id: s09_12
+    kind: text
+    label: Compare before and after AI adoption.
+    emphasis: body
+    pos:
+      - 50
+      - 75
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 26.59
+      duration: 0.8
+  - id: s10_01
+    kind: text
+    label: 09  /  THE NEW SCARCITY
+    emphasis: caption
+    pos:
+      - 50
+      - 9
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 0
+      duration: 0.8
+  - id: s10_02
+    kind: text
+    label: From generating code to earning trust
+    emphasis: title
+    pos:
+      - 50
+      - 18
+    style:
+      color: '#F5F7FA'
+    enter:
+      type: rise
+      delay: 0.35
+      duration: 0.8
+  - id: s10_03
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 8
+          - 25
+        - - 92
+          - 25
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 0.6
+      duration: 1.1
+      easing: ease-out
+  - id: s10_04
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 8
+            - 34
+          - - 12
+            - 34
+          - - 12
+            - 46
+          - - 8
+            - 46
+          - - 8
+            - 34
+    style:
+      color: '#34475D'
+      fill_color: '#172638'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 1
+      duration: 0.8
+  - id: s10_05
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 13
+            - 40
+          - - 17
+            - 40
+          - - 17
+            - 52
+          - - 13
+            - 52
+          - - 13
+            - 40
+    style:
+      color: '#34475D'
+      fill_color: '#172638'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 1.51
+      duration: 0.8
+  - id: s10_06
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 18
+            - 46
+          - - 22
+            - 46
+          - - 22
+            - 58
+          - - 18
+            - 58
+          - - 18
+            - 46
+    style:
+      color: '#34475D'
+      fill_color: '#172638'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 2.02
+      duration: 0.8
+  - id: s10_07
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 23
+            - 34
+          - - 27
+            - 34
+          - - 27
+            - 46
+          - - 23
+            - 46
+          - - 23
+            - 34
+    style:
+      color: '#34475D'
+      fill_color: '#172638'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 2.53
+      duration: 0.8
+  - id: s10_08
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 28
+            - 40
+          - - 32
+            - 40
+          - - 32
+            - 52
+          - - 28
+            - 52
+          - - 28
+            - 40
+    style:
+      color: '#34475D'
+      fill_color: '#172638'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 3.05
+      duration: 0.8
+  - id: s10_09
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 33
+            - 46
+          - - 37
+            - 46
+          - - 37
+            - 58
+          - - 33
+            - 58
+          - - 33
+            - 46
+    style:
+      color: '#34475D'
+      fill_color: '#172638'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 3.56
+      duration: 0.8
+  - id: s10_10
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 38
+            - 34
+          - - 42
+            - 34
+          - - 42
+            - 46
+          - - 38
+            - 46
+          - - 38
+            - 34
+    style:
+      color: '#34475D'
+      fill_color: '#172638'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 4.07
+      duration: 0.8
+  - id: s10_11
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 44
+            - 32
+          - - 67
+            - 32
+          - - 60
+            - 47
+          - - 60
+            - 59
+          - - 51
+            - 59
+          - - 51
+            - 47
+          - - 44
+            - 32
+    style:
+      color: '#77AAFF'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 8.67
+      duration: 0.8
+  - id: s10_12
+    kind: text
+    label: Review
+    emphasis: caption
+    pos:
+      - 55.5
+      - 38
+    style:
+      color: '#77AAFF'
+    enter:
+      type: rise
+      delay: 9.95
+      duration: 0.8
+  - id: s10_13
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 67
+          - 45
+        - - 76
+          - 45
+    style:
+      color: '#53D9A3'
+      weight: 2
+    draw:
+      at: 13.79
+      duration: 1.1
+      easing: ease-out
+  - id: s10_14
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 76
+            - 36
+          - - 93
+            - 36
+          - - 93
+            - 54
+          - - 76
+            - 54
+          - - 76
+            - 36
+    style:
+      color: '#53D9A3'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 15.07
+      duration: 0.8
+  - id: s10_15
+    kind: text
+    label: Trusted code
+    emphasis: caption
+    pos:
+      - 84.5
+      - 45
+    style:
+      color: '#53D9A3'
+    enter:
+      type: rise
+      delay: 15.38
+      duration: 0.8
+  - id: s10_16
+    kind: text
+    label: Abundant supply. Scarce attention and trust.
+    emphasis: body
+    pos:
+      - 50
+      - 75
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 22.74
+      duration: 0.8
+  - id: s11_01
+    kind: text
+    label: NEXT EPISODE  /  02
+    emphasis: caption
+    pos:
+      - 50
+      - 13
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 0
+      duration: 0.8
+  - id: s11_02
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 12
+            - 27
+          - - 88
+            - 27
+          - - 88
+            - 63
+          - - 12
+            - 63
+          - - 12
+            - 27
+    style:
+      color: '#34475D'
+      fill_color: '#101A28'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 0.5
+      duration: 0.8
+  - id: s11_03
+    kind: polygon
+    geometry:
+      type: Polygon
+      coordinates:
+        - - - 12
+            - 27
+          - - 88
+            - 27
+          - - 88
+            - 35
+          - - 12
+            - 35
+          - - 12
+            - 27
+    style:
+      color: '#34475D'
+      fill_color: '#172638'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 0.7
+      duration: 0.8
+  - id: s11_04
+    kind: circle
+    radius: 1
+    geometry:
+      type: Point
+      coordinates:
+        - 16
+        - 31
+    style:
+      color: '#F16D75'
+      fill_color: '#F16D75'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 0.8
+      duration: 0.8
+  - id: s11_05
+    kind: circle
+    radius: 1
+    geometry:
+      type: Point
+      coordinates:
+        - 19.5
+        - 31
+    style:
+      color: '#F5C76B'
+      fill_color: '#F5C76B'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 0.8
+      duration: 0.8
+  - id: s11_06
+    kind: circle
+    radius: 1
+    geometry:
+      type: Point
+      coordinates:
+        - 23
+        - 31
+    style:
+      color: '#53D9A3'
+      fill_color: '#53D9A3'
+      fill_opacity: 1
+      weight: 1.5
+    enter:
+      type: fade
+      delay: 0.8
+      duration: 0.8
+  - id: s11_07
+    kind: text
+    label: terminal
+    emphasis: caption
+    pos:
+      - 50
+      - 31
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 1
+      duration: 0.8
+  - id: s11_08
+    kind: text
+    label: $ pip install slop
+    emphasis: title
+    pos:
+      - 50
+      - 46
+    style:
+      color: '#77AAFF'
+    enter:
+      type: typewriter
+      delay: 2.64
+      duration: 0.8
+  - id: s11_09
+    kind: text
+    label: 'Next: Python and the PyPI ecosystem'
+    emphasis: body
+    pos:
+      - 50
+      - 57
+    style:
+      color: '#F5F7FA'
+    enter:
+      type: rise
+      delay: 12.48
+      duration: 0.8
+  - id: s11_10
+    kind: text
+    label: Same question. A different ecosystem.
+    emphasis: body
+    pos:
+      - 50
+      - 74
+    style:
+      color: '#F5C76B'
+    enter:
+      type: rise
+      delay: 20.69
+      duration: 0.8
+  - id: s12_01
+    kind: text
+    label: THE SLOP ECONOMY
+    emphasis: caption
+    pos:
+      - 50
+      - 19
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 0
+      duration: 0.8
+  - id: s12_02
+    kind: text
+    label: npm install slop
+    emphasis: title
+    pos:
+      - 50
+      - 34
+    style:
+      color: '#53D9A3'
+    enter:
+      type: rise
+      delay: 0.6
+      duration: 0.8
+  - id: s12_03
+    kind: line
+    geometry:
+      type: LineString
+      coordinates:
+        - - 20
+          - 43
+        - - 80
+          - 43
+    style:
+      color: '#34475D'
+      weight: 1.5
+    draw:
+      at: 2.13
+      duration: 1.1
+      easing: ease-out
+  - id: s12_04
+    kind: text
+    label: Read the companion newsletter
+    emphasis: body
+    pos:
+      - 50
+      - 52
+    style:
+      color: '#F5F7FA'
+    enter:
+      type: rise
+      delay: 3.26
+      duration: 0.8
+  - id: s12_05
+    kind: text
+    label: OpenBlog  /  LinkedIn  /  Medium
+    emphasis: caption
+    pos:
+      - 50
+      - 59
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 5.51
+      duration: 0.8
+  - id: s12_06
+    kind: text
+    label: openblog.openverb.org
+    emphasis: body
+    pos:
+      - 50
+      - 68
+    style:
+      color: '#77AAFF'
+    enter:
+      type: rise
+      delay: 7.77
+      duration: 0.8
+  - id: s12_07
+    kind: text
+    label: Roman Hancel  •  Made with OpenVerb Motion
+    emphasis: caption
+    pos:
+      - 50
+      - 76
+    style:
+      color: '#A9B7CA'
+    enter:
+      type: rise
+      delay: 12.28
+      duration: 0.8
+scenes:
+  - id: scene_01
+    sequence: 1
+    title: The command
+    transition: cut
+    timing:
+      mode: fixed
+      intended: 25
+    annotation_ids:
+      - s01_01
+      - s01_02
+      - s01_03
+      - s01_04
+      - s01_05
+      - s01_06
+      - s01_07
+      - s01_08
+      - s01_09
+      - s01_10
+    content:
+      caption: What happens when producing software becomes easier?
+      narration: >-
+        Imagine a command that captures an entire moment in software history. N P M install slop. The command
+        is a metaphor, not a package recommendation. Artificial intelligence is lowering the barriers to
+        creating software. But what happens when that new abundance reaches the libraries other software
+        depends on? This is the first episode of The Slop Economy.
+  - id: scene_02
+    sequence: 2
+    title: A lower barrier
+    transition: dissolve
+    timing:
+      mode: fixed
+      intended: 27
+    annotation_ids:
+      - s02_01
+      - s02_02
+      - s02_03
+      - s02_04
+      - s02_05
+      - s02_06
+      - s02_07
+      - s02_08
+      - s02_09
+      - s02_10
+      - s02_11
+      - s02_12
+      - s02_13
+      - s02_14
+      - s02_15
+      - s02_16
+      - s02_17
+    content:
+      caption: AI can help at nearly every stage of development.
+      narration: >-
+        For many people, the path from a software idea to working code once demanded a substantial investment
+        of time and technical knowledge. Today an AI assistant can explain a framework, generate code, help
+        debug a failure, and guide someone through publishing. That opens doors for newcomers and accelerates
+        experienced developers. But it does not eliminate the need to understand what has been built.
+  - id: scene_03
+    sequence: 3
+    title: The developer funnel
+    transition: dissolve
+    timing:
+      mode: fixed
+      intended: 31
+    annotation_ids:
+      - s03_01
+      - s03_02
+      - s03_03
+      - s03_04
+      - s03_05
+      - s03_06
+      - s03_07
+      - s03_08
+      - s03_09
+      - s03_10
+      - s03_11
+      - s03_12
+    content:
+      caption: Creating applications and creating infrastructure are different activities.
+      narration: >-
+        This is where the software landscape becomes interesting. Someone may use AI to build a portfolio, an
+        online store, a dashboard, or a business application and never publish a reusable library. A smaller
+        share might reach package development, and some of those builders might develop frameworks or
+        standards. That is a hypothesis, not a measured percentage. The important distinction is that building
+        a product and building the infrastructure used by other products are different forms of participation.
+  - id: scene_04
+    sequence: 4
+    title: The OpenVerb experience
+    transition: dissolve
+    timing:
+      mode: fixed
+      intended: 29
+    annotation_ids:
+      - s04_01
+      - s04_02
+      - s04_03
+      - s04_04
+      - s04_05
+      - s04_06
+      - s04_07
+      - s04_08
+      - s04_09
+      - s04_10
+      - s04_11
+      - s04_12
+      - s04_13
+      - s04_14
+      - s04_15
+      - s04_16
+      - s04_17
+      - s04_18
+    content:
+      caption: Packages emerged from the architecture of a larger framework.
+      narration: >-
+        In my own case, I began publishing packages because I was building OpenVerb, an open framework and
+        standard for AI actions. A runtime, a software development kit, command-line tools, policy components,
+        and specialized libraries became natural parts of the system. AI helped me build them, but the
+        motivation came from the architecture. I did not begin with the ambition of filling a package
+        registry. I began with a problem I wanted to solve.
+  - id: scene_05
+    sequence: 5
+    title: The music comparison
+    transition: dissolve
+    timing:
+      mode: fixed
+      intended: 30
+    annotation_ids:
+      - s05_01
+      - s05_02
+      - s05_03
+      - s05_04
+      - s05_05
+      - s05_06
+      - s05_07
+      - s05_08
+      - s05_09
+      - s05_10
+      - s05_11
+      - s05_12
+      - s05_13
+      - s05_14
+      - s05_15
+      - s05_16
+      - s05_17
+      - s05_18
+      - s05_19
+      - s05_20
+      - s05_21
+      - s05_22
+      - s05_23
+      - s05_24
+      - s05_25
+      - s05_26
+      - s05_27
+      - s05_28
+      - s05_29
+      - s05_30
+      - s05_31
+      - s05_32
+      - s05_33
+    content:
+      caption: AI lowers production barriers in both industries, in different ways.
+      narration: >-
+        Consider AI music. A person can describe a musical idea, generate a track, and decide whether to share
+        it. Software has a different path. A package may need to be tested, documented, versioned, integrated
+        with other code, and maintained. Both industries face questions about quality, originality, and
+        discovery. But the audiences and responsibilities differ. A song is normally experienced by a
+        listener. A library may become part of a system the end user never sees.
+  - id: scene_06
+    sequence: 6
+    title: A crowded registry
+    transition: dissolve
+    timing:
+      mode: fixed
+      intended: 28
+    annotation_ids:
+      - s06_01
+      - s06_02
+      - s06_03
+      - s06_04
+      - s06_05
+      - s06_06
+      - s06_07
+      - s06_08
+      - s06_09
+      - s06_10
+      - s06_11
+      - s06_12
+      - s06_13
+      - s06_14
+      - s06_15
+      - s06_16
+      - s06_17
+      - s06_18
+      - s06_19
+      - s06_20
+      - s06_21
+      - s06_22
+      - s06_23
+      - s06_24
+      - s06_25
+      - s06_26
+      - s06_27
+      - s06_28
+      - s06_29
+      - s06_30
+      - s06_31
+      - s06_32
+      - s06_33
+      - s06_34
+      - s06_35
+      - s06_36
+      - s06_37
+      - s06_38
+      - s06_39
+      - s06_40
+      - s06_41
+      - s06_42
+      - s06_43
+      - s06_44
+      - s06_45
+      - s06_46
+      - s06_47
+      - s06_48
+      - s06_49
+      - s06_50
+      - s06_51
+      - s06_52
+      - s06_53
+      - s06_54
+      - s06_55
+      - s06_56
+      - s06_57
+      - s06_58
+      - s06_59
+      - s06_60
+      - s06_61
+      - s06_62
+      - s06_63
+      - s06_64
+      - s06_65
+      - s06_66
+      - s06_67
+      - s06_68
+      - s06_69
+      - s06_70
+    content:
+      caption: More packages can mean more innovation and more noise.
+      narration: >-
+        As the cost of writing and publishing code falls, the registry may become more crowded. That could
+        mean highly specialized tools, new integrations, and solutions that were previously too expensive to
+        create. It could also mean redundant libraries, exaggerated documentation, abandoned packages, and
+        poorly tested code. We should not assume that every AI-assisted package is slop, or that every
+        experimental package is worthless. The question is whether the output delivers what it promises.
+  - id: scene_07
+    sequence: 7
+    title: The dependency effect
+    transition: dissolve
+    timing:
+      mode: fixed
+      intended: 30
+    annotation_ids:
+      - s07_01
+      - s07_02
+      - s07_03
+      - s07_04
+      - s07_05
+      - s07_06
+      - s07_07
+      - s07_08
+      - s07_09
+      - s07_10
+      - s07_11
+      - s07_12
+      - s07_13
+      - s07_14
+      - s07_15
+      - s07_16
+      - s07_17
+      - s07_18
+      - s07_19
+      - s07_20
+      - s07_21
+      - s07_22
+      - s07_23
+    content:
+      caption: A flaw in a shared dependency can affect multiple systems.
+      narration: >-
+        A software package is not just a creation sitting on a shelf. It can become a dependency of another
+        package, which in turn can become a dependency of an application. A defect in shared code can
+        therefore propagate across systems, depending on how that code is used. That is a particularly
+        important difference from the music comparison. Software slop can be inherited. The cost of poor
+        quality may be paid by someone who never chose the original library directly.
+  - id: scene_08
+    sequence: 8
+    title: A better definition of slop
+    transition: dissolve
+    timing:
+      mode: fixed
+      intended: 27
+    annotation_ids:
+      - s08_01
+      - s08_02
+      - s08_03
+      - s08_04
+      - s08_05
+      - s08_06
+      - s08_07
+      - s08_08
+      - s08_09
+      - s08_10
+      - s08_11
+      - s08_12
+      - s08_13
+      - s08_14
+      - s08_15
+      - s08_16
+    content:
+      caption: Quality is a property of the software, not simply how it was written.
+      narration: >-
+        The word slop should not become a way of dismissing beginners. A new developer can publish something
+        genuinely useful, and an experienced developer can publish something unreliable. AI assistance alone
+        tells us very little about the quality of a package. What matters is its purpose, correctness,
+        documentation, security practices, and maintenance. The real problem is not that more people can
+        create. It is that quality assurance has to keep pace with creation.
+  - id: scene_09
+    sequence: 9
+    title: Measuring the change
+    transition: dissolve
+    timing:
+      mode: fixed
+      intended: 32
+    annotation_ids:
+      - s09_01
+      - s09_02
+      - s09_03
+      - s09_04
+      - s09_05
+      - s09_06
+      - s09_07
+      - s09_08
+      - s09_09
+      - s09_10
+      - s09_11
+      - s09_12
+    content:
+      caption: Publication counts alone cannot establish the rise of slop.
+      narration: >-
+        To understand whether AI is changing npm, we need more than anecdotes. We should measure the number of
+        newly published packages over time, distinguish new publishers from existing publishers, and study
+        maintenance, usage, dependencies, and security outcomes. We should also compare these trends with
+        earlier periods. More packages do not automatically mean more slop, and download counts are not the
+        same as quality. The purpose of this investigation is to ask better questions, not to manufacture a
+        dramatic statistic.
+  - id: scene_10
+    sequence: 10
+    title: The next bottleneck
+    transition: dissolve
+    timing:
+      mode: fixed
+      intended: 27
+    annotation_ids:
+      - s10_01
+      - s10_02
+      - s10_03
+      - s10_04
+      - s10_05
+      - s10_06
+      - s10_07
+      - s10_08
+      - s10_09
+      - s10_10
+      - s10_11
+      - s10_12
+      - s10_13
+      - s10_14
+      - s10_15
+      - s10_16
+    content:
+      caption: Discovery and trust may matter more as production gets easier.
+      narration: >-
+        If code becomes much easier to produce, the scarce resource may be the time needed to evaluate it.
+        Developers still have to choose which dependencies they can trust, which versions to adopt, and which
+        projects are worth maintaining. Clear contracts, reproducible tests, transparent ownership, and honest
+        documentation become valuable. The challenge of the next era may be less about finding code and more
+        about finding code that deserves to be used.
+  - id: scene_11
+    sequence: 11
+    title: 'Next: pip install slop'
+    transition: dissolve
+    timing:
+      mode: fixed
+      intended: 25
+    annotation_ids:
+      - s11_01
+      - s11_02
+      - s11_03
+      - s11_04
+      - s11_05
+      - s11_06
+      - s11_07
+      - s11_08
+      - s11_09
+      - s11_10
+    content:
+      caption: Episode two will examine Python and PyPI.
+      narration: >-
+        This is only the first part of the investigation. Next time, we move from JavaScript to Python, with
+        pip install slop. Python is deeply connected to data science, automation, and artificial intelligence
+        itself. We will explore whether its package ecosystem faces the same pressures or a different kind of
+        abundance. The question remains the same. How do we distinguish useful software from noise?
+  - id: scene_12
+    sequence: 12
+    title: Read the newsletter
+    transition: dissolve
+    timing:
+      mode: fixed
+      intended: 16
+    annotation_ids:
+      - s12_01
+      - s12_02
+      - s12_03
+      - s12_04
+      - s12_05
+      - s12_06
+      - s12_07
+    content:
+      caption: Read the full essay on OpenBlog.
+      narration: >-
+        Read the companion newsletter on OpenBlog, LinkedIn, and Medium. This film was made with OpenVerb
+        Motion, using the O V format. I am Roman Hancel. Thank you for watching, and I will see you in the
+        next episode.
+attribution:
+  - Roman Hancel | OpenBlog | OpenVerb Motion
